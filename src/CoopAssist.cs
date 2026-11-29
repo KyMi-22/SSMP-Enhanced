@@ -49,11 +49,29 @@ namespace Silksong.CoopAssist
         public override void Initialize(IServerApi api)
         {
             var tx = api.NetServer.GetNetworkSender<AssistPacket>(this);
-            var ledger = new AppearanceLedger();
-            var styles = new NameStyleLedger();
+            bool IsOnline(ushort peer) => api.ServerManager.GetPlayer(peer) != null;
+            var colours = new PeerAppearanceRelay<string, Appearance>(IsOnline,
+                (peer, colour) => new Appearance { Id = peer, Colour = colour },
+                data => tx.BroadcastCollectionData(AssistPacket.Appearance, data),
+                (data, peer) => tx.SendCollectionData(AssistPacket.Appearance, data, peer));
+            var styles = new PeerAppearanceRelay<byte, NameStyleMessage>(IsOnline,
+                (peer, flags) => new NameStyleMessage { Id = peer, Flags = flags },
+                data => tx.BroadcastCollectionData(AssistPacket.NameStyle, data),
+                (data, peer) => tx.SendCollectionData(AssistPacket.NameStyle, data, peer));
             var travelLedger = new TeamTravelLedger();
-            api.ServerManager.PlayerDisconnectEvent += player => travelLedger.Remove(player.Id);
-            api.ServerManager.ServerShutdownEvent += travelLedger.Clear;
+            api.ServerManager.PlayerDisconnectEvent += player =>
+            {
+                travelLedger.Remove(player.Id);
+                colours.Remove(player.Id);
+                styles.Remove(player.Id);
+                NetworkDiagnostics.ForgetPeer(player.Id);
+            };
+            api.ServerManager.ServerShutdownEvent += () =>
+            {
+                travelLedger.Clear();
+                colours.Clear();
+                styles.Clear();
+            };
             // SSMP replaces its instantiator even on repeated calls. Acquire ONCE for all handlers.
             var receiver = api.NetServer.GetNetworkReceiver<AssistPacket>(this, AppearanceWire.ServerData);
             receiver.RegisterPacketHandler<RosaryMessage>(AssistPacket.Rosaries, (id, data) => CoopAssistPlugin.Instance?.QueueRosary(id, data));
@@ -73,27 +91,14 @@ namespace Silksong.CoopAssist
                         tx.SendCollectionData(AssistPacket.TeamTravel,routed,recipient);
                 });
             CoopAssistPlugin.Instance?.AttachServer(api, tx);
-            api.ServerManager.PlayerDisconnectEvent += player => { ledger.Remove(player.Id); NetworkDiagnostics.ForgetPeer(player.Id); };
-            api.ServerManager.ServerShutdownEvent += ledger.Clear;
-            api.ServerManager.PlayerDisconnectEvent += player => styles.Remove(player.Id);
-            api.ServerManager.ServerShutdownEvent += styles.Clear;
             receiver.RegisterPacketHandler<NameStyleMessage>(AssistPacket.NameStyle,(id,data)=>{
-                if(api.ServerManager.GetPlayer(id)==null || !data.Valid)return;
-                tx.BroadcastCollectionData(AssistPacket.NameStyle,styles.Publish(id,data.Flags));
-                foreach(var saved in styles.Snapshot())
-                    if(saved.Id!=id && api.ServerManager.GetPlayer(saved.Id)!=null)
-                        tx.SendCollectionData(AssistPacket.NameStyle,saved,id);
+                if (data.Valid) styles.Publish(id, data.Flags);
             });
             receiver.RegisterPacketHandler<HostSnapshotMessage>(AssistPacket.HostSnapshot,
                 (id, data) => CoopAssistPlugin.Instance?.QueueSnapshotRequest(id, data));
             receiver.RegisterPacketHandler<Appearance>(AssistPacket.Appearance, (id, data) => {
-                    if (api.ServerManager.GetPlayer(id) == null || !Appearance.Valid(data.Colour)) return;
-                    var relay=ledger.Publish(id,data.Colour);
-                    tx.BroadcastCollectionData(AssistPacket.Appearance,relay);
-                    foreach(var saved in ledger.Snapshot())
-                        if(saved.Id!=id && api.ServerManager.GetPlayer(saved.Id)!=null)
-                            tx.SendCollectionData(AssistPacket.Appearance,saved,id);
-                });
+                if (Appearance.Valid(data.Colour)) colours.Publish(id, data.Colour);
+            });
         }
     }
 
@@ -159,10 +164,14 @@ namespace Silksong.CoopAssist
             PlayerMotionRepairs.Install();
             HitFeedbackRepairs.Install();
             PlaybackDiagnostics.Install();
-            try { ReceiveAllocationRepairs.Install(Logger); }
-            catch(Exception error) { Logger.LogWarning("[ReceiveAlloc] Retaining native receive loop: "+error); }
+            try { TransportLifecycleRepairs.Install(Logger); }
+            catch(Exception error) { Logger.LogWarning("[Transport] Retaining native transport: "+error); }
             try { NetworkDiagnostics.Install(); }
-            catch(Exception error) { Logger.LogWarning("[PeerFlow] Diagnostics unavailable: "+error); }
+            catch(Exception error)
+            {
+                NetworkDiagnostics.Uninstall();
+                Logger.LogWarning("[PeerFlow] Diagnostics unavailable: "+error);
+            }
             try { SignalIndicator.Install(Logger); }
             catch(Exception error) { Logger.LogWarning("[Signal] Indicator unavailable: "+error); }
             SceneManager.activeSceneChanged += SignalSceneChanged;
@@ -508,7 +517,8 @@ namespace Silksong.CoopAssist
             new Harmony("silksong.coopassist.playermotion").UnpatchSelf();
             new Harmony("silksong.coopassist.hitfeedback").UnpatchSelf();
             new Harmony("silksong.coopassist.playbackmetrics").UnpatchSelf();
-            new Harmony("silksong.coopassist.receiveallocations").UnpatchSelf();
+            TransportLifecycleRepairs.Uninstall();
+            NetworkDiagnostics.Uninstall();
             PlaybackDiagnostics.Clear();
             if(head!=null)Destroy(head);
             SceneManager.activeSceneChanged -= SignalSceneChanged;

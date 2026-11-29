@@ -10,6 +10,7 @@ namespace Silksong.CoopAssist
 {
     internal static class NetworkDiagnostics
     {
+        const string PatchId = "silksong.coopassist.networkmetrics";
         internal static readonly PeerFlowMetrics Metrics=new PeerFlowMetrics();
         static readonly DispatchDelayMeter hostDispatch=new DispatchDelayMeter();
         sealed class Destination {internal ushort Id;}
@@ -21,7 +22,7 @@ namespace Silksong.CoopAssist
         static Func<object,object> clientData,hostData;
         static Func<object,IList> instances;
         static double reportAt=PlayerMotionRepairs.Now;
-        static bool installed;
+        static volatile bool installed;
 
         internal static void Install()
         {
@@ -33,7 +34,7 @@ namespace Silksong.CoopAssist
             hostSequence=NativeFlowBindings.Read<ushort>(hostPacket,"Sequence");
             clientData=NativeFlowBindings.PlayerData(clientPacket);hostData=NativeFlowBindings.PlayerData(hostPacket);
             instances=NativeFlowBindings.Read<IList>(T("SSMP.Networking.Packet.Data.RawPacketDataCollection"),"DataInstances");
-            var h=new Harmony("silksong.coopassist.networkmetrics");
+            var h=new Harmony(PatchId);
             Patch(h,T("SSMP.Networking.Packet.PacketManager"),"HandleClientUpdatePacket",nameof(ClientDecoded));
             Patch(h,T("SSMP.Networking.Packet.PacketManager"),"HandleServerUpdatePacket",nameof(HostDecoded));
             Patch(h,T("SSMP.Game.Server.ServerManager"),"OnPlayerUpdate",nameof(HostApplied));
@@ -46,6 +47,11 @@ namespace Silksong.CoopAssist
                     prefix:new HarmonyMethod(typeof(NetworkDiagnostics),nameof(BeforeSend)),
                     postfix:new HarmonyMethod(typeof(NetworkDiagnostics),nameof(AfterSend)));
             installed=true;
+        }
+        internal static void Uninstall()
+        {
+            installed = false;
+            new Harmony(PatchId).UnpatchSelf();
         }
         static void Patch(Harmony h,Type type,string name,string prefix)
             =>h.Patch(AccessTools.Method(type,name),prefix:new HarmonyMethod(typeof(NetworkDiagnostics),prefix));

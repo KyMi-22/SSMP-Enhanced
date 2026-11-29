@@ -48,6 +48,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Enhancement tests failed' }
 & (Join-Path $PSScriptRoot 'Test-NetworkDiagnostics.ps1')
 & (Join-Path $PSScriptRoot 'Test-NativeFlowBindings.ps1')
 & (Join-Path $PSScriptRoot 'Test-ReceiveScratch.ps1')
+& (Join-Path $PSScriptRoot 'Test-TransportLifecycle.ps1')
 
 & (Join-Path $PSScriptRoot 'Test-TeamTravel.ps1')
 & (Join-Path $PSScriptRoot 'Test-TeamControls.ps1')

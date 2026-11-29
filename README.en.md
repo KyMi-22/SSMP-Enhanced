@@ -34,6 +34,7 @@ Requirements:
 - Game **1.0.30000**, default path `D:\Game\Hollow Knight Silksong` (use `tools/Build.ps1 -GameRoot` for another location)
 - **SSMP 0.4.142** and **ModMenu 0.8.0** installed in that game folder (the build references them; they are not part of this repository)
 - .NET SDK 9.0.315 (the scripts use Roslyn's `csc`)
+- 64-bit Python 3.8 or later (the regression suite uses it to run loopback DTLS tests in the game's Mono runtime)
 - AaXuanYuanTi font: put it at `assets/Fonts/AaXuanYuanTi-2.ttf`, or have the coop package installed in the game folder (it ships the font). See [assets/Fonts/README.md](assets/Fonts/README.md).
 
 Pipeline: `tools/Build.ps1` → `tools/Test.ps1` → `tools/Audit.ps1` → `tools/Export-Release.ps1`. A full package needs an extracted game template and `tools/Export-Package.ps1 -TemplateRoot <dir>`.

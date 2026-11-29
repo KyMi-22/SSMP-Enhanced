@@ -6,6 +6,6 @@ namespace Silksong.CoopAssist
         internal const string PluginVersion = "0.3.2";
         internal const string NetworkVersion = PluginVersion + "-std3";
         public const string Version = PluginVersion + "-standard";
-        public const string Revision = "20261120-vendor-borrow";
+        public const string Revision = "20261129-network-maintenance";
     }
 }

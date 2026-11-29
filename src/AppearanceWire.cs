@@ -33,32 +33,45 @@ namespace Silksong.CoopAssist
         };
         public static bool CanSend(bool connected, object addonId) => connected && addonId is byte;
     }
-    public sealed class AppearanceLedger
+    internal sealed class PeerAppearanceRelay<TValue, TPacket>
     {
-        readonly Dictionary<ushort,string> latest=new Dictionary<ushort,string>();
-        readonly object gate=new object();
-        public Appearance Publish(ushort authenticatedId,string colour)
+        readonly Func<ushort, bool> isOnline;
+        readonly Func<ushort, TValue, TPacket> createPacket;
+        readonly Action<TPacket> broadcast;
+        readonly Action<TPacket, ushort> send;
+        readonly Dictionary<ushort, TValue> latest = new Dictionary<ushort, TValue>();
+        readonly object gate = new object();
+
+        internal PeerAppearanceRelay(Func<ushort, bool> isOnline, Func<ushort, TValue, TPacket> createPacket,
+            Action<TPacket> broadcast, Action<TPacket, ushort> send)
         {
-            if(!Appearance.Valid(colour))throw new ArgumentException("Invalid colour");
-            lock(gate)latest[authenticatedId]=colour;
-            return new Appearance{Id=authenticatedId,Colour=colour};
+            this.isOnline = isOnline;
+            this.createPacket = createPacket;
+            this.broadcast = broadcast;
+            this.send = send;
         }
-        public Appearance[] Snapshot(){lock(gate)return latest.Select(p=>new Appearance{Id=p.Key,Colour=p.Value}).ToArray();}
-        public void Remove(ushort id){lock(gate)latest.Remove(id);}
-        public void Clear(){lock(gate)latest.Clear();}
-    }
-    public sealed class NameStyleLedger
-    {
-        readonly Dictionary<ushort,byte> latest=new Dictionary<ushort,byte>();
-        readonly object gate=new object();
-        public NameStyleMessage Publish(ushort authenticatedId,byte flags)
+
+        internal void Publish(ushort peer, TValue value)
         {
-            if(flags>1)throw new ArgumentException("Unsupported name style");
-            lock(gate)latest[authenticatedId]=flags;
-            return new NameStyleMessage{Id=authenticatedId,Flags=flags};
+            if (!isOnline(peer)) return;
+            bool changed;
+            KeyValuePair<ushort, TValue>[] roster;
+            lock (gate)
+            {
+                changed = !latest.TryGetValue(peer, out var previous) ||
+                    !EqualityComparer<TValue>.Default.Equals(previous, value);
+                if (changed) latest[peer] = value;
+                roster = latest.Count > 1 ? latest.ToArray() : Array.Empty<KeyValuePair<ushort, TValue>>();
+            }
+            if (changed) broadcast(createPacket(peer, value));
+            // Each heartbeat refreshes the requester to repair stale UDP resends or missed rows.
+            // Only a changed value needs to be sent to the entire room.
+            foreach (var saved in roster)
+                if (saved.Key != peer && isOnline(saved.Key))
+                    send(createPacket(saved.Key, saved.Value), peer);
         }
-        public NameStyleMessage[] Snapshot(){lock(gate)return latest.Select(p=>new NameStyleMessage{Id=p.Key,Flags=p.Value}).ToArray();}
-        public void Remove(ushort id){lock(gate)latest.Remove(id);}
-        public void Clear(){lock(gate)latest.Clear();}
+
+        internal void Remove(ushort peer) { lock (gate) latest.Remove(peer); }
+        internal void Clear() { lock (gate) latest.Clear(); }
     }
 }

@@ -25,6 +25,7 @@ Silksong Coop 是为《空洞骑士：丝之歌》小队游玩维护的整合项
 - 游戏 **1.0.30000**，目录默认为 `D:\Game\Hollow Knight Silksong`（其它位置用 `tools/Build.ps1 -GameRoot` 指定）
 - 游戏目录里已安装 **SSMP 0.4.142** 与 **ModMenu 0.8.0**（构建直接引用它们，不随仓库分发）
 - .NET SDK 9.0.315（脚本使用 Roslyn 的 `csc`）
+- 64 位 Python 3.8 或更新版本（回归测试用它启动游戏的 Mono，执行本机 DTLS 测试）
 - Aa轩辕体：放到 `assets/Fonts/AaXuanYuanTi-2.ttf`，或让游戏目录里装着合作版（自带该字体）。详见 [assets/Fonts/README.md](assets/Fonts/README.md)
 
 流程：`tools/Build.ps1` → `tools/Test.ps1` → `tools/Audit.ps1` → `tools/Export-Update.ps1`。完整包需要一份解压好的游戏模板，通过 `tools/Export-Package.ps1 -TemplateRoot <目录>` 指定。

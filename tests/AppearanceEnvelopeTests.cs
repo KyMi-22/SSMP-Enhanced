@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using SSMP.Networking.Packet;
@@ -39,6 +40,77 @@ static class AppearanceEnvelopeTests
         if(includeAnchor)Check(((HostAnchor)result[(byte)0]).Scene=="Bone_11","anchor survives colour relay");
         return (IPacketData)result[(byte)kind];
     }
+    static Appearance CheckAppearanceRelay(Appearance received)
+    {
+        var online = new HashSet<ushort> { 0, 1 };
+        var broadcasts = new List<Appearance>();
+        var replays = new List<(Appearance Data, ushort Recipient)>();
+        var failBroadcast = false;
+        var colours = new PeerAppearanceRelay<string, Appearance>(online.Contains,
+            (peer, colour) => new Appearance { Id = peer, Colour = colour },
+            data =>
+            {
+                if (failBroadcast) throw new InvalidOperationException("Native send queue is full");
+                broadcasts.Add(data);
+            },
+            (data, peer) => replays.Add((data, peer)));
+        colours.Publish(0, received.Colour);
+        var forwarded = broadcasts.Single();
+        Check(forwarded.Id == 0 && forwarded.Colour == received.Colour, "relay uses authenticated sender despite a claimed ID");
+        colours.Publish(0, received.Colour);
+        Check(broadcasts.Count == 1 && replays.Count == 0, "single-player heartbeat sends no duplicate data");
+        colours.Publish(65535, "00000000");
+        Check(broadcasts.Count == 1, "disconnected players cannot publish");
+        colours.Publish(1, "FF3300FF");
+        var join = replays.Single();
+        Check(broadcasts.Count == 2 && join.Recipient == 1 && join.Data.Id == 0 &&
+            join.Data.Colour == received.Colour, "first publication announces joiner and replays the existing roster");
+
+        colours.Publish(0, "FFFFFFFF");
+        Check(broadcasts.Count == 3 && broadcasts.Last().Colour == "FFFFFFFF", "changed colour immediately reaches the room");
+        replays.Clear();
+        colours.Publish(1, "FF3300FF");
+        var repair = replays.Single();
+        Check(broadcasts.Count == 3 && repair.Recipient == 1 && repair.Data.Id == 0 &&
+            repair.Data.Colour == "FFFFFFFF", "requester's next heartbeat repairs a stale UDP resend without a room broadcast");
+        failBroadcast = true;
+        try
+        {
+            colours.Publish(0, "11111111");
+            Check(false, "failed broadcast must throw");
+        }
+        catch (InvalidOperationException) { }
+        failBroadcast = false;
+        replays.Clear();
+        colours.Publish(1, "FF3300FF");
+        Check(broadcasts.Count == 3 && replays.Single().Data.Colour == "11111111",
+            "a recipient heartbeat replays the latest value after a failed broadcast");
+
+        online.Remove(0);
+        replays.Clear();
+        colours.Publish(1, "FF3300FF");
+        Check(replays.Count == 0, "replay skips peers that have already left");
+        colours.Remove(0);
+        online.Add(0);
+        colours.Publish(0, "11111111");
+        Check(broadcasts.Count == 4 && replays.Single().Recipient == 0, "reused player ID starts with a fresh relay");
+        colours.Clear();
+        replays.Clear();
+        colours.Publish(1, "FF3300FF");
+        Check(broadcasts.Count == 5 && replays.Count == 0, "room shutdown drops all previous identities");
+
+        var styleBroadcasts = new List<NameStyleMessage>();
+        var styles = new PeerAppearanceRelay<byte, NameStyleMessage>(online.Contains,
+            (peer, flags) => new NameStyleMessage { Id = peer, Flags = flags },
+            styleBroadcasts.Add, (_, _) => { });
+        styles.Publish(0, 0);
+        styles.Publish(0, 1);
+        styles.Publish(0, 1);
+        Check(styleBroadcasts.Count == 2 && styleBroadcasts.All(data => data.Id == 0) &&
+            !styleBroadcasts[0].Bold && styleBroadcasts[1].Bold, "regular and bold name styles broadcast only on change");
+        return forwarded;
+    }
+
     static void Main()
     {
         Check(!AppearanceWire.CanSend(true,null),"transport connected before addon auth is not ready");
@@ -47,50 +119,35 @@ static class AppearanceEnvelopeTests
         var original=new Appearance{Id=65535,Colour="00FF11FF"};
         var received=(Appearance)ThroughEnvelope("ServerUpdatePacket",original,id=>AppearanceWire.ServerData((AssistPacket)id));
         Check(received.Colour==original.Colour,"client to server single envelope");
-        var ledger=new AppearanceLedger();
-        var forwarded=ledger.Publish(0,received.Colour);
-        Check(forwarded.Id==0,"authenticated sender replaces claimed ID");
+        var forwarded=CheckAppearanceRelay(received);
         var batch=new PacketDataCollection<Appearance>();batch.DataInstances.Add(forwarded);
         var old=(Appearance)ThroughEnvelope("ClientUpdatePacket",batch,id=>id==0?(IPacketData)new HostAnchor():new Appearance());
         Check(!Appearance.Valid(old.Colour),"reproduce 0.2.0 collection/single decoder mismatch");
         for(ushort n=0;n<100;n++)
         {
             var both=new PacketDataCollection<Appearance>();
-            both.DataInstances.Add(ledger.Publish(0,"00FF11FF"));both.DataInstances.Add(ledger.Publish(1,"FF3300FF"));
+            both.DataInstances.Add(new Appearance{Id=0,Colour="00FF11FF"});
+            both.DataInstances.Add(new Appearance{Id=1,Colour="FF3300FF"});
             var decoded=(RawPacketDataCollection)ThroughEnvelope("ClientUpdatePacket",both,id=>AppearanceWire.ClientData((AssistPacket)id),true);
             var rows=decoded.DataInstances.Cast<Appearance>().ToArray();
             Check(rows.Length==2&&rows[0].Id==0&&rows[1].Id==1,"multiple players remain distinct");
             Check(rows[0].Colour=="00FF11FF"&&rows[1].Colour=="FF3300FF","server to clients colour batch");
         }
-        Check(ledger.Snapshot().Length==2,"late join snapshot");
-        ledger.Remove(1);Check(ledger.Snapshot().Length==1,"disconnect removes stale identity");
-        ledger.Clear();Check(ledger.Snapshot().Length==0,"room shutdown clears colours");
-        var styles=new NameStyleLedger();
         for(int i=0;i<20;i++)
         {
             var sent=new NameStyleMessage{Id=65535,Flags=(byte)(i%2)};
             var atServer=(NameStyleMessage)ThroughEnvelope("ServerUpdatePacket",sent,id=>AppearanceWire.ServerData((AssistPacket)id),false,AssistPacket.NameStyle);
             Check(atServer.Valid && atServer.Bold==(i%2==1),"name style client-to-server codec");
-            var authenticated=styles.Publish(0,atServer.Flags);
-            Check(authenticated.Id==0,"style cannot claim another player's ID");
             var rows=new PacketDataCollection<NameStyleMessage>();
-            rows.DataInstances.Add(authenticated);rows.DataInstances.Add(styles.Publish(1,(byte)(1-atServer.Flags)));
+            rows.DataInstances.Add(new NameStyleMessage{Id=0,Flags=atServer.Flags});
+            rows.DataInstances.Add(new NameStyleMessage{Id=1,Flags=(byte)(1-atServer.Flags)});
             var atClient=(RawPacketDataCollection)ThroughEnvelope("ClientUpdatePacket",rows,id=>AppearanceWire.ClientData((AssistPacket)id),true,AssistPacket.NameStyle);
             var decoded=atClient.DataInstances.Cast<NameStyleMessage>().ToArray();
             Check(decoded.Length==2 && decoded[0].Id==0 && decoded[1].Id==1,"style collection preserves separate peers");
             Check(decoded[0].Bold!=decoded[1].Bold,"peer bold settings remain independent");
         }
-        Check(styles.Snapshot().Length==2,"late join replays current name styles");
-        var copied=styles.Snapshot();copied[0].Flags=255;
-        Check(styles.Snapshot().All(row=>row.Valid),"replay snapshot cannot mutate stored styles");
         for(int flags=2;flags<256;flags++)
-        {
             Check(!new NameStyleMessage{Flags=(byte)flags}.Valid,"reject unsupported style bits");
-            bool rejected=false;try{styles.Publish(2,(byte)flags);}catch(ArgumentException){rejected=true;}
-            Check(rejected,"ledger rejects invalid styles before relay");
-        }
-        styles.Remove(1);Check(styles.Snapshot().Length==1,"disconnect clears style identity");
-        styles.Clear();Check(styles.Snapshot().Length==0,"shutdown clears styles");
         var mapState=new SharedMapProgress{Flags=17,Quill=2};
         for(int i=0;i<80;i++)mapState.Rooms[1].Add("Mapped_Room_"+i);
         var mapToken=Guid.NewGuid().ToString("N");var mapEpoch=Guid.NewGuid().ToString("N");
