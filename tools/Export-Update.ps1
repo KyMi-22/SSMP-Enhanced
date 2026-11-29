@@ -1,8 +1,10 @@
-param([string]$Version,[string]$OutputPath)
+param([string]$Version,[string]$OutputPath,[string]$GameRoot='D:\Game\Hollow Knight Silksong')
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $dll=Join-Path $root 'build/Silksong.CoopAssist.dll'
-Add-Type -Path (Join-Path $root 'upstream-release/silksong-coop-mod-0.4.142/BepInEx_win_x64_5.4.23.4/BepInEx/core/Mono.Cecil.dll')
+$cecil=Join-Path $root 'upstream-release/silksong-coop-mod-0.4.142/BepInEx_win_x64_5.4.23.4/BepInEx/core/Mono.Cecil.dll'
+if(-not (Test-Path -LiteralPath $cecil)){$cecil=Join-Path $GameRoot 'BepInEx/core/Mono.Cecil.dll'}
+Add-Type -Path $cecil
 $built=[Mono.Cecil.AssemblyDefinition]::ReadAssembly($dll)
 try{
     $release=$built.MainModule.GetType('Silksong.CoopAssist.ReleaseInfo')

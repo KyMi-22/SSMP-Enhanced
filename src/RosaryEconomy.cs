@@ -18,7 +18,7 @@ namespace Silksong.CoopAssist
 
         sealed class Purchase
         {
-            internal object Target, Menu;
+            internal object Target, Menu, MenuOpening;
             internal DialogueYesNoBox BenchBox;
             internal string Name, Place, Scene, Request, Peer;
             internal int Price, Amount;
@@ -47,8 +47,9 @@ namespace Silksong.CoopAssist
         // The loan clock advances in memory; it only piggybacks on a save the game already makes.
         bool loanClockDirty;
         float nextRosaryTick, nextRosaryHello, nextRosarySend, nextRosarySave;
-        int rosaryGeneration, rosaryPaymentCursor;
+        int rosaryGeneration, rosaryGrantCursor, rosaryPaymentCursor;
         readonly List<RosaryMessage> sendAfterSave = new List<RosaryMessage>();
+        readonly HashSet<string> unsavedAutoPayments = new HashSet<string>();
         RosaryLedger Ledger => rosarySave?.Ledger;
         string RosaryIdentity = "";
         bool LoansOpen => Hosting ? loanSetting.Value : roomLoans;
@@ -150,6 +151,7 @@ namespace Silksong.CoopAssist
             rosaryGeneration++;
             rosarySaving = rosaryDirty = loanClockDirty = rosaryFailed = false;
             sendAfterSave.Clear();
+            unsavedAutoPayments.Clear();
             ledgerOpen = false;
             purchase = null;
             rosaryAsks.Clear();
@@ -164,6 +166,7 @@ namespace Silksong.CoopAssist
             rosaryIdentitySaved = rosarySave?.Exists == true;
             RosaryPurchaseHooks.ClearPayments();
             nextRosaryHello = nextRosarySend = nextRosarySave = 0;
+            rosaryGrantCursor = rosaryPaymentCursor = 0;
         }
 
         void SaveRosaries()
@@ -212,22 +215,19 @@ namespace Silksong.CoopAssist
                         return;
                     }
                     rosaryIdentitySaved = true;
+                    // No wallet debits can start while this save is in progress.
+                    unsavedAutoPayments.Clear();
                     foreach (var message in messages) SendRosary(message);
                     nextRosarySend = 0;
                 });
             };
         }
 
-        // A departing peer keeps no route and no pending grant: return whatever it had not answered yet.
+        // A grant may already have reached the borrower. Reconcile it using the saved outcome on reconnect.
         internal void ForgetRosaryPeer(ushort peerId)
         {
-            rosaryPeers.TryGetValue(peerId, out var identity);
             rosaryPeers.Remove(peerId);
             rosaryRoutes.Remove(peerId);
-            if (Ledger == null || identity == null) return;
-            foreach (var row in Ledger.Transfers.Values.ToArray())
-                if (row.Outgoing && row.Peer == identity)
-                    RefundOfferedLoan(row, "队友离线，借款已退回 " + row.Amount + " 念珠。");
         }
 
         void ClearRosarySession()
@@ -353,7 +353,8 @@ namespace Silksong.CoopAssist
         bool OpenContribution(object target, object menu, int price, string name, bool bench, DialogueYesNoBox box)
         {
             if (!ReadyToAsk(price)) return false;
-            if (purchase != null && ReferenceEquals(purchase.Target, target))
+            var opening = RosaryPurchaseHooks.ShopOpening(menu);
+            if (SamePurchase(target, menu, opening))
             {
                 purchase.Expires = Time.unscaledTime + 45;
                 return true;
@@ -361,7 +362,7 @@ namespace Silksong.CoopAssist
             CancelRosaryPurchase();
             var manager = global::GameManager.instance;
             purchase = new Purchase {
-                Target = target, Menu = menu, BenchBox = box, Price = price, Name = name, Scene = Scene,
+                Target = target, Menu = menu, MenuOpening = opening, BenchBox = box, Price = price, Name = name, Scene = Scene,
                 Place = manager.GetFormattedMapZoneString(manager.GetCurrentMapZoneEnum()),
                 Mode = bench ? RosaryMode.Bench : RosaryMode.Pool, Expires = Time.unscaledTime + 45
             };
@@ -383,11 +384,16 @@ namespace Silksong.CoopAssist
             price > SpendableRosaries && price <= RosaryLedger.MaxAmount &&
             api.ClientManager.Players.Any(IsRosaryPeer);
 
+        bool SamePurchase(object target, object menu, object opening) =>
+            purchase != null && ReferenceEquals(purchase.Target, target) &&
+            ReferenceEquals(purchase.Menu, menu) && ReferenceEquals(purchase.MenuOpening, opening);
+
         // Borrow the shortfall from one teammate: their wallet pays us, we buy at full price and owe them.
         internal bool BeginRosaryLoan(object target, object menu, int price, string name)
         {
             if (!LoansOpen || !ReadyToAsk(price)) return false;
-            if (purchase != null && ReferenceEquals(purchase.Target, target))
+            var opening = RosaryPurchaseHooks.ShopOpening(menu);
+            if (SamePurchase(target, menu, opening))
             {
                 purchase.Expires = Time.unscaledTime + 90;
                 return true;
@@ -395,7 +401,7 @@ namespace Silksong.CoopAssist
             CancelRosaryPurchase();
             var manager = global::GameManager.instance;
             purchase = new Purchase {
-                Target = target, Menu = menu, Price = price, Name = name, Scene = Scene,
+                Target = target, Menu = menu, MenuOpening = opening, Price = price, Name = name, Scene = Scene,
                 Place = manager.GetFormattedMapZoneString(manager.GetCurrentMapZoneEnum()),
                 Mode = RosaryMode.Loan, Stage = RosaryStage.ConfirmBorrow, Expires = Time.unscaledTime + 90
             };
@@ -481,7 +487,7 @@ namespace Silksong.CoopAssist
             ChangeWallet(-row.Amount);
             rosaryDirty = true;
             SayChat(ask.Mode == RosaryMode.Loan
-                ? "已借出 " + row.Amount + " 念珠给队友，等他还。"
+                ? "已为队友预留 " + row.Amount + " 念珠，等待对方确认到账。"
                 : "已同意补差 " + row.Amount + " 念珠，等待队友完成购买。");
         }
 
@@ -523,7 +529,7 @@ namespace Silksong.CoopAssist
             if (current == null || !CanReceiveRosaries(grant.Amount))
             {
                 RejectGrant(grant);
-                if (current != null) RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu);
+                if (current != null) RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu, current.MenuOpening);
                 return;
             }
             var row = MakeTransfer(grant, false);
@@ -535,9 +541,8 @@ namespace Silksong.CoopAssist
             rosaryDirty = true;
             var accepted = NewRosaryMessage(RosaryKind.Accepted, row.Peer, row.Id);
             sendAfterSave.Add(accepted);
-            SayChat("已借到 " + grant.Amount + " 念珠，继续购买。");
-            if (!RosaryPurchaseHooks.ResumePurchase(current.Target, current.Menu, current.Price))
-                SayChat("已借到念珠，请回到商店再次确认购买。");
+            var resumed = RosaryPurchaseHooks.ResumePurchase(current.Target, current.Menu, current.MenuOpening, current.Price);
+            SayChat("已借到 " + grant.Amount + (resumed ? " 念珠。" : " 念珠，请回到商店再次确认购买。"));
         }
 
         void RejectGrant(RosaryMessage message)
@@ -545,22 +550,8 @@ namespace Silksong.CoopAssist
             var row = MakeTransfer(message, false);
             row.State = RosaryTransferState.Rejected;
             Ledger.Transfers[row.Id] = row;
-            // Tell the lender now instead of waiting for the next grant retry, so it refunds immediately.
-            SendRosary(NewRosaryMessage(RosaryKind.Rejected, message.From, message.Id));
+            sendAfterSave.Add(NewRosaryMessage(RosaryKind.Rejected, message.From, message.Id));
             rosaryDirty = true;
-        }
-
-        // The lender paid but the borrower never confirmed: hand the money back and close the row.
-        void RefundOfferedLoan(RosaryTransfer row, string message)
-        {
-            if (row == null || Ledger == null || !Ledger.Transfers.TryGetValue(row.Id, out var current) ||
-                !current.Outgoing || current.State != RosaryTransferState.Offered) return;
-            if (!CanReceiveRosaries(current.Amount)) return;
-            ChangeWallet(current.Amount);
-            current.State = RosaryTransferState.Rejected;
-            SendRosary(NewRosaryMessage(RosaryKind.Rejected, current.Peer, current.Id));
-            rosaryDirty = true;
-            SayChat(message);
         }
 
         void CancelRosaryPurchase()
@@ -569,7 +560,7 @@ namespace Silksong.CoopAssist
             purchase = null;
             if (current == null) return;
             if (current.Grant is RosaryMessage grant && Ledger != null) RejectGrant(grant);
-            RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu);
+            RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu, current.MenuOpening);
         }
 
         void CancelLoanPurchase()
@@ -590,7 +581,7 @@ namespace Silksong.CoopAssist
             if (!CanWriteWallet || !Ledger.Transfers.TryGetValue(message.Id, out var row)) return;
             if (!row.Outgoing)
             {
-                // The lender withdrew before our acceptance landed: close the loan and hand the credited money back.
+                // Older revisions can withdraw a published grant before they receive our acceptance.
                 if (message.Kind != RosaryKind.Rejected || row.Mode != RosaryMode.Loan || row.Refunded ||
                     row.State != RosaryTransferState.Accepted || row.Peer != message.From) return;
                 var giveBack = Math.Min(row.Balance, Math.Max(0, SpendableRosaries));
@@ -748,7 +739,7 @@ namespace Silksong.CoopAssist
             {
                 var payment = PayFromLooseRosaries(row, false);
                 if (payment == null) break;
-                SayChat("逾期未还，已自动归还 " + payment.Amount + " 颗散装念珠给「" + row.Name + "」。");
+                SayChat("逾期未还，已扣除 " + payment.Amount + " 颗散装念珠，存档后向「" + row.Name + "」发送还款。");
             }
         }
 
@@ -760,7 +751,11 @@ namespace Silksong.CoopAssist
             if (payment == null) return null;
             ChangeWallet(-payment.Amount);
             if (immediate) rosaryDirty = true;
-            else loanClockDirty = true;
+            else
+            {
+                loanClockDirty = true;
+                unsavedAutoPayments.Add(payment.Id);
+            }
             return payment;
         }
 
@@ -805,21 +800,24 @@ namespace Silksong.CoopAssist
                 message.At = toll.At;
                 SendRosary(message);
             }
-            int remaining = 8;
             var online = new HashSet<string>(api.ClientManager.Players.Where(p => rosaryPeers.ContainsKey(p.Id))
                 .Select(p => rosaryPeers[p.Id]));
-            foreach (var row in Ledger.Transfers.Values)
+            var grants = Ledger.Transfers.Values.Where(row => row.Outgoing &&
+                row.State == RosaryTransferState.Offered && online.Contains(row.Peer)).ToArray();
+            var grantCount = Math.Min(8, grants.Length);
+            for (var index = 0; index < grantCount; index++)
             {
-                if (!row.Outgoing || row.State != RosaryTransferState.Offered || !online.Contains(row.Peer)) continue;
+                var row = grants[(rosaryGrantCursor + index) % grants.Length];
                 var message = NewRosaryMessage(RosaryKind.Grant, row.Peer, row.Id);
                 message.Mode = row.Mode;
                 message.Amount = row.Amount;
                 SendRosary(message);
-                if (--remaining == 0) break;
             }
+            if (grantCount > 0) rosaryGrantCursor = (rosaryGrantCursor + grantCount) % grants.Length;
             // Send the outcome when the lender retries its grant. Repayments are independently idempotent.
             if (Ledger.Payments.Count == 0) return;
-            var eligible = Ledger.Payments.Values.Where(payment => online.Contains(Ledger.Transfers[payment.Transfer].Peer)).ToArray();
+            var eligible = Ledger.Payments.Values.Where(payment => !unsavedAutoPayments.Contains(payment.Id) &&
+                online.Contains(Ledger.Transfers[payment.Transfer].Peer)).ToArray();
             if (eligible.Length == 0) return;
             int start = rosaryPaymentCursor % eligible.Length;
             int count = Math.Min(32, eligible.Length);

@@ -43,6 +43,15 @@ try{
     if('SetPurchased' -in (Calls 'ResumePurchase' $purchaseHooks)){
         throw 'A legacy world shop purchase must be reconfirmed in the native shop after borrowing'
     }
+    $installedTargets=@(($purchaseHooks.Methods|Where-Object Name -EQ Install).Body.Instructions |
+        Where-Object {$_.OpCode.Name -eq 'ldstr'} | ForEach-Object {$_.Operand})
+    if('OnPaneStart' -notin $installedTargets -or 'OnPaneEnd' -notin $installedTargets -or
+        'ConfirmNo' -notin $installedTargets -or
+        'Remove' -notin (Calls 'InvalidateSimpleOpening' $purchaseHooks) -or
+        'TryGetValue' -notin (Calls 'IsOriginalSimpleItem' $purchaseHooks) -or
+        'ShopOpening' -notin (Calls 'BeginRosaryLoan') -or 'ShopOpening' -notin (Calls 'OpenContribution')){
+        throw 'A reopened shop must have a fresh confirmation context'
+    }
     $savePrefix=$purchaseHooks.Methods|Where-Object Name -EQ BeforeNativeSave
     if($savePrefix.Parameters[2].ParameterType.FullName -ne 'System.Action`1<System.Boolean>&' -or
         'PrepareRosaryLedgerSave' -notin (Calls 'BeforeNativeSave' $purchaseHooks) -or
@@ -56,7 +65,16 @@ try{
     if('Outgoing' -notin @($make.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.FieldReference]}|ForEach-Object {$_.Operand.Name})){
         throw 'MakeTransfer must mark the lender side as outgoing'
     }
-    if('RefundOfferedLoan' -notin (Calls 'ForgetRosaryPeer')){throw 'A departing lender must get its unclaimed loan back'}
+    if('ChangeWallet' -in (Calls 'ForgetRosaryPeer') -or $plugin.Methods.Name -contains 'RefundOfferedLoan' -or
+        'Add' -notin (Calls 'RejectGrant') -or 'SendRosary' -in (Calls 'RejectGrant')){
+        throw 'A pending grant must reconcile with the borrower after reconnect and use a saved outcome'
+    }
+    $retryBodies=@($plugin.NestedTypes | ForEach-Object {$_.Methods} | Where-Object Name -Like '<RetryRosaryTransfers>b__*')
+    $retryFields=@($retryBodies | ForEach-Object {$_.Body.Instructions} |
+        Where-Object {$_.Operand -is [Mono.Cecil.FieldReference]} | ForEach-Object {$_.Operand.Name})
+    if('Add' -notin (Calls 'PayFromLooseRosaries') -or 'unsavedAutoPayments' -notin $retryFields){
+        throw 'Automatic repayments must wait for the native save before sending'
+    }
     $after=$plugin.Methods|Where-Object Name -EQ AfterSaveLoaded
     $instructions=@($after.Body.Instructions)
     $identityBranch=@($instructions|Where-Object {$_.OpCode.Name -like 'bne.un*' -and $_.Previous.OpCode.Name -eq 'ldarg.2' -and $_.Previous.Previous.Operand.Name -eq 'pendingResyncReload'})

@@ -20,6 +20,7 @@ namespace Silksong.CoopAssist
         static readonly MethodInfo RequiredItems = AccessTools.Method(typeof(ShopItemStats), "HasRequiredItems");
         static readonly MethodInfo SelectedSimpleItem = AccessTools.Method(typeof(SimpleShopMenu), "GetCurrentSelectedItem");
         static readonly FieldInfo CurrencyQueue = AccessTools.Field(typeof(CurrencyManager), "currencyQueue");
+        static readonly ConditionalWeakTable<SimpleShopMenu, object> SimpleShopOpenings = new ConditionalWeakTable<SimpleShopMenu, object>();
         static readonly ConditionalWeakTable<object, RosaryTransfer> Contributions = new ConditionalWeakTable<object, RosaryTransfer>();
         static readonly ConditionalWeakTable<Fsm, BenchConfirmation> BenchConfirmations = new ConditionalWeakTable<Fsm, BenchConfirmation>();
         static readonly Type ScenePath = typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.ScenePath", true);
@@ -43,6 +44,10 @@ namespace Silksong.CoopAssist
             Patch(typeof(ShopItem), "SetPurchased", prefix: nameof(PayForShopItem), finalizer: nameof(AfterShopPurchase));
             hooks.Patch(AccessTools.Method(typeof(ShopItem), "SetPurchased"),
                 transpiler: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(RouteGeoPayment)));
+            Patch(typeof(SimpleShopMenu), "OnPaneStart", prefix: nameof(InvalidateSimpleOpening));
+            Patch(typeof(SimpleShopMenu), "OnPaneEnd", prefix: nameof(InvalidateSimpleOpening));
+            hooks.Patch(AccessTools.Method(typeof(SimpleShopMenu), nameof(SimpleShopMenu.ConfirmNo), Type.EmptyTypes),
+                prefix: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(InvalidateSimpleOpening)));
             Patch(typeof(SimpleShopMenu), "OnSubmitPressed", postfix: nameof(OfferSimpleItem));
             hooks.Patch(AccessTools.Method(typeof(SimpleShopMenu), "OnSubmitPressed"),
                 transpiler: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(AllowFundedSimpleItem)));
@@ -137,8 +142,14 @@ namespace Silksong.CoopAssist
         static bool ActivePane(MonoBehaviour menu) => menu != null && menu.isActiveAndEnabled &&
             Value(menu, "pane") is InventoryPaneBase pane && pane != null && pane.IsPaneActive;
 
-        static bool IsOriginalSimpleItem(SimpleShopMenu menu, object target) =>
-            ActivePane(menu) && ReferenceEquals(SimpleItem(menu), target);
+        static void InvalidateSimpleOpening(SimpleShopMenu __instance) => SimpleShopOpenings.Remove(__instance);
+
+        internal static object ShopOpening(object menu) =>
+            menu is SimpleShopMenu simple ? SimpleShopOpenings.GetValue(simple, _ => new object()) : null;
+
+        static bool IsOriginalSimpleItem(SimpleShopMenu menu, object target, object opening) =>
+            ActivePane(menu) && SimpleShopOpenings.TryGetValue(menu, out var current) &&
+            ReferenceEquals(current, opening) && ReferenceEquals(SimpleItem(menu), target);
 
         static bool IsOriginalPrompt(DialogueYesNoBox box, object target) => ActivePane(box) &&
             Value(box, "currentYes") is Action yes && ReferenceEquals(yes.Target, target);
@@ -152,14 +163,14 @@ namespace Silksong.CoopAssist
         }
 
         // Resume the purchase the borrow flow interrupted, now that the borrowed rosaries are in the wallet.
-        internal static bool ResumePurchase(object target, object menu, int price)
+        internal static bool ResumePurchase(object target, object menu, object opening, int price)
         {
             try
             {
                 if (SpendableRosaries(PlayerData.instance) < price) return false;
                 if (menu is SimpleShopMenu simple)
                 {
-                    if (!IsOriginalSimpleItem(simple, target) ||
+                    if (!IsOriginalSimpleItem(simple, target, opening) ||
                         !(target is ISimpleShopItem selected) || selected.GetCost() != price || selected.DelayPurchase())
                         return false;
                     simple.ConfirmYes();
@@ -183,11 +194,11 @@ namespace Silksong.CoopAssist
         }
 
         // Back to the vendor's item list when the borrow flow is dropped.
-        internal static void CloseNativeConfirm(object target, object menu)
+        internal static void CloseNativeConfirm(object target, object menu, object opening)
         {
             try
             {
-                if (menu is SimpleShopMenu simple && IsOriginalSimpleItem(simple, target) &&
+                if (menu is SimpleShopMenu simple && IsOriginalSimpleItem(simple, target, opening) &&
                     Value(simple, "state")?.ToString() == "Confirm")
                     simple.ConfirmNo();
                 else if (menu is DialogueYesNoBox box && IsOriginalPrompt(box, target)) box.SelectNo();

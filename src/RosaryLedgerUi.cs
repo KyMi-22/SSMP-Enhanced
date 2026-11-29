@@ -190,7 +190,7 @@ namespace Silksong.CoopAssist
             CenterDialog(BorrowDialogId, 170, "等待队友同意", () =>
             {
                 DialogLine("已向 " + LenderName(current.Peer) + " 借 " + current.Amount + " 念珠，等待同意…");
-                DialogLine("对方同意后会自动买下这件商品并扣款。");
+                DialogLine("对方同意后念珠会到账，部分商店需再次确认购买。");
                 if (GUILayout.Button("取消借款")) CancelRosaryPurchase();
             });
             return true;
@@ -344,14 +344,14 @@ namespace Silksong.CoopAssist
                     GUI.color = previous;
                 }
             }
-            // Loans the lender already paid for but nobody confirmed: visible, and withdrawable.
+            // Published grants reconcile against the borrower's saved outcome on reconnect.
             foreach (var pending in Ledger.Transfers.Values.Where(row =>
                 row.Outgoing && row.State == RosaryTransferState.Offered).OrderBy(row => row.Id))
             {
                 GUILayout.BeginHorizontal();
                 GUILayout.Label(pending.Name, ledgerText, GUILayout.Width(108));
-                GUILayout.Label("待对方确认 · " + pending.Amount + " 念珠", ledgerText);
-                if (GUILayout.Button("撤回并退回", ledgerButton)) RefundOfferedLoan(pending, "借款已撤回，念珠已退回。");
+                var status = PeerOnline(pending.Peer) ? "待对方确认" : "待对方重连确认";
+                GUILayout.Label(status + " · " + pending.Amount + " 念珠", ledgerText);
                 GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();

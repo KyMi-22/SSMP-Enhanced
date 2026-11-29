@@ -1,19 +1,21 @@
 param([string]$GameRoot = 'D:\Game\Hollow Knight Silksong')
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$ssmpRelative = 'BepInEx\plugins\SSMP\SSMP.dll'
-if (-not (Test-Path -LiteralPath (Join-Path $taskRoot $ssmpRelative))) { $ssmpRelative = 'upstream-release\silksong-coop-mod-0.4.142\SSMP\SSMP.dll' }
+$ssmpPath = Join-Path $taskRoot 'BepInEx\plugins\SSMP\SSMP.dll'
+if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot '..\..\BepInEx\plugins\SSMP\SSMP.dll' }
+if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $GameRoot 'BepInEx\plugins\SSMP\SSMP.dll' }
+if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.4.142\SSMP\SSMP.dll' }
 Add-Type -Path (Join-Path $GameRoot 'BepInEx\core\Mono.Cecil.dll')
 $resolver = [Mono.Cecil.DefaultAssemblyResolver]::new()
 $dirs = @((Join-Path $GameRoot 'Hollow Knight Silksong_Data\Managed'), (Join-Path $GameRoot 'BepInEx\core'),
-    (Split-Path -Parent (Join-Path $taskRoot $ssmpRelative)), (Join-Path $taskRoot 'build'))
+    (Split-Path -Parent $ssmpPath), (Join-Path $taskRoot 'build'))
 foreach ($dir in $dirs) { $resolver.AddSearchDirectory($dir) }
 $parameters = [Mono.Cecil.ReaderParameters]::new()
 $parameters.AssemblyResolver = $resolver
 $missing = [Collections.Generic.List[string]]::new()
 $checked = 0
-foreach ($file in @($ssmpRelative, 'build\Silksong.CoopAssist.dll')) {
-    $assembly = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $taskRoot $file), $parameters)
+foreach ($file in @($ssmpPath, (Join-Path $taskRoot 'build\Silksong.CoopAssist.dll'))) {
+    $assembly = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($file, $parameters)
     foreach ($member in $assembly.MainModule.GetMemberReferences()) {
         $scope = $member.DeclaringType.Scope.Name
         if ($scope -notmatch '^(Assembly-CSharp|UnityEngine.*|PlayMaker|BepInEx|0Harmony|SSMP)$') { continue }
@@ -31,7 +33,7 @@ foreach ($file in @($ssmpRelative, 'build\Silksong.CoopAssist.dll')) {
     }
     $assembly.Dispose()
 }
-$ssmp = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $taskRoot $ssmpRelative), $parameters)
+$ssmp = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($ssmpPath, $parameters)
 $bindings = @{
     'SSMP.Game.Client.ClientManager' = @('_coopSave', '_modSettings')
     'SSMP.Game.Client.Save.CoopSave' = @('_rescue', '_checkedMembers', '_waitingMembers')
@@ -87,7 +89,7 @@ foreach ($name in $vignetteBindings.Keys) {
 $borrowHooks = @{
     'DialogueYesNoBox' = @('Open')
     'ShopItem' = @('SetPurchased')
-    'SimpleShopMenu' = @('GetCurrentSelectedItem','ConfirmYes','ConfirmNo')
+    'SimpleShopMenu' = @('GetCurrentSelectedItem','OnPaneStart','OnPaneEnd','ConfirmYes','ConfirmNo')
     'YesNoBox' = @('SelectYes','SelectNo')
     'InventoryPaneBase' = @('get_IsPaneActive')
 }
