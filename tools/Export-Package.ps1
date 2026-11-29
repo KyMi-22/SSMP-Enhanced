@@ -69,8 +69,9 @@ if(Test-Path -LiteralPath $waypointRollback){$replacements['Rollback/CoopAssist-
 $gateRollback=Join-Path $taskRoot 'build/CoopAssist-0.2.9-before-grand-gate-maps.zip'
 if(Test-Path -LiteralPath $gateRollback){$replacements['Rollback/CoopAssist-0.2.9-before-grand-gate-maps.zip']=$gateRollback}
 $previewRollback=Join-Path $taskRoot 'build/CoopAssist-0.2.9-grand-gate-maps.zip'
-if(-not (Test-Path -LiteralPath $previewRollback -PathType Leaf)){throw "Required rollback archive missing: $previewRollback"}
-$replacements['Rollback/CoopAssist-0.2.9-grand-gate-maps.zip']=$previewRollback
+if(Test-Path -LiteralPath $previewRollback -PathType Leaf){
+    $replacements['Rollback/CoopAssist-0.2.9-grand-gate-maps.zip']=$previewRollback
+}
 $priorUpdate=Join-Path $taskRoot 'dist/Silksong-Coop-0.3.0-preview-update.zip'
 if($Version -like '*-standard' -and (Test-Path -LiteralPath $priorUpdate -PathType Leaf)){
     $replacements['Rollback/Silksong-Coop-0.3.0-preview-update.zip']=$priorUpdate

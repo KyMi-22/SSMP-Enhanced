@@ -10,7 +10,7 @@
 
 已有合作版：用同一份 `SSMP-Enhanced-0.3.2-standard.zip` 的 `BepInEx` 覆盖到游戏根目录即可，包内已带同一份 `Fonts/AaXuanYuanTi-2.ttf`。不要删除个人配置、皮肤和存档。同步目录内嵌 DLL，不另装 Python 或 JSON。
 
-需要回滚时，所有端一起换回上一版的 `SSMP-Enhanced-<版本>.zip`，覆盖 `BepInEx` 即可。内部更新包的 `Rollback/` 里也保留了上一修订的 DLL，可作为单文件回退。先让各端结清借款和待发退款，再一起更换版本。
+需要回滚时，所有端一起换回上一版的 `SSMP-Enhanced-<版本>.zip`，覆盖 `BepInEx` 即可。内部更新包若带有 `Rollback/`，可用其中的上一修订 DLL 做单文件回退。先让各端结清借款和待发退款，再一起更换版本。
 
 ## 加入与同步
 

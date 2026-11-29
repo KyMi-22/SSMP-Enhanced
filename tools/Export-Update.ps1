@@ -24,8 +24,15 @@ $files=@{
     'BepInEx/plugins/SSMP/Silksong.CoopAssist.dll'=$dll
     'BepInEx/plugins/SSMP/Fonts/AaXuanYuanTi-2.ttf'=Join-Path $root 'build/Fonts/AaXuanYuanTi-2.ttf'
     'Install.md'=Join-Path $root 'hotreload-docs/Install.md'
-    "Validation-$Version.md"=Join-Path $root "hotreload-docs/Validation-$Version.md"
-    'Rollback/CoopAssist-0.2.9-grand-gate-maps.zip'=Join-Path $root 'build/CoopAssist-0.2.9-grand-gate-maps.zip'
+}
+$validation="Validation-$Version.md"
+$validationPath=Join-Path $root "hotreload-docs/$validation"
+if(Test-Path -LiteralPath $validationPath -PathType Leaf){
+    $files[$validation]=$validationPath
+}
+$previewRollback=Join-Path $root 'build/CoopAssist-0.2.9-grand-gate-maps.zip'
+if(Test-Path -LiteralPath $previewRollback -PathType Leaf){
+    $files['Rollback/CoopAssist-0.2.9-grand-gate-maps.zip']=$previewRollback
 }
 $priorUpdate=Join-Path $root 'dist/Silksong-Coop-0.3.0-preview-update.zip'
 if($Version -like '*-standard' -and (Test-Path -LiteralPath $priorUpdate -PathType Leaf)){

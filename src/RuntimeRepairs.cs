@@ -15,7 +15,6 @@ namespace Silksong.CoopAssist
         static Type T(string name) => Ssmp.GetType(name, true);
         static readonly Type Manager = T("SSMP.Game.Client.Entity.EntityManager");
         static readonly MethodInfo UpdateActive = AccessTools.Method(T("SSMP.Game.Client.Entity.Entity"), "UpdateIsActive");
-        static readonly MethodInfo Drain = AccessTools.Method(Manager, "DrainPendingUpdates");
         static readonly MethodInfo Canonical = AccessTools.Method(T("SSMP.Util.SceneUtil"), "GetCurrentSceneName");
         public static bool LowLatency = true;
         public static void Install()

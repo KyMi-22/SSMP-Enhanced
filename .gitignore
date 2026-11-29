@@ -4,6 +4,7 @@
 /dist/
 /downloads/
 *.log
+__pycache__/
 
 # Third-party binaries and sources used only by the local build. The build scripts read them
 # when present and otherwise fall back to the installed game directory, so they stay out of git.

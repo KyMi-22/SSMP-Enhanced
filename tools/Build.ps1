@@ -10,6 +10,7 @@ if (-not (Test-Path -LiteralPath $ssmpDll)) { $ssmpDll = Join-Path $GameRoot 'Be
 if (-not (Test-Path -LiteralPath $ssmpDll)) { $ssmpDll = Join-Path $releaseRoot 'SSMP\SSMP.dll' }
 $modMenuDll = Join-Path $taskRoot 'modmenu-release\Silksong.ModMenu.dll'
 if (-not (Test-Path -LiteralPath $modMenuDll)) { $modMenuDll = Join-Path $taskRoot '..\..\BepInEx\plugins\ModMenu\Silksong.ModMenu.dll' }
+if (-not (Test-Path -LiteralPath $modMenuDll)) { $modMenuDll = Join-Path $GameRoot 'BepInEx\plugins\ModMenu\Silksong.ModMenu.dll' }
 $outDir = Join-Path $taskRoot 'build'
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 $options = @('/nostdlib+', '/target:library', '/langversion:latest', '/optimize+', '/deterministic+', '/debug:portable', "/out:`"$outDir\Silksong.CoopAssist.dll`"")
