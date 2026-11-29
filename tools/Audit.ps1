@@ -87,7 +87,9 @@ foreach ($name in $vignetteBindings.Keys) {
 $borrowHooks = @{
     'DialogueYesNoBox' = @('Open')
     'ShopItem' = @('SetPurchased')
-    'SimpleShopMenu' = @('ConfirmYes','ConfirmNo')
+    'SimpleShopMenu' = @('GetCurrentSelectedItem','ConfirmYes','ConfirmNo')
+    'YesNoBox' = @('SelectYes','SelectNo')
+    'InventoryPaneBase' = @('get_IsPaneActive')
 }
 foreach ($name in $borrowHooks.Keys) {
     $type = $game.MainModule.GetType($name)
@@ -96,6 +98,20 @@ foreach ($name in $borrowHooks.Keys) {
         if ($null -eq $type -or $method -notin $type.Methods.Name) { $missing.Add("Borrow hook $name.$method") }
     }
 }
+$purchaseFields = @{ 'SimpleShopMenu' = @('pane','state'); 'YesNoBox' = @('pane','currentYes') }
+foreach ($name in $purchaseFields.Keys) {
+    $type = $game.MainModule.GetType($name)
+    foreach ($field in $purchaseFields[$name]) {
+        $checked++
+        if ($null -eq $type -or $field -notin $type.Fields.Name) { $missing.Add("Purchase context $name.$field") }
+    }
+}
+$saveWithCallback = @($game.MainModule.GetType('GameManager').Methods | Where-Object {
+    $_.Name -eq 'SaveGame' -and ($_.Parameters.ParameterType.FullName -join '|') -eq
+        'System.Int32|System.Action`1<System.Boolean>|System.Boolean|AutoSaveName'
+})
+$checked++
+if ($saveWithCallback.Count -ne 1) { $missing.Add('GameManager.SaveGame overload with native completion callback') }
 # The resume call passes a sub-item index, not the price: pin the parameter types so a wrong call is caught.
 $setPurchased = $game.MainModule.GetType('ShopItem').Methods | Where-Object Name -EQ SetPurchased | Select-Object -First 1
 $checked++

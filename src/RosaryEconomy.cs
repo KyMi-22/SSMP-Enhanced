@@ -2,7 +2,9 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using BepInEx.Configuration;
+using HarmonyLib;
 using SSMP.Api.Client;
 using SSMP.Api.Server;
 using UnityEngine;
@@ -24,8 +26,6 @@ namespace Silksong.CoopAssist
             internal RosaryStage Stage;
             internal float Expires;
             internal RosaryMessage Grant;
-
-            internal RosaryTransfer LoanRow;
         }
 
         readonly ConcurrentQueue<(ushort Peer, RosaryMessage Data)> rosaryFromClients = new ConcurrentQueue<(ushort, RosaryMessage)>();
@@ -72,7 +72,11 @@ namespace Silksong.CoopAssist
             // The purchase hooks are optional for the rest of the plugin: a game update must not kill travel or
             // cocoon features just because one Harmony target moved. Without them the economy stays off.
             try { RosaryPurchaseHooks.Install(); rosaryHooks = true; }
-            catch (Exception error) { Logger.LogWarning("[Rosaries] Purchase hooks unavailable; rosary features stay off: " + error.Message); }
+            catch (Exception error)
+            {
+                new Harmony(RosaryPurchaseHooks.PatchId).UnpatchSelf();
+                Logger.LogWarning("[Rosaries] Purchase hooks unavailable; rosary features stay off: " + error.Message);
+            }
         }
 
         internal void QueueRosary(ushort peer, RosaryMessage data)
@@ -144,7 +148,7 @@ namespace Silksong.CoopAssist
             var scene = manager.sceneData;
             if (player == rosaryPlayer && scene == rosaryScene) return;
             rosaryGeneration++;
-            rosarySaving = rosaryDirty = rosaryFailed = false;
+            rosarySaving = rosaryDirty = loanClockDirty = rosaryFailed = false;
             sendAfterSave.Clear();
             ledgerOpen = false;
             purchase = null;
@@ -164,45 +168,54 @@ namespace Silksong.CoopAssist
 
         void SaveRosaries()
         {
-            // One native save per change burst: the ledger can be dirtied by many small events in a frame.
             nextRosarySave = Time.unscaledTime + 5;
-            rosarySave.Write();
-            loanClockDirty = false;
-            var generation = rosaryGeneration;
-            rosarySaving = true;
-            rosaryDirty = false;
-            var messages = sendAfterSave.ToArray();
-            sendAfterSave.Clear();
-            void Complete(bool ok)
-            {
-                if (generation != rosaryGeneration) return;
-                rosarySaving = false;
-                if (!ok)
-                {
-                    rosaryDirty = true;
-                    sendAfterSave.InsertRange(0, messages);
-                    nextRosarySave = Time.unscaledTime + 3;
-                    Say("念珠记录保存失败，稍后自动重试。");
-                    return;
-                }
-                rosaryIdentitySaved = true;
-                foreach (var message in messages) SendRosary(message);
-                nextRosarySend = 0;
-            }
-            try { global::GameManager.instance.SaveGame(ok => saveCompletions.Enqueue(() => Complete(ok))); }
-            catch (Exception) { Complete(false); throw; }
+            try { global::GameManager.instance.SaveGame(null); }
+            catch (Exception error) { LogWarning("[Rosaries] Could not start save: " + error.Message); }
         }
 
-        internal void FlushRosaryLedgerForNativeSave()
+        internal Action<bool> PrepareRosaryLedgerSave(global::GameManager manager, int slot)
         {
-            // The game is saving anyway: fold the pending ledger and clock into that snapshot instead of
-            // asking for another save right after it.
-            if ((rosaryDirty || loanClockDirty) && rosarySave != null && rosaryPlayer == PlayerData.instance)
+            if ((!rosaryDirty && !loanClockDirty) || rosarySaving || rosarySave == null ||
+                slot < 0 || slot != manager.profileID || rosaryPlayer != PlayerData.instance ||
+                rosaryScene != manager.sceneData) return null;
+
+            // Forced and natural saves have the same completion boundary. A failed clock-only save
+            // stays eligible for the next natural save without starting a save on its own.
+            rosarySave.Write();
+            var generation = rosaryGeneration;
+            var saveRequired = rosaryDirty;
+            var passiveChanges = loanClockDirty;
+            var messages = sendAfterSave.ToArray();
+            rosarySaving = true;
+            rosaryDirty = false;
+            loanClockDirty = false;
+            sendAfterSave.Clear();
+
+            int completed = 0;
+            return ok =>
             {
-                rosarySave.Write();
-                rosaryDirty = false;
-                loanClockDirty = false;
-            }
+                if (Interlocked.Exchange(ref completed, 1) != 0) return;
+                saveCompletions.Enqueue(() =>
+                {
+                    if (generation != rosaryGeneration) return;
+                    rosarySaving = false;
+                    if (!ok)
+                    {
+                        rosaryDirty |= saveRequired;
+                        loanClockDirty |= passiveChanges;
+                        sendAfterSave.InsertRange(0, messages);
+                        if (saveRequired)
+                        {
+                            nextRosarySave = Time.unscaledTime + 3;
+                            Say("念珠记录保存失败，稍后自动重试。");
+                        }
+                        return;
+                    }
+                    rosaryIdentitySaved = true;
+                    foreach (var message in messages) SendRosary(message);
+                    nextRosarySend = 0;
+                });
+            };
         }
 
         // A departing peer keeps no route and no pending grant: return whatever it had not answered yet.
@@ -399,28 +412,12 @@ namespace Silksong.CoopAssist
 
         void DeclineBorrow()
         {
-            var menu = purchase?.Menu;
             if (purchase != null) SayChat("已取消借款，回到商店。");
-            purchase = null;
-            if (menu != null) RosaryPurchaseHooks.CloseNativeConfirm(menu);
+            CancelRosaryPurchase();
         }
 
 
         internal void LogWarning(string message) => Logger.LogWarning(message);
-
-        // The world-item shop FSM never left its confirm state when we bought directly from the grant callback,
-        // so a second "yes" would pay again. Remember that purchase for a few seconds and turn that re-entry away.
-        object resumedPurchase;
-        float resumedPurchaseAt;
-
-        internal void MarkResumedPurchase(object item)
-        {
-            resumedPurchase = item;
-            resumedPurchaseAt = Time.unscaledTime;
-        }
-
-        internal bool WasResumedPurchase(object item) =>
-            item != null && ReferenceEquals(item, resumedPurchase) && Time.unscaledTime - resumedPurchaseAt < 10;
 
         void AskRosaries(IClientPlayer peer, RosaryMode mode)
         {
@@ -522,23 +519,24 @@ namespace Silksong.CoopAssist
         void CreditLoan(RosaryMessage grant)
         {
             var current = purchase;
-            if (current == null || !CanReceiveRosaries(grant.Amount)) { RejectGrant(grant); return; }
+            purchase = null;
+            if (current == null || !CanReceiveRosaries(grant.Amount))
+            {
+                RejectGrant(grant);
+                if (current != null) RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu);
+                return;
+            }
             var row = MakeTransfer(grant, false);
             row.State = RosaryTransferState.Accepted;
             row.Place = LimitRosaryLabel(current.Place);
             row.Remaining = RosaryLedger.OverdueSeconds;
             Ledger.Transfers[row.Id] = row;
             ChangeWallet(grant.Amount);
-            current.LoanRow = row;
             rosaryDirty = true;
             var accepted = NewRosaryMessage(RosaryKind.Accepted, row.Peer, row.Id);
             sendAfterSave.Add(accepted);
             SayChat("已借到 " + grant.Amount + " 念珠，继续购买。");
-            var target = current.Target;
-            var menu = current.Menu;
-            int price = current.Price;
-            purchase = null;
-            if (!RosaryPurchaseHooks.ResumePurchase(target, menu, price))
+            if (!RosaryPurchaseHooks.ResumePurchase(current.Target, current.Menu, current.Price))
                 SayChat("已借到念珠，请回到商店再次确认购买。");
         }
 
@@ -567,24 +565,16 @@ namespace Silksong.CoopAssist
 
         void CancelRosaryPurchase()
         {
-            if (purchase?.LoanRow != null)
-            {
-                // The money already moved, so give it back through the ordinary repayment path.
-                if (CanWriteWallet) RepayRosaries(purchase.LoanRow);
-            }
-            else if (purchase?.Grant is RosaryMessage grant && Ledger != null) RejectGrant(grant);
-            var menu = purchase?.Menu;
+            var current = purchase;
             purchase = null;
-            if (menu != null) RosaryPurchaseHooks.CloseNativeConfirm(menu);
+            if (current == null) return;
+            if (current.Grant is RosaryMessage grant && Ledger != null) RejectGrant(grant);
+            RosaryPurchaseHooks.CloseNativeConfirm(current.Target, current.Menu);
         }
 
         void CancelLoanPurchase()
         {
-            var menu = purchase?.Menu;
-            if (purchase?.LoanRow != null && CanWriteWallet)
-                RepayRosaries(purchase.LoanRow);
-            purchase = null;
-            if (menu != null) RosaryPurchaseHooks.CloseNativeConfirm(menu);
+            CancelRosaryPurchase();
             SayChat("队友拒绝了借款，可能也没钱。");
         }
 
@@ -607,7 +597,6 @@ namespace Silksong.CoopAssist
                 if (giveBack > 0) ChangeWallet(-giveBack);
                 row.Refunded = true;
                 row.Repaid = row.Amount;
-                if (purchase?.LoanRow == row) purchase = null;
                 rosaryDirty = true;
                 SayChat("放款方已撤回这笔借款，已退回 " + giveBack + " 念珠。");
                 return;
@@ -738,12 +727,11 @@ namespace Silksong.CoopAssist
         {
             if (Time.unscaledTime < nextLoanTick) return;
             nextLoanTick = Time.unscaledTime + 1;
-            var online = new HashSet<string>();
-            foreach (var peer in rosaryPeers) online.Add(peer.Value);
+            if (Ledger == null || rosaryPeers.Count == 0) return;
             var changed = false;
-            foreach (var row in Ledger.Debts.ToArray())
+            foreach (var row in Ledger.Debts)
             {
-                if (!online.Contains(row.Peer) || row.Balance <= 0) continue;
+                if (row.Balance <= 0 || !PeerOnline(row.Peer)) continue;
                 var added = row.Advance(1);
                 changed = true;
                 if (added > 0 && !row.Outgoing)
@@ -798,7 +786,8 @@ namespace Silksong.CoopAssist
             // Credit only the outstanding debt: an over-large payment must not create rosaries, and the payer
             // has already been debited for whatever it sent.
             payment.Amount = Math.Min(payment.Amount, row.Balance);
-            if (payment.Amount <= 0 || !CanReceiveRosaries(payment.Amount)) { SendRosary(ack); return; }
+            if (payment.Amount <= 0) { SendRosary(ack); return; }
+            if (!CanReceiveRosaries(payment.Amount)) return;
             ChangeWallet(payment.Amount);
             Ledger.Receive(row, payment);
             sendAfterSave.Add(ack);

@@ -19,7 +19,6 @@ namespace Silksong.CoopAssist
         internal const string PatchId = "silksong.coopassist.rosarypurchase";
         static readonly MethodInfo RequiredItems = AccessTools.Method(typeof(ShopItemStats), "HasRequiredItems");
         static readonly MethodInfo SelectedSimpleItem = AccessTools.Method(typeof(SimpleShopMenu), "GetCurrentSelectedItem");
-        static readonly MethodInfo SelectYes = AccessTools.Method(typeof(YesNoBox), "SelectYes");
         static readonly FieldInfo CurrencyQueue = AccessTools.Field(typeof(CurrencyManager), "currencyQueue");
         static readonly ConditionalWeakTable<object, RosaryTransfer> Contributions = new ConditionalWeakTable<object, RosaryTransfer>();
         static readonly ConditionalWeakTable<Fsm, BenchConfirmation> BenchConfirmations = new ConditionalWeakTable<Fsm, BenchConfirmation>();
@@ -64,7 +63,8 @@ namespace Silksong.CoopAssist
             Patch(typeof(PlayerData), "AddGeo", postfix: nameof(AfterGain));
             hooks.Patch(AccessTools.Method(typeof(global::GameManager), "SaveGame",
                 new[] { typeof(int), typeof(Action<bool>), typeof(bool), typeof(AutoSaveName) }),
-                prefix: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(BeforeNativeSave)));
+                prefix: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(BeforeNativeSave)) { priority = Priority.Last },
+                finalizer: new HarmonyMethod(typeof(RosaryPurchaseHooks), nameof(AfterNativeSave)));
 
             void Patch(Type type, string method, string prefix = null, string postfix = null, string finalizer = null)
             {
@@ -102,16 +102,11 @@ namespace Silksong.CoopAssist
 
         static void ValidateShopConfirmation(Fsm __1, ref FsmState __2)
         {
-            if (__2?.Name != "Deduct Geo and set PD" || __1.Name != "Confirm Control") return;
+            if (Plugin?.MapSharingActive != true || __2?.Name != "Deduct Geo and set PD" ||
+                __1.Name != "Confirm Control") return;
             var itemObject = __1.Variables.FindFsmGameObject("Item GameObject")?.Value;
             if (itemObject == null || !itemObject.TryGetComponent<ShopItemStats>(out var stats)) return;
             var item = stats.Item;
-            if (item != null && item.IsPurchased && Plugin?.WasResumedPurchase(item) == true)
-            {
-                if (__1.GetState("Cancel") is FsmState resumed) __2 = resumed;
-                return;
-            }
-            if (Plugin?.MapSharingActive != true) return;
             if (!Money(item) || SpendableRosaries(PlayerData.instance) >= item.Cost ||
                 Plugin.HasRosaryGrant(item, item.Cost)) return;
             if (__1.GetState("Cancel") is FsmState cancel) __2 = cancel;
@@ -139,6 +134,15 @@ namespace Silksong.CoopAssist
         static ISimpleShopItem SimpleItem(SimpleShopMenu menu) =>
             SelectedSimpleItem.Invoke(menu, null) as ISimpleShopItem;
 
+        static bool ActivePane(MonoBehaviour menu) => menu != null && menu.isActiveAndEnabled &&
+            Value(menu, "pane") is InventoryPaneBase pane && pane != null && pane.IsPaneActive;
+
+        static bool IsOriginalSimpleItem(SimpleShopMenu menu, object target) =>
+            ActivePane(menu) && ReferenceEquals(SimpleItem(menu), target);
+
+        static bool IsOriginalPrompt(DialogueYesNoBox box, object target) => ActivePane(box) &&
+            Value(box, "currentYes") is Action yes && ReferenceEquals(yes.Target, target);
+
         static void OfferSimpleItem(SimpleShopMenu __instance)
         {
             if (!__instance.isActiveAndEnabled || Value(__instance, "state")?.ToString() != "ItemList") return;
@@ -152,26 +156,24 @@ namespace Silksong.CoopAssist
         {
             try
             {
-                // The shop stays open under the borrow dialog, so buying is one call once the money is here.
-                if (menu is SimpleShopMenu simple && simple != null && simple.isActiveAndEnabled)
+                if (SpendableRosaries(PlayerData.instance) < price) return false;
+                if (menu is SimpleShopMenu simple)
                 {
+                    if (!IsOriginalSimpleItem(simple, target) ||
+                        !(target is ISimpleShopItem selected) || selected.GetCost() != price || selected.DelayPurchase())
+                        return false;
                     simple.ConfirmYes();
                     return true;
                 }
-                // A vendor prompt resumes by pressing its native Yes; the grant is already in the wallet.
-                if (menu is DialogueYesNoBox box && box != null)
+                if (menu is DialogueYesNoBox box)
                 {
-                    SelectYes.Invoke(box, null);
+                    if (!IsOriginalPrompt(box, target) || !(Value(target, "currencyAmount") is int currentPrice) ||
+                        currentPrice != price || !string.IsNullOrEmpty(Value(box, "InactiveYesText") as string))
+                        return false;
+                    box.SelectYes();
                     return true;
                 }
-                // The second parameter is a sub-item index, not the cost; -1 means "no sub item".
-                if (target is ShopItem item && item != null && !item.IsPurchased &&
-                    item.CurrencyType == CurrencyType.Money)
-                {
-                    item.SetPurchased(null, -1);
-                    CoopAssistPlugin.Instance?.MarkResumedPurchase(item);
-                    return true;
-                }
+                // A legacy ShopItem has no stable confirmation context. Let the borrower confirm in the shop.
             }
             catch (Exception error)
             {
@@ -181,14 +183,14 @@ namespace Silksong.CoopAssist
         }
 
         // Back to the vendor's item list when the borrow flow is dropped.
-        internal static void CloseNativeConfirm(object menu)
+        internal static void CloseNativeConfirm(object target, object menu)
         {
             try
             {
-                if (menu is SimpleShopMenu simple && simple != null && simple.isActiveAndEnabled &&
+                if (menu is SimpleShopMenu simple && IsOriginalSimpleItem(simple, target) &&
                     Value(simple, "state")?.ToString() == "Confirm")
-                    AccessTools.Method(typeof(SimpleShopMenu), "ConfirmNo", Type.EmptyTypes).Invoke(simple, null);
-                else if (menu is DialogueYesNoBox) DialogueYesNoBox.ForceClose();
+                    simple.ConfirmNo();
+                else if (menu is DialogueYesNoBox box && IsOriginalPrompt(box, target)) box.SelectNo();
             }
             catch (Exception) { }
         }
@@ -221,7 +223,7 @@ namespace Silksong.CoopAssist
             if (Plugin?.HasRosaryGrant(item, item.GetCost()) == true) { paymentTarget = item; return true; }
             if (Plugin?.OfferRosaryPurchase(item, item.GetCost(), item.GetDisplayName(), false, null, __instance) == true)
                 return false;
-            AccessTools.Method(typeof(SimpleShopMenu), "ConfirmNo", Type.EmptyTypes).Invoke(__instance, null);
+            __instance.ConfirmNo();
             return false;
         }
 
@@ -231,7 +233,7 @@ namespace Silksong.CoopAssist
                 !(BenchContext(box, out _, out var price, out var bench) is object token) || bench == null ||
                 Value(token, "items") != null || Value(token, "willGetItem") != null ||
                 Plugin?.HasRosaryGrant(token, price) != true) return false;
-            SelectYes.Invoke(box, null);
+            box.SelectYes();
             return true;
         }
 
@@ -481,7 +483,25 @@ namespace Silksong.CoopAssist
         }
 
         static void AfterGain(PlayerData __instance, int __0) => Plugin?.CollectAfterRosaryGain(__instance, __0);
-        static void BeforeNativeSave() => Plugin?.FlushRosaryLedgerForNativeSave();
+        static void BeforeNativeSave(global::GameManager __instance, int __0, ref Action<bool> __1,
+            out Action<bool> __state)
+        {
+            var complete = Plugin?.PrepareRosaryLedgerSave(__instance, __0);
+            __state = complete;
+            if (complete == null) return;
+            var callback = __1;
+            __1 = ok =>
+            {
+                complete(ok);
+                callback?.Invoke(ok);
+            };
+        }
+
+        static Exception AfterNativeSave(Exception __exception, Action<bool> __state)
+        {
+            if (__exception != null) __state?.Invoke(false);
+            return __exception;
+        }
 
         internal static void ClearPayments()
         {

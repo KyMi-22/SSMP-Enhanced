@@ -16,7 +16,7 @@ Add-Type -Path (Join-Path $GameRoot 'BepInEx/core/Mono.Cecil.dll')
 $built=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $out 'Silksong.CoopAssist.dll'))
 try{
     $plugin=$built.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin')
-    function Calls($name){@(($plugin.Methods|Where-Object Name -EQ $name).Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference]}|ForEach-Object {$_.Operand.Name})}
+    function Calls($name,$type=$plugin){@(($type.Methods|Where-Object Name -EQ $name).Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference]}|ForEach-Object {$_.Operand.Name})}
     foreach($pair in @(@('Say','Publish'),@('OnGUI','DrawFeedbackToast'),@('LateUpdate','TickAssistHotkeys'),@('DrawOptions','DrawOptionsFeedback'),@('AddTravelMenu','AddMenuFeedback'),@('ShowMenuTravelPicker','AddMenuFeedback'),@('SayChat','AddMessage'),@('SayChat','Say'),@('OpenTravelPicker','SayChat'),@('CancelTravelPicker','SayChat'),@('ApplyHostSnapshot','Say'))){
         if($pair[1] -notin (Calls $pair[0])){throw "Missing visible feedback integration: $($pair -join ' -> ')"}
     }
@@ -30,8 +30,24 @@ try{
     foreach($name in @('RequestTeamTravel','EndTravel','ConfirmPicker')){
         if('SayChat' -notin (Calls $name)){throw "Teammate travel must report through native chat: $name"}
     }
-    foreach($pair in @(@('TickRosaryDialog','AskRosaries'),@('DrawBorrowDialog','CenterDialog'),@('CreditLoan','ChangeWallet'),@('CreditLoan','ResumePurchase'),@('CancelLoanPurchase','CloseNativeConfirm'))){
+    foreach($pair in @(@('TickRosaryDialog','AskRosaries'),@('DrawBorrowDialog','CenterDialog'),@('CreditLoan','ChangeWallet'),@('CreditLoan','ResumePurchase'),@('CancelLoanPurchase','CancelRosaryPurchase'),@('CancelRosaryPurchase','CloseNativeConfirm'))){
         if($pair[1] -notin (Calls $pair[0])){throw "Missing borrow wiring: $($pair -join ' -> ')"}
+    }
+    $purchaseHooks=$built.MainModule.GetType('Silksong.CoopAssist.RosaryPurchaseHooks')
+    foreach($name in @('ResumePurchase','CloseNativeConfirm')){
+        $calls=Calls $name $purchaseHooks
+        if('IsOriginalPrompt' -notin $calls -or 'IsOriginalSimpleItem' -notin $calls){
+            throw "Delayed borrow action must validate the original purchase: $name"
+        }
+    }
+    if('SetPurchased' -in (Calls 'ResumePurchase' $purchaseHooks)){
+        throw 'A legacy world shop purchase must be reconfirmed in the native shop after borrowing'
+    }
+    $savePrefix=$purchaseHooks.Methods|Where-Object Name -EQ BeforeNativeSave
+    if($savePrefix.Parameters[2].ParameterType.FullName -ne 'System.Action`1<System.Boolean>&' -or
+        'PrepareRosaryLedgerSave' -notin (Calls 'BeforeNativeSave' $purchaseHooks) -or
+        'Invoke' -notin (Calls 'AfterNativeSave' $purchaseHooks)){
+        throw 'Rosary changes must wait for the native save callback and recover on save failure'
     }
     foreach($name in @('SettleGrant','RepayRosaries','ReceivePayment')){
         if('SayChat' -notin (Calls $name)){throw "Rosary result must report through native chat: $name"}
@@ -49,5 +65,5 @@ try{
     $nested=@($plugin.NestedTypes|ForEach-Object {$_.Methods})
     $nestedCalls=@($nested|ForEach-Object {$_.Body.Instructions}|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference]}|ForEach-Object {$_.Operand.Name})
     if('set_VisibleSelf' -notin $nestedCalls -or 'remove_Changed' -notin $nestedCalls){throw 'Native key folding or feedback subscription cleanup missing'}
-    'Passed F7/native feedback, key folding, async completion identity and menu subscription cleanup bindings. Static only.'
+    'Passed F7/native feedback, purchase identity, native save callback, and menu cleanup bindings. Static only.'
 }finally{$built.Dispose()}

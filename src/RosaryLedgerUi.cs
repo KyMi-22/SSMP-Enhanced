@@ -85,7 +85,7 @@ namespace Silksong.CoopAssist
             if (api == null) return new List<SSMP.Api.Client.IClientPlayer>();
             var rows = new List<SSMP.Api.Client.IClientPlayer>();
             foreach (var peer in api.ClientManager.Players)
-                if (Checked(peer.Id) && rosaryPeers.ContainsKey(peer.Id)) rows.Add(peer);
+                if (IsRosaryPeer(peer)) rows.Add(peer);
             rows.Sort((a, b) => a.Id.CompareTo(b.Id));
             return rows;
         }
@@ -216,14 +216,17 @@ namespace Silksong.CoopAssist
                 return;
             }
             if (current.Stage != RosaryStage.ChoosePeer) return;
-            var peers = BorrowChoices();
             if (Input.GetKeyDown(KeyCode.Escape)) { DeclineBorrow(); return; }
+            var down = Input.GetKeyDown(KeyCode.DownArrow);
+            var up = Input.GetKeyDown(KeyCode.UpArrow);
+            var confirm = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
+            if (!down && !up && !confirm) return;
+            var peers = BorrowChoices();
             if (peers.Count == 0) return;
             if (borrowCursor >= peers.Count) borrowCursor = peers.Count - 1;
-            if (Input.GetKeyDown(KeyCode.DownArrow)) borrowCursor = (borrowCursor + 1) % peers.Count;
-            else if (Input.GetKeyDown(KeyCode.UpArrow)) borrowCursor = (borrowCursor - 1 + peers.Count) % peers.Count;
-            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
-                AskRosaries(peers[borrowCursor], RosaryMode.Loan);
+            if (down) borrowCursor = (borrowCursor + 1) % peers.Count;
+            else if (up) borrowCursor = (borrowCursor - 1 + peers.Count) % peers.Count;
+            else AskRosaries(peers[borrowCursor], RosaryMode.Loan);
         }
 
         void DrawRosaryRequests(int id)
@@ -243,7 +246,7 @@ namespace Silksong.CoopAssist
             }
             var current = purchase;
             if (current == null || current.Mode == RosaryMode.Loan) return;
-            GUILayout.Label(current.Name + " · 还差 " + Mathf.Max(0, current.Price - rosaryPlayer.geo) + " 念珠");
+            GUILayout.Label(current.Name + " · 还差 " + BorrowAmount(current) + " 念珠");
             if (current.Grant != null)
             {
                 if (current.Mode == RosaryMode.Bench)
@@ -278,8 +281,8 @@ namespace Silksong.CoopAssist
         string DebtStatus(RosaryTransfer row)
         {
             if (row.Balance <= 0) return "";
-            if (row.Remaining <= 0) return "逾期 " + Clock(row.OverdueElapsed) + " · 利息 " + row.Interest;
-            var text = (row.Remaining <= 60 ? "即将逾期 " : "剩余 ") + Clock(row.Remaining);
+            var text = row.Remaining <= 0 ? "逾期 " + Clock(row.OverdueElapsed) + " · 利息 " + row.Interest
+                : (row.Remaining <= 60 ? "即将逾期 " : "剩余 ") + Clock(row.Remaining);
             return PeerOnline(row.Peer) ? text : "冻结 · " + text;
         }
 
