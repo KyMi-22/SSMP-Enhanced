@@ -2,7 +2,6 @@ param([string]$GameRoot = 'D:\Game\Hollow Knight Silksong')
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $ssmpPath = Join-Path $taskRoot 'BepInEx\plugins\SSMP\SSMP.dll'
-if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot '..\..\BepInEx\plugins\SSMP\SSMP.dll' }
 if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $GameRoot 'BepInEx\plugins\SSMP\SSMP.dll' }
 if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.4.142\SSMP\SSMP.dll' }
 Add-Type -Path (Join-Path $GameRoot 'BepInEx\core\Mono.Cecil.dll')
@@ -37,12 +36,21 @@ $ssmp = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($ssmpPath, $parameters)
 $bindings = @{
     'SSMP.Game.Client.ClientManager' = @('_coopSave', '_modSettings')
     'SSMP.Game.Client.Save.CoopSave' = @('_rescue', '_checkedMembers', '_waitingMembers')
+    # TransportLifecycleRepairs replaces the UDP/DTLS receive loops and owns teardown of these members.
+    'SSMP.Networking.Client.DtlsClient' = @('MaxPacketSize', '_socket', '_clientDatagramTransport',
+        '<DtlsTransport>k__BackingField', '_receiveTaskTokenSource', '_tlsClient', 'DataReceivedEvent')
 }
 foreach ($name in $bindings.Keys) {
     $type = $ssmp.MainModule.GetType($name)
     foreach ($field in $bindings[$name]) {
+        $checked++
         if ($null -eq $type -or $field -notin $type.Fields.Name) { $missing.Add("Binding $name.$field") }
     }
+}
+$datagram = $ssmp.MainModule.GetType('SSMP.Networking.Client.ClientDatagramTransport')
+$checked++
+if ($null -eq $datagram -or $datagram.BaseType.FullName -ne 'SSMP.Networking.Transport.UDP.UdpDatagramTransport') {
+    $missing.Add('ClientDatagramTransport base type')
 }
 $rescue = $ssmp.MainModule.GetType('SSMP.Game.Client.Save.CoopSave').NestedTypes | Where-Object Name -eq 'PendingRescue'
 foreach ($prop in @('Outcome', 'ScreenBack')) {
@@ -52,6 +60,8 @@ $nativeHooks = @{
     'SSMP.Game.Client.ScenePath' = @('Get')
     'SSMP.Game.Client.BossRoomCoop' = @('IsInStoryTriggers','IsLocalHeroInStoryTrigger')
     'SSMP.Game.Client.Save.CoopSave' = @('OnInteractionSwitchState','AfterSharedPurchase','Refund')
+    'SSMP.Networking.Client.DtlsClient' = @('SocketReceiveLoop','DtlsReceiveLoop','InternalDisconnect')
+    'SSMP.Networking.Transport.UDP.UdpDatagramTransport' = @('TryEnqueueReceivedData','Receive','Close','Dispose')
 }
 foreach ($name in $nativeHooks.Keys) {
     $type = $ssmp.MainModule.GetType($name)
