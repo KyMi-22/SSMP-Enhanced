@@ -63,7 +63,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $expected=(Get-FileHash -LiteralPath $dll).Hash
 $zip=[IO.Compression.ZipFile]::OpenRead($OutputPath)
 try{
-    $names=$zip.Entries|ForEach-Object {$_.FullName}
+    $names=$zip.Entries|ForEach-Object {$_.FullName.Replace('\','/')}
     foreach($item in $required){
         $prefix=$item.Replace('\','/')
         if(-not ($names|Where-Object {$_ -eq $prefix -or $_.StartsWith($prefix+'/')})){
@@ -73,7 +73,7 @@ try{
     if($names|Where-Object {$_ -match '^Hollow Knight Silksong_Data/'}){
         throw 'Archive must not contain game data'
     }
-    $entry=$zip.GetEntry($plugin)
+    $entry=$zip.Entries|Where-Object {$_.FullName.Replace('\','/') -eq $plugin}|Select-Object -First 1
     if(-not $entry){throw 'Archive is missing the plugin'}
     $stream=$entry.Open()
     $sha=[Security.Cryptography.SHA256]::Create()

@@ -39,10 +39,10 @@ Coop Assist DLL 与发布包的 SHA-256：
 | 文件 | SHA-256 |
 | --- | --- |
 | Coop Assist DLL（`build/` 与本机游戏目录一致） | `93141021B017927DE31D166EE0C04D2D4D3838F98176F0D77FE43676146B0E43` |
-| 发布包 `SSMP-Enhanced-0.3.3-standard.zip`（61 个条目） | `C3D597A28C0ABB9C8D3B7B0ED176CEBAA2F91D8A93DFA736D6632A508B507E43` |
+| 发布包 `SSMP-Enhanced-0.3.3-standard.zip`（61 个条目） | `98F0A5CFE14AA0BC547C345219972E3FD2C5DEF55E64F72420F0E2DE660A6573` |
 | 单文件回滚 DLL（0.3.2-standard） | `1CB35C875900DA0ABB2A34FE7A35E239626A771B2FE75F5E4CA93FA7D87DCF1C` |
 
-发布包 13,526,009 字节，只含 `BepInEx` 与 doorstop 四个运行时文件，不含游戏本体与皮肤。单文件回滚位于 `dist/rollback-before-v0.3.3-standard/Silksong.CoopAssist.dll`（481,792 字节），覆盖 `BepInEx/plugins/SSMP/` 下的同名文件即可退回 0.3.2；整包回滚仍用上一版 `SSMP-Enhanced-<版本>.zip`。
+发布包 13,515,118 字节，只含 `BepInEx` 与 doorstop 四个运行时文件，不含游戏本体与皮肤。2026-11-30 维护后重新打包，包内 DLL 与字体字节未变；ZIP 时间戳及压缩器差异使整包哈希变化。单文件回滚位于 `dist/rollback-before-v0.3.3-standard/Silksong.CoopAssist.dll`（481,792 字节），覆盖 `BepInEx/plugins/SSMP/` 下的同名文件即可退回 0.3.2；整包回滚仍用上一版 `SSMP-Enhanced-<版本>.zip`。
 
 构建、回归与原生接口检查分别通过 [Build.ps1](../tools/Build.ps1)、[Test.ps1](../tools/Test.ps1)、[Audit.ps1](../tools/Audit.ps1) 执行；本地构建缓存与旧日志在发布后清理，需要时重新生成。
 

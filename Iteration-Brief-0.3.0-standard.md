@@ -8,7 +8,7 @@
 | --- | --- |
 | 项目定位 | 《空洞骑士：丝之歌》小队合作联机增强；SSMP 负责基础联机，Coop Assist 扩展队伍协作、个人设置和故障恢复。工作区为 `D:/Game/Hollow Knight Silksong-Mod`，游戏基线为 **1.0.30000**，SSMP 固定 **0.4.142**。 |
 | 交付版本 | **`0.3.3-standard / 20261129-network-maintenance`**。游戏模组列表显示 `Silksong Coop Assist (Standard): 0.3.3`，SSMP 附加组件标识为 `CoopAssist v0.3.3-std3`。版号升位后联机标识随之变化，0.3.2 及更早的客机进不了该房间，各端需一起更新。 |
-| 安装包 | [SSMP-Enhanced-0.3.3-standard.zip](dist/SSMP-Enhanced-0.3.3-standard.zip) 13,526,009 字节，`C3D597A2…8B507E43`，GitHub Releases `v0.3.3-standard`：含 BepInEx、SSMP、ModMenu 与中文化、DebugMod 等运行时文件与字体，不含游戏本体与皮肤。Coop Assist DLL 为 `93141021…146B0E43`，与 `build/` 和本机游戏目录一致。 |
+| 安装包 | [SSMP-Enhanced-0.3.3-standard.zip](dist/SSMP-Enhanced-0.3.3-standard.zip) 13,515,118 字节，`98F0A5CF…660A6573`，GitHub Releases `v0.3.3-standard`：含 BepInEx、SSMP、ModMenu 与中文化、DebugMod 等运行时文件与字体，不含游戏本体与皮肤。Coop Assist DLL 为 `93141021…146B0E43`，与 `build/` 和本机游戏目录一致。 |
 | 本机联机证据 | 2026-11-13 的房主日志确认加载当时的代码，并记录到同联机标识的客机连接、大厅准备和双人存档校验完成；它不代表 0.3.3 的传输修补已通过实机联机验证。详见 [验证记录](hotreload-docs/Validation-0.3.0-standard.md)。 |
 | 验证结论 | 当前源码构建、全量回归、原生接口检查通过（3,319 项引用，含本机 Mono 实跑的 DTLS 连断与超大 UDP 包测试）。房主日志仍属于旧修订；联机生命周期、借款到账与断线对账、成茧等待期的提亮、快捷键与传送提示需要逐项实机复测。 |
 
