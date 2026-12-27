@@ -2,69 +2,93 @@
 
 English · [简体中文](README.md)
 
-Silksong Coop is a co-op enhancement package for small-group play in *Hollow Knight: Silksong*. SSMP provides the networking; Coop Assist adds progress sharing, teammate help, cocoon spectating, teammate travel and appearance settings on top of the native flow. Target baseline: game **1.1.33502 (Sea of Sorrow DLC)**, Unity **6000.0.61f1**, and the bundled **SSMP 0.5.38.1**.
+A co-op enhancement package for small-group play in *Hollow Knight: Silksong*. SSMP provides the networking; Coop Assist adds progress sharing, borrowing and a rosary ledger, cocoon spectating, teammate travel, appearance settings and reconnect recovery.
 
-Current release: **`0.4.0-standard`**, revision **`20261227-sea-of-sorrow`**. The network handshake uses SSMP's `0.5.38.1` identity; the BepInEx version of Coop Assist is `0.4.0`. All players must run the same build: 0.3.3 and older, stock SSMP 0.5.38 and SSMP 0.4.142 are explicitly refused at the handshake. Download `SSMP-Enhanced-0.4.0-standard.zip` from [Releases](../../releases) and drop its contents into the game folder — see below.
+## Current version
 
-## Install
+| Item | Version |
+| --- | --- |
+| Game | **1.1.33502** (Sea of Sorrow DLC) · Unity 6000.0.61f1 |
+| Coop Assist | **0.4.0-standard** · `20261227-sea-of-sorrow` |
+| SSMP | **0.5.38.1** (official 0.5.38 + bundled patch) |
+| Bundled DebugMod | **1.2.4** |
 
-1. Game must be version **1.1.33502**. Close the game.
-2. Unzip `SSMP-Enhanced-0.4.0-standard.zip` and copy `BepInEx/`, `.doorstop_version`, `doorstop_config.ini` and `winhttp.dll` into the game root, next to `Hollow Knight Silksong.exe`.
-3. Start the game. The mod list should show `Silksong Coop Assist (Standard): 0.4.0`, `SSMP 0.5.38.1`, and `DebugMod 1.2.4`.
-4. Check that every player's version and revision match before joining.
+> Every player must use the same build. Coop Assist 0.3.3 and older, stock SSMP 0.5.38 and SSMP 0.4.142 are refused at the handshake. **Replacing only the Coop Assist DLL cannot upgrade this release.**
 
-The archive already contains BepInEx 5.4.23.4, the patched SSMP 0.5.38.1, ModMenu 0.8.0 with its Chinese localization, DebugMod 1.2.4, I18N 1.1.1, Modlist 0.3.1, UnityHelper 1.2.0, WavLib 1.1.9, the skin loader and the AaXuanYuanTi font. Nothing else to install, and no game files are included. SSMP's per-install security files (`cert.cer`, `key.pem`, `ban`/`whitelist` lists) are generated on first host start and are intentionally not shipped. See the [install guide](hotreload-docs/Install.md) for the Chinese update and rollback instructions.
+## Quick install
+
+1. Make sure the game is **1.1.33502**, then close it.
+2. Download `SSMP-Enhanced-0.4.0-standard.zip` from [Releases](https://github.com/KyMi-22/SSMP-Enhanced/releases).
+3. Copy `BepInEx/`, `.doorstop_version`, `doorstop_config.ini` and `winhttp.dll` from the archive into the game root, next to `Hollow Knight Silksong.exe`, overwriting old files.
+4. After starting the game, the mod list should show `Silksong Coop Assist (Standard): 0.4.0`, `SSMP 0.5.38.1` and `DebugMod 1.2.4`.
+
+**Updating from 0.3.3:** overlay `Silksong-Coop-0.4.0-standard-update.zip` on the game root. It updates SSMP, Coop Assist, BouncyCastle and DebugMod together. The full release also works as an overlay and contains all runtime files.
+
+The archive already includes BepInEx 5.4.23.4, ModMenu 0.8.0 with Chinese localization, I18N 1.1.1, Modlist 0.3.1, UnityHelper 1.2.0, WavLib 1.1.9, the skin loader and the AaXuanYuanTi font. SSMP's `cert.cer`, `key.pem` and authorization lists are generated on the first host start and are not shipped. See the [install guide](hotreload-docs/Install.md) (Chinese) for details and rollback.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| **F1** | Open/close the rosary ledger while alive |
+| **F5** | Return to the bench while cocooned (native controller binding kept) |
+| **F6** | Choose a teammate to travel to |
+| **F7** | Co-op panel: hotkeys, skins, HUD, name styles, borrowing switch |
+| **F8** | Safe escape while alive |
+| **F9** | Guest at a bench: align resources with the host snapshot |
+| **F10 / F11 / F12** | Set / travel to / delete a personal waypoint |
+| Quick-map key (hold) | View while cocooned; **↑ / ↓** cycles you and living teammates in the same scene |
+
+Most bindings can be changed in F7 or the native co-op menu; Esc, F2, F7 and the active escape key stay reserved. Travel, waypoint and recovery results appear in the game's own chat. The bottom-left notice keeps sync instructions only.
 
 ## Features
 
-- **Borrowing.** When you cannot afford an item, pressing buy opens a centered dialog: borrow the shortfall from a teammate, pick a lender with **↑ / ↓**, confirm with **Enter** or cancel with **Esc**. The dialog shows the price, your current rosaries and the amount to borrow. The lender sees the same dialog; on approval their rosaries drop, yours rise, and the debt is recorded in the ledger. The purchase can resume automatically while the original item and prompt are still active. Some shops and changed prompts require you to confirm again. If the lender declines or is short, you return to the item list with a notice. Hosts can turn borrowing off in **F7** (on by default); pooling the shortfall stays available. Paid benches only ever pool, never borrow. If the borrower goes offline before confirming receipt, the lender's funds stay reserved until the two players reconnect and reconcile the saved outcome.
-- **Rosary ledger.** Opens with **F1** while alive (rebindable). Every debt row has a repay button. Loans fall overdue after **10 minutes**, and that clock only runs while **both players are online**: leaving the room or logging off freezes the remaining time and the overdue timer; every further **10 minutes** adds another **3 rosaries**. Once overdue, loose rosaries are handed back to the lender automatically, and rosaries picked up later repay first. Rosary strings are yours to break.
-- **Shared progress, personal resources.** Joining aligns story, wishes, maps and equipment unlocks; wishes, maps and equipment keep syncing while online. Guests who want the host's normal resources can sit at a bench and press **F9**. Personal rosaries, strings, ledger and current crest loadout stay yours. The 0.4.0 catalog was regenerated from the 1.1.33502 assets: 662 scenes, 5,124 persistent records, and the Sea of Sorrow wishes, six new map regions and Reelbug collection board are included.
-- **Cocoon and story.** While cocooned, use the game's own quick-map binding to hold the map open. **↑ / ↓** cycles between you and living teammates **in the same scene**. The whole room is lit during the wait (including your own cocoon view) and restored on rescue; cross-scene spectating was removed, and a teammate who leaves the scene returns you to your own view. Native cutscene flow is kept with trigger-edge tolerance.
-- **Team conveniences.** **F5** cocoon-to-bench, **F6** teammate travel, **F8** safe escape, **F10 / F11 / F12** set, use and delete a personal waypoint. **F7** opens the coop panel for hotkeys, skins, HUD and name styles; any keyboard key can be bound as long as it does not collide. Teammate travel and waypoint messages are reported through the game's own chat. The low-latency option now only caps native visual correction time at high RTT; SSMP 0.5.38's own prediction and carrier handling always stay in control.
-- **Bounded multiplayer queues.** Coop Assist appends eight dedicated slots to SSMP update packets (each direction still fits one `uint` flag). A slot holds at most 32 KiB / 128 frames; each peer has an 8 MiB outbox that coalesces single state values to the latest, keeps collections FIFO, and retries later on backpressure instead of overflowing the two-byte packet length. Large snapshots are no longer padded to 64 KiB; they are split into bounded frames, with four incomplete transfers per receiver and a 45 s timeout. See the [iteration brief](Iteration-Brief-0.4.0-standard.md) (Chinese).
+- **Shared progress:** joining aligns story, wishes, maps and equipment unlocks, then keeps wishes, maps and equipment in sync. Guests can press **F9** at a bench for the host's resources. Personal rosaries, rosary strings, ledger and crest loadout stay yours.
+- **Borrowing:** when short on rosaries, borrow the difference from a teammate at the shop. Pick with **↑ / ↓**, confirm with **Enter**, leave with **Esc**. The lender gets the same prompt; on approval funds move immediately and the purchase resumes when the original item and prompt are still active.
+- **Rosary ledger:** every debt can be repaid individually. Loans fall overdue after **10 minutes** of shared online time, add **3 rosaries** for every further **10 minutes**, and use loose rosaries first. Clocks freeze offline and reconcile after reconnect.
+- **Cocoon and story:** hold the quick-map key while cocooned; **↑ / ↓** cycles only you and living teammates in the same scene. The whole room is lit while waiting and restored after rescue. Native cutscenes are kept with trigger-edge tolerance.
+- **Team tools:** F6 teammate travel, F5 cocoon-to-bench, F8 safe escape and F10–F12 personal waypoints. Travel and waypoint results use the game's chat.
+- **Look and feel:** F7 edits name colour, Chinese/Latin name fonts, HUD and skins. The low-latency option now only caps native correction time at high RTT; SSMP 0.5.38's own prediction and carrier handling always remain in control.
+
+## What changed in 0.4.0
+
+- **Sea of Sorrow:** the progress catalog was rebuilt from the 1.1.33502 assets: **662 scenes, 5,124 persistent records, 101 wishes, 244 pickups and 112 player fields**, including the new Reelbug collection board and its quest dependencies.
+- **Maps and resources:** shared maps now cover **34 regions + hasQuill** with 64-bit flags, including six Pharloom Bay maps; Reelbugs and Mementos board progress were added.
+- **New SSMP extension channel:** upstream 0.5.37 removed the `SSMP.Api.*` addon API. The bundled SSMP 0.5.38.1 adds eight dedicated slots by patch without exposing a public API again; old builds and stock 0.5.38 are isolated at the handshake.
+- **Less cache and fragmentation:** each slot holds at most 32 KiB / 128 frames and each peer gets an 8 MiB outbox. Single state values coalesce to the latest; collections keep FIFO order and retry on backpressure. Large saves are no longer padded to 64 KiB and are sent in bounded frames of about 16 KiB.
+- **Cleanup:** retired the conflict-prone player-only interpolation replacement and hit-feedback retry; kept the 60 Hz sampling correction and the native 250 ms idle heartbeat. DebugMod was updated to 1.2.4.
 
 ## Skins
 
-This release contains **no skins** (the 11 bundled skin sets are ~2.44 GiB, above GitHub's per-file limit, and are not published here). For a different look, **Customizer-style skin packs** work best: place a pack under `Hollow Knight Silksong_Data/Mods/Customizer/<pack name>`. The loader (`BepInEx/plugins/SkinLoader`) ships with the archive and can be used from the main menu or the F7 panel.
+The release contains **no skins** (the 11 skin sets total about 2.44 GiB, above GitHub's per-file limit). Put a **Customizer-style pack** under `Hollow Knight Silksong_Data/Mods/Customizer/<pack name>`; the bundled loader can pick it from the main menu or F7.
 
-## Building from source
+## Build from source
 
-Requirements:
+- Game **1.1.33502**, default path `D:\Game\Hollow Knight Silksong` (use `tools/Build.ps1 -GameRoot` for another path)
+- **SSMP 0.5.38.1** (official 0.5.38 plus the [patch](patches/ssmp-0.5.38.1-coopassist.patch)) and **ModMenu 0.8.0** installed in that game folder
+- .NET SDK 9.0.315; 64-bit Python 3.8+ for regression; UnityPy 1.25.4 to regenerate the catalog
+- The AaXuanYuanTi font at `assets/Fonts/AaXuanYuanTi-2.ttf`, or in the game folder's coop package; see [assets/Fonts/README.md](assets/Fonts/README.md)
 
-- Game **1.1.33502**, default path `D:\Game\Hollow Knight Silksong` (use `tools/Build.ps1 -GameRoot` for another location)
-- **SSMP 0.5.38.1** (official 0.5.38 plus the tracked extension-slot [patch](patches/ssmp-0.5.38.1-coopassist.patch)) and **ModMenu 0.8.0** installed in that game folder
-- .NET SDK 9.0.315 (the scripts use Roslyn's `csc`; rebuilding SSMP additionally needs the `Silksong.GameLibs` NuGet reference package)
-- 64-bit Python 3.8 or later (the regression suite uses it for loopback DTLS tests in the game's Mono runtime; regenerating the catalog also needs UnityPy 1.25.4)
-- The full regression suite also uses the pinned SSMP 0.5.38.1 snapshot in `upstream-release/` for native binding and packet checks
-- AaXuanYuanTi font: put it at `assets/Fonts/AaXuanYuanTi-2.ttf`, or have the coop package installed in the game folder (it ships the font). See [assets/Fonts/README.md](assets/Fonts/README.md).
+```powershell
+tools/Build.ps1       # build Coop Assist
+tools/Test.ps1        # full regression
+tools/Audit.ps1       # native binding and pin audit
+tools/Export-Release.ps1
+```
 
-SSMP 0.5.38.1 is rebuilt from upstream `v0.5.38` with the [patch](patches/ssmp-0.5.38.1-coopassist.patch): it only appends the eight bounded Coop Assist slots, friend-assembly accessors and a fourth version component. It does **not** use the `SSMP.Api.*` addon API removed by upstream 0.5.37. See [patches/README.md](patches/README.md) and `tools/Build-SSMP.ps1`.
+The SSMP patch adds only eight bounded slots, internal accessors needed by the bundled Coop Assist assembly and a fourth version component. See [patches/README.md](patches/README.md) and `tools/Build-SSMP.ps1`. Regenerate the catalog with `tools/Export-ProgressCatalog.ps1`. `build/`, `dist/`, `downloads/` and vendored upstream snapshots are git-ignored; release archives live under [Releases](https://github.com/KyMi-22/SSMP-Enhanced/releases).
 
-Pipeline: `tools/Build.ps1` → `tools/Test.ps1` → `tools/Audit.ps1` → `tools/Export-Update.ps1`. `tools/Export-Release.ps1` builds the full runtime zip from the clean `dist/Silksong-Coop-Enhanced-0.4.0-standard` template (or `-TemplateRoot`). `tools/Export-ProgressCatalog.ps1` regenerates the embedded catalog from the current game assets.
+## Documentation
 
-## Repository layout
+| Document | Contents |
+| --- | --- |
+| [Install guide](hotreload-docs/Install.md) | Install, update, rollback and full operations (Chinese) |
+| [0.4.0 iteration brief](Iteration-Brief-0.4.0-standard.md) | Migration, DLC adaptation, maintenance and network cache (Chinese) |
+| [Validation record](hotreload-docs/Validation-0.4.0-standard.md) | Automated checks, startup smoke, hashes and remaining live tests |
+| [Third-party notices](THIRD-PARTY.md) | Dependency versions, sources, patch and licenses |
 
-**Tracked**: `src/` (mod source), `tests/`, `tools/` (build, regression, audit, catalog and packaging), `assets/ProgressSyncCatalog.json`, `patches/` (SSMP patch and rebuild notes), `hotreload-docs/`, `skins-docs/`, and the README/brief at the root.
-
-**Local only, git-ignored**: `build/`, `dist/`, `downloads/`, and the vendored third-party snapshots `upstream-*`, `modmenu-*`, `debug-*`, `i18n-source/`, `modlist-source/`. The build scripts fall back to the installed game files when those are missing.
-
-**Release artifacts**: `tools/Export-Release.ps1` produces `dist/SSMP-Enhanced-<version>.zip` (BepInEx plus the doorstop files, with the freshly built DLL and font verified inside) and that is what gets attached to a Release. `tools/Export-Update.ps1` produces `Silksong-Coop-0.4.0-standard-update.zip` containing the new SSMP, Coop Assist, DebugMod 1.2.4, font, third-party notice and validation record for players updating from 0.3.3.
-
-## Development principles
-
-**Quality**: purchases, rescues, story triggers, scene transitions and saves reuse the game's own flow. Charges, refunds, disconnects and reconnects are verified first; persistent state changes check item counts and acquisition flags, and every delivery stays rollback-capable.
-
-**Efficiency**: reusable actions share one entry point; sync sends changes in batches; cross-scene camera frames are gone. Build, regression, native-interface audit and packaging all run through the existing scripts.
-
-**Co-op experience**: teammates should be easy to work with while keeping their own wallet, loadout and habits. Explicit consent, confirmation and in-game feedback tell players what happens next.
-
-## Testing and history
-
-The [iteration brief](Iteration-Brief-0.4.0-standard.md) (Chinese) tracks the version migration, Sea of Sorrow adaptation, code maintenance and cache changes. The [validation record](hotreload-docs/Validation-0.4.0-standard.md) separates automated checks, the main-menu startup smoke test and the still-pending live multiplayer acceptance. The previous [0.3.3 brief](Iteration-Brief-0.3.0-standard.md) is kept as a historical snapshot. Build, full regression and native-interface audit pass; **two-player live play still needs item-by-item acceptance**.
-
-Tooling: [build](tools/Build.ps1) · [rebuild SSMP](tools/Build-SSMP.ps1) · [full regression](tools/Test.ps1) · [native interface audit](tools/Audit.ps1) · [release package](tools/Export-Release.ps1) · [update package](tools/Export-Update.ps1) · [full package](tools/Export-Package.ps1) · [progress catalog](tools/Export-ProgressCatalog.ps1).
+Build, full regression and the native interface audit pass, and the main-menu startup smoke test passed. **Two-player live multiplayer acceptance is still pending.**
 
 ## License
 
-The Coop Assist source code, tests, tools and documentation in this repository are [MIT licensed](LICENSE). Third-party components bundled in the release archive (SSMP, BepInEx, ModMenu, DebugMod, I18N, Modlist, UnityHelper, WavLib, UnityDoorstop, BouncyCastle, the AaXuanYuanTi font and any skin art) keep their own licenses; versions and sources are listed in [THIRD-PARTY.md](THIRD-PARTY.md). The bundled SSMP 0.5.38.1 is built from upstream LGPL-2.1 source with this repository's patch, which is provided alongside the rebuild instructions.
+The Coop Assist source, tests, tools and documentation are [MIT licensed](LICENSE). Bundled third-party components keep their own licenses; SSMP 0.5.38.1 is built from LGPL-2.1 upstream source with the patch in this repository.
