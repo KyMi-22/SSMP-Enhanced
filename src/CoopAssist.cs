@@ -8,119 +8,39 @@ using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
-using SSMP.Api.Client;
-using SSMP.Api.Server;
-using SSMP.Api.Server.Networking;
+using SSMP.Game.Client;
+using SSMP.Game.Server;
 using SSMP.Networking.Packet;
 using SSMP.Networking.Packet.Data;
+using SSMP.Networking.Packet.Update;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Silksong.CoopAssist
 {
-    public sealed class AssistClient : ClientAddon
-    {
-        public override uint ApiVersion => 1;
-        protected override string Name => "CoopAssist";
-        protected override string Version => ReleaseInfo.NetworkVersion;
-        public override bool NeedsNetwork => true;
-        public override void Initialize(IClientApi api)
-        {
-            CoopAssistPlugin.Instance?.Attach(api);
-            var receiver = api.NetClient.GetNetworkReceiver<AssistPacket>(this, AppearanceWire.ClientData);
-            receiver.RegisterPacketHandler<HostAnchor>(AssistPacket.HostAnchor, a => CoopAssistPlugin.Instance?.QueueAnchor(a));
-            receiver.RegisterPacketHandler<TeamTravelMessage>(AssistPacket.TeamTravel, a => CoopAssistPlugin.Instance?.QueueTravel(a));
-            receiver.RegisterPacketHandler<Appearance>(AssistPacket.Appearance, a => CoopAssistPlugin.Instance?.QueueAppearance(a));
-            receiver.RegisterPacketHandler<NameStyleMessage>(AssistPacket.NameStyle, a => CoopAssistPlugin.Instance?.QueueNameStyle(a));
-            receiver.RegisterPacketHandler<HostSnapshotMessage>(AssistPacket.HostSnapshot, a => CoopAssistPlugin.Instance?.QueueSnapshot(a));
-            receiver.RegisterPacketHandler<SharedMapMessage>(AssistPacket.SharedMaps, a => CoopAssistPlugin.Instance?.QueueMapState(a));
-            receiver.RegisterPacketHandler<RosaryMessage>(AssistPacket.Rosaries, a => CoopAssistPlugin.Instance?.QueueRosary(a));
-            receiver.RegisterPacketHandler<EquipmentMessage>(AssistPacket.Equipment, a => CoopAssistPlugin.Instance?.QueueEquipment(a));
-            CoopAssistPlugin.Instance?.SetAppearanceSender(api.NetClient.GetNetworkSender<AssistPacket>(this), this);
-        }
-    }
-
-    public sealed class AssistServer : ServerAddon
-    {
-        public override uint ApiVersion => 1;
-        protected override string Name => "CoopAssist";
-        protected override string Version => ReleaseInfo.NetworkVersion;
-        public override bool NeedsNetwork => true;
-        public override void Initialize(IServerApi api)
-        {
-            var tx = api.NetServer.GetNetworkSender<AssistPacket>(this);
-            bool IsOnline(ushort peer) => api.ServerManager.GetPlayer(peer) != null;
-            var colours = new PeerAppearanceRelay<string, Appearance>(IsOnline,
-                (peer, colour) => new Appearance { Id = peer, Colour = colour },
-                data => tx.BroadcastCollectionData(AssistPacket.Appearance, data),
-                (data, peer) => tx.SendCollectionData(AssistPacket.Appearance, data, peer));
-            var styles = new PeerAppearanceRelay<byte, NameStyleMessage>(IsOnline,
-                (peer, flags) => new NameStyleMessage { Id = peer, Flags = flags },
-                data => tx.BroadcastCollectionData(AssistPacket.NameStyle, data),
-                (data, peer) => tx.SendCollectionData(AssistPacket.NameStyle, data, peer));
-            var travelLedger = new TeamTravelLedger();
-            api.ServerManager.PlayerDisconnectEvent += player =>
-            {
-                travelLedger.Remove(player.Id);
-                colours.Remove(player.Id);
-                styles.Remove(player.Id);
-                NetworkDiagnostics.ForgetPeer(player.Id);
-            };
-            api.ServerManager.ServerShutdownEvent += () =>
-            {
-                travelLedger.Clear();
-                colours.Clear();
-                styles.Clear();
-            };
-            // SSMP replaces its instantiator even on repeated calls. Acquire ONCE for all handlers.
-            var receiver = api.NetServer.GetNetworkReceiver<AssistPacket>(this, AppearanceWire.ServerData);
-            receiver.RegisterPacketHandler<RosaryMessage>(AssistPacket.Rosaries, (id, data) => CoopAssistPlugin.Instance?.QueueRosary(id, data));
-            receiver.RegisterPacketHandler<EquipmentMessage>(AssistPacket.Equipment, (id, data) =>
-            {
-                if (!data.Valid || api.ServerManager.GetPlayer(id) == null) return;
-                data.Peer = id;
-                foreach (var peer in api.ServerManager.Players)
-                    if (peer.Id != id) tx.SendCollectionData(AssistPacket.Equipment, data, peer.Id);
-            });
-            receiver.RegisterPacketHandler<SharedMapMessage>(AssistPacket.SharedMaps,(id,data)=>{
-                if(api.ServerManager.GetPlayer(id)!=null)CoopAssistPlugin.Instance?.QueueMapOffer(id,data);
-            });
-            receiver.RegisterPacketHandler<TeamTravelMessage>(AssistPacket.TeamTravel, (id, data) => {
-                    if(api.ServerManager.GetPlayer(id)==null || api.ServerManager.GetPlayer(data.Peer)==null)return;
-                    if(travelLedger.Relay(id,data,(double)System.Diagnostics.Stopwatch.GetTimestamp()/System.Diagnostics.Stopwatch.Frequency,out var recipient,out var routed))
-                        tx.SendCollectionData(AssistPacket.TeamTravel,routed,recipient);
-                });
-            CoopAssistPlugin.Instance?.AttachServer(api, tx);
-            receiver.RegisterPacketHandler<NameStyleMessage>(AssistPacket.NameStyle,(id,data)=>{
-                if (data.Valid) styles.Publish(id, data.Flags);
-            });
-            receiver.RegisterPacketHandler<HostSnapshotMessage>(AssistPacket.HostSnapshot,
-                (id, data) => CoopAssistPlugin.Instance?.QueueSnapshotRequest(id, data));
-            receiver.RegisterPacketHandler<Appearance>(AssistPacket.Appearance, (id, data) => {
-                if (Appearance.Valid(data.Colour)) colours.Publish(id, data.Colour);
-            });
-        }
-    }
-
     [BepInPlugin("silksong.coopassist", "Silksong Coop Assist (Standard)", ReleaseInfo.PluginVersion)]
     [BepInDependency("org.silksong-modding.modmenu", "0.8.0")]
     [BepInDependency("ssmp")]
     [DefaultExecutionOrder(30000)]
     public sealed partial class CoopAssistPlugin : BaseUnityPlugin
     {
-        // Private bindings target only the SHA-pinned native fork.
-        const string ExpectedSsmp = "71E10C6808C24AB0F01E5B48CB463955A179166914652C9C4B16D9F380D11354";
+        // Private bindings target only the SHA-pinned bundled fork (SSMP 0.5.38.1).
+        const string ExpectedSsmp = "8AB9C811CF4FC2592031ED59AAB813BED5910B21DB8B327241E3AE94852670F9";
         internal static CoopAssistPlugin Instance;
-        IClientApi api;
-        IServerApi server;
-        IServerAddonNetworkSender<AssistPacket> sender;
+        SsmClient api;
+        SsmServer server;
+        AssistSender sender;
+        AssistReceiver clientReceiver, serverReceiver;
+        PeerAppearanceRelay<string, Appearance> relayedColours;
+        PeerAppearanceRelay<byte, NameStyleMessage> relayedStyles;
+        TeamTravelLedger travelLedger;
         object coop;
         FieldInfo rescueField, checkedField, waitingField;
         PropertyInfo hostingProperty;
         MethodInfo sceneNameMethod;
         ConfigEntry<bool> spectate, joinHost;
         ConfigEntry<KeyCode> escapeKey;
-        bool compatible, reportedError, wasConnected, watching;
+        bool compatible, reportedError, attachErrorReported, wasConnected, watching;
         float pollAt, broadcastAt, safeAt;
         string safeScene = "", safeGate = "", session = Guid.NewGuid().ToString("N");
         Vector2 safePoint;
@@ -139,7 +59,7 @@ namespace Silksong.CoopAssist
         readonly Collider2D[] overlaps = new Collider2D[24];
         HeroController colliderOwner;
         Collider2D heroCollider;
-        readonly Dictionary<ushort, IClientPlayer> visible = new Dictionary<ushort, IClientPlayer>();
+        readonly Dictionary<ushort, ClientPlayerData> visible = new Dictionary<ushort, ClientPlayerData>();
 
         void Awake()
         {
@@ -148,11 +68,10 @@ namespace Silksong.CoopAssist
             joinHost = Config.Bind("Play", "JoinAtHost", true, "After save alignment and getting up, join the host at their latest safe ground position.");
             escapeKey = Config.Bind("Play", "EscapeKey", KeyCode.F8, "Living player only: return to locally verified safe ground. Does not revive or force input.");
             using (var sha = SHA256.Create())
-                compatible = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(typeof(ClientAddon).Assembly.Location))).Replace("-", "") == ExpectedSsmp;
+                compatible = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(typeof(SSMP.SSMPPlugin).Assembly.Location))).Replace("-", "") == ExpectedSsmp;
             if (!compatible)
-            { Logger.LogError("Coop Assist supports only the bundled SSMP 0.4.142 binary. Disabled; SSMP is left untouched."); enabled = false; return; }
+            { Logger.LogError("Coop Assist supports only the bundled SSMP 0.5.38.1 binary. Disabled; SSMP is left untouched."); enabled = false; return; }
             terrain = LayerMask.GetMask("Terrain");
-            // The adjacent assembly is discovered by SSMP's own addon loader. Do not also RegisterAddon it.
             new Harmony("silksong.coopassist.camera").Patch(
                 AccessTools.Method(typeof(CameraController), "LateUpdate"),
                 postfix: new HarmonyMethod(typeof(CoopAssistPlugin), nameof(AfterCamera)));
@@ -162,7 +81,6 @@ namespace Silksong.CoopAssist
             StoryTriggerRepairs.Install();
             RuntimeRepairs.Install();
             PlayerMotionRepairs.Install();
-            HitFeedbackRepairs.Install();
             PlaybackDiagnostics.Install();
             try { TransportLifecycleRepairs.Install(Logger); }
             catch(Exception error) { Logger.LogWarning("[Transport] Retaining native transport: "+error); }
@@ -180,31 +98,180 @@ namespace Silksong.CoopAssist
             Logger.LogInfo("Coop Assist "+ReleaseInfo.Version+" ["+ReleaseInfo.Revision+"] loaded. Resource alignment is manual (F9).");
         }
 
-        internal void Attach(IClientApi client)
+        void TryAttachToSsm()
         {
-            if (!compatible) return;
-            api = client;
+            if (!compatible || api != null) return;
+            var gm = SSMP.Game.GameManager.Current;
+            if (gm == null) return;
+            Attach(new SsmClient(gm.ClientManager, gm.NetClient, gm.UiManager, gm.PacketManager),
+                new SsmServer(gm.ServerManager, gm.NetServer, gm.PacketManager));
+        }
+
+        void Attach(SsmClient client, SsmServer srv)
+        {
+            if (!compatible || api != null) return;
             var field = AccessTools.Field(client.ClientManager.GetType(), "_coopSave");
-            coop = field?.GetValue(client.ClientManager);
-            if (coop == null) throw new InvalidOperationException("SSMP co-op save binding missing");
-            var t = coop.GetType();
+            var found = field?.GetValue(client.ClientManager);
+            if (found == null) throw new InvalidOperationException("SSMP co-op save binding missing");
+            var t = found.GetType();
             rescueField = AccessTools.Field(t, "_rescue");
             checkedField = AccessTools.Field(t, "_checkedMembers");
             waitingField = AccessTools.Field(t, "_waitingMembers");
             hostingProperty = AccessTools.Property(t, "IsHosting");
-            sceneNameMethod = AccessTools.Method(typeof(ClientAddon).Assembly.GetType("SSMP.Util.SceneUtil"), "GetCurrentSceneName");
+            sceneNameMethod = AccessTools.Method(typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Util.SceneUtil"), "GetCurrentSceneName");
             if (rescueField == null || checkedField == null || waitingField == null || hostingProperty == null || sceneNameMethod == null)
                 throw new InvalidOperationException("SSMP status bindings missing; no gameplay changes were made");
+
+            api = client;
+            server = srv;
+            coop = found;
+            clientReceiver = new AssistReceiver();
+            serverReceiver = new AssistReceiver();
+            sender = new AssistSender(null, srv);
+            SetAppearanceSender(new AssistSender(client, null));
+            AttachServer(srv);
+            RegisterCoopAssistHandlers();
             ApplyBenchBinding();
-            api.ClientManager.DisconnectEvent += Disconnected;
+            api.NetClient.DisconnectEvent += Disconnected;
             api.ClientManager.PlayerDisconnectEvent += PeerDisconnected;
             api.ClientManager.PlayerEnterSceneEvent += PeerSceneChanged;
             api.ClientManager.PlayerLeaveSceneEvent += PeerSceneChanged;
-            Logger.LogInfo("Coop Assist: client API and rescue status bound.");
+            Logger.LogInfo("Coop Assist: SSMP 0.5.38.1 extension slots and rescue status bound.");
         }
 
-        internal void AttachServer(IServerApi value, IServerAddonNetworkSender<AssistPacket> tx)
-        { server = value; sender = tx; }
+        void AttachServer(SsmServer value)
+        {
+            bool IsOnline(ushort peer) => value.ServerManager.GetPlayer(peer) != null;
+            relayedColours = new PeerAppearanceRelay<string, Appearance>(IsOnline,
+                (peer, colour) => new Appearance { Id = peer, Colour = colour },
+                data => sender.BroadcastCollectionData(AssistPacket.Appearance, data),
+                (data, peer) => sender.SendCollectionData(AssistPacket.Appearance, data, peer));
+            relayedStyles = new PeerAppearanceRelay<byte, NameStyleMessage>(IsOnline,
+                (peer, flags) => new NameStyleMessage { Id = peer, Flags = flags },
+                data => sender.BroadcastCollectionData(AssistPacket.NameStyle, data),
+                (data, peer) => sender.SendCollectionData(AssistPacket.NameStyle, data, peer));
+            travelLedger = new TeamTravelLedger();
+            value.ServerManager.PlayerDisconnectEvent += player =>
+            {
+                travelLedger.Remove(player.Id);
+                relayedColours.Remove(player.Id);
+                relayedStyles.Remove(player.Id);
+                NetworkDiagnostics.ForgetPeer(player.Id);
+            };
+            value.ServerManager.ServerShutdownEvent += () =>
+            {
+                travelLedger.Clear();
+                relayedColours.Clear();
+                relayedStyles.Clear();
+                sender?.Reset();
+                serverReceiver?.Reset();
+            };
+        }
+
+        void RegisterCoopAssistHandlers()
+        {
+            for (byte index = 0; index < 8; index++)
+            {
+                var kind = (AssistPacket) index;
+                api.Packets.RegisterClientUpdatePacketHandler<CoopAssistPacketData>(
+                    (ClientUpdatePacketId) (26 + index), data => ReceiveClientPacket(kind, data));
+                server.Packets.RegisterServerUpdatePacketHandler<CoopAssistPacketData>(
+                    (ServerUpdatePacketId) (22 + index), (peer, data) => ReceiveServerPacket(peer, kind, data));
+            }
+        }
+
+        void ReceiveClientPacket(AssistPacket kind, CoopAssistPacketData packet)
+        {
+            if (packet == null) return;
+            var items = packet.Items;
+            for (var i = 0; i < items.Count; i++)
+            {
+                try
+                {
+                    var body = clientReceiver.Accept(0, kind, items[i]);
+                    if (body == null) continue;
+                    var value = AssistWire.Decode(kind, body);
+                    switch (kind)
+                    {
+                        case AssistPacket.HostAnchor: QueueAnchor((HostAnchor) value); break;
+                        case AssistPacket.Appearance: QueueAppearance((Appearance) value); break;
+                        case AssistPacket.TeamTravel: QueueTravel((TeamTravelMessage) value); break;
+                        case AssistPacket.HostSnapshot: QueueSnapshot((HostSnapshotMessage) value); break;
+                        case AssistPacket.NameStyle: QueueNameStyle((NameStyleMessage) value); break;
+                        case AssistPacket.SharedMaps: QueueMapState((SharedMapMessage) value); break;
+                        case AssistPacket.Rosaries: QueueRosary((RosaryMessage) value); break;
+                        case AssistPacket.Equipment: QueueEquipment((EquipmentMessage) value); break;
+                    }
+                }
+                catch (Exception error)
+                {
+                    Logger.LogWarning("[CoopWire] Dropped an invalid " + kind + " frame: " + error.Message);
+                }
+            }
+        }
+
+        void ReceiveServerPacket(ushort peer, AssistPacket kind, CoopAssistPacketData packet)
+        {
+            if (packet == null) return;
+            var items = packet.Items;
+            for (var i = 0; i < items.Count; i++)
+            {
+                try
+                {
+                    var body = serverReceiver.Accept(peer, kind, items[i]);
+                    if (body == null) continue;
+                    var value = AssistWire.Decode(kind, body);
+                    switch (kind)
+                    {
+                        case AssistPacket.Rosaries:
+                            QueueRosary(peer, (RosaryMessage) value);
+                            break;
+                        case AssistPacket.Equipment:
+                        {
+                            var equipment = (EquipmentMessage) value;
+                            if (!equipment.Valid || server.ServerManager.GetPlayer(peer) == null) break;
+                            equipment.Peer = peer;
+                            foreach (var other in server.ServerManager.Players)
+                                if (other.Id != peer) sender.SendCollectionData(AssistPacket.Equipment, equipment, other.Id);
+                            break;
+                        }
+                        case AssistPacket.SharedMaps:
+                            if (server.ServerManager.GetPlayer(peer) != null) QueueMapOffer(peer, (SharedMapMessage) value);
+                            break;
+                        case AssistPacket.TeamTravel:
+                        {
+                            var travel = (TeamTravelMessage) value;
+                            if (server.ServerManager.GetPlayer(peer) == null || server.ServerManager.GetPlayer(travel.Peer) == null) break;
+                            if (travelLedger.Relay(peer, travel,
+                                    (double) System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency,
+                                    out var recipient, out var routed))
+                                sender.SendCollectionData(AssistPacket.TeamTravel, routed, recipient);
+                            break;
+                        }
+                        case AssistPacket.NameStyle:
+                        {
+                            var style = (NameStyleMessage) value;
+                            if (style.Valid) relayedStyles.Publish(peer, style.Flags);
+                            break;
+                        }
+                        case AssistPacket.HostSnapshot:
+                            QueueSnapshotRequest(peer, (HostSnapshotMessage) value);
+                            break;
+                        case AssistPacket.Appearance:
+                        {
+                            var appearance = (Appearance) value;
+                            if (Appearance.Valid(appearance.Colour)) relayedColours.Publish(peer, appearance.Colour);
+                            break;
+                        }
+                    }
+                }
+                catch (Exception error)
+                {
+                    Logger.LogWarning("[CoopWire] Dropped an invalid " + kind + " frame from " + peer + ": " + error.Message);
+                }
+            }
+        }
+
         internal void QueueAnchor(HostAnchor value) { lock (anchorLock) inbox = value; }
         bool Hosting => hostingProperty?.GetValue(coop) is Func<bool> host && host();
         string Scene => (string)sceneNameMethod.Invoke(null, null);
@@ -231,8 +298,8 @@ namespace Silksong.CoopAssist
             }
         }
 
-        void PeerDisconnected(IClientPlayer player){NetworkDiagnostics.ForgetPeer(player.Id);ForgetRosaryPeer(player.Id);}
-        void PeerSceneChanged(IClientPlayer player)=>NetworkDiagnostics.Metrics.ResetSignal(player.Id);
+        void PeerDisconnected(ClientPlayerData player){if(player==null)return;NetworkDiagnostics.ForgetPeer(player.Id);ForgetRosaryPeer(player.Id);}
+        void PeerSceneChanged(ClientPlayerData player){if(player!=null)NetworkDiagnostics.Metrics.ResetSignal(player.Id);}
         void SignalSceneChanged(UnityEngine.SceneManagement.Scene previous,UnityEngine.SceneManagement.Scene current)
         {
             NetworkDiagnostics.Metrics.ResetSignal();
@@ -243,6 +310,10 @@ namespace Silksong.CoopAssist
 
         void Disconnected()
         {
+            sender?.Reset();
+            appearanceSender?.Reset();
+            clientReceiver?.Reset();
+            serverReceiver?.Reset();
             ClearRosarySession();
             ClearEquipment();
             CloseCocoonMap();
@@ -262,12 +333,30 @@ namespace Silksong.CoopAssist
 
         void Update()
         {
-            if (api == null || !compatible || coop == null) return;
+            if (api == null)
+            {
+                if (compatible)
+                {
+                    try { TryAttachToSsm(); }
+                    catch (Exception error)
+                    {
+                        if (!attachErrorReported)
+                        {
+                            attachErrorReported = true;
+                            Logger.LogError("Coop Assist could not bind to SSMP: " + error);
+                        }
+                    }
+                }
+                return;
+            }
+            if (!compatible || coop == null) return;
             try
             {
                 var connected = api.NetClient.IsConnected;
                 if (!connected) { if (wasConnected) Disconnected(); return; }
                 if (!wasConnected) { wasConnected = true; arrival.Reset(); }
+                appearanceSender?.Flush();
+                sender?.Flush();
                 TickHostSnapshots();
                 lock (anchorLock)
                 {
@@ -515,7 +604,6 @@ namespace Silksong.CoopAssist
             new Harmony("silksong.coopassist.comfort").UnpatchSelf();
             new Harmony("silksong.coopassist.skinloader").UnpatchSelf();
             new Harmony("silksong.coopassist.playermotion").UnpatchSelf();
-            new Harmony("silksong.coopassist.hitfeedback").UnpatchSelf();
             new Harmony("silksong.coopassist.playbackmetrics").UnpatchSelf();
             TransportLifecycleRepairs.Uninstall();
             NetworkDiagnostics.Uninstall();
@@ -523,7 +611,7 @@ namespace Silksong.CoopAssist
             if(head!=null)Destroy(head);
             SceneManager.activeSceneChanged -= SignalSceneChanged;
             if(uiFont!=null)Destroy(uiFont);
-            if (api != null) api.ClientManager.DisconnectEvent -= Disconnected;
+            if (api != null) api.NetClient.DisconnectEvent -= Disconnected;
             if (api != null) api.ClientManager.PlayerDisconnectEvent -= PeerDisconnected;
             if (api != null) api.ClientManager.PlayerEnterSceneEvent -= PeerSceneChanged;
             if (api != null) api.ClientManager.PlayerLeaveSceneEvent -= PeerSceneChanged;
@@ -531,4 +619,3 @@ namespace Silksong.CoopAssist
         }
     }
 }
-

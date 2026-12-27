@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $ssmpPath = Join-Path $taskRoot 'BepInEx\plugins\SSMP\SSMP.dll'
 if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $GameRoot 'BepInEx\plugins\SSMP\SSMP.dll' }
-if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.4.142\SSMP\SSMP.dll' }
+if (-not (Test-Path -LiteralPath $ssmpPath)) { $ssmpPath = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.5.38.1\SSMP\SSMP.dll' }
 Add-Type -Path (Join-Path $GameRoot 'BepInEx\core\Mono.Cecil.dll')
 $resolver = [Mono.Cecil.DefaultAssemblyResolver]::new()
 $dirs = @((Join-Path $GameRoot 'Hollow Knight Silksong_Data\Managed'), (Join-Path $GameRoot 'BepInEx\core'),
@@ -33,12 +33,27 @@ foreach ($file in @($ssmpPath, (Join-Path $taskRoot 'build\Silksong.CoopAssist.d
     $assembly.Dispose()
 }
 $ssmp = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($ssmpPath, $parameters)
+$checked++
+if ($ssmp.Name.Version.ToString() -ne '0.5.38.1') { $missing.Add("Bundled SSMP version $($ssmp.Name.Version) is not pinned 0.5.38.1") }
+$assistAudit = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $taskRoot 'build\Silksong.CoopAssist.dll'), $parameters)
+try {
+    $expectedSsmp = @($assistAudit.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin').Fields |
+        Where-Object { $_.Name -eq 'ExpectedSsmp' -and $_.HasConstant } | ForEach-Object { [string]$_.Constant })
+    $checked++
+    if ($expectedSsmp.Count -ne 1 -or (Get-FileHash -LiteralPath $ssmpPath -Algorithm SHA256).Hash -ne $expectedSsmp[0]) {
+        $missing.Add('Coop Assist ExpectedSsmp pin differs from build SSMP.dll')
+    }
+    $checked++
+    if (@($assistAudit.MainModule.GetTypeReferences() | Where-Object { $_.FullName -like 'SSMP.Api.*' }).Count -ne 0) {
+        $missing.Add('Removed SSMP.Api.* types are still referenced by Coop Assist')
+    }
+} finally { $assistAudit.Dispose() }
 $bindings = @{
     'SSMP.Game.Client.ClientManager' = @('_coopSave', '_modSettings')
     'SSMP.Game.Client.Save.CoopSave' = @('_rescue', '_checkedMembers', '_waitingMembers')
     # TransportLifecycleRepairs replaces the UDP/DTLS receive loops and owns teardown of these members.
     'SSMP.Networking.Client.DtlsClient' = @('MaxPacketSize', '_socket', '_clientDatagramTransport',
-        '<DtlsTransport>k__BackingField', '_receiveTaskTokenSource', '_tlsClient', 'DataReceivedEvent')
+        '<DtlsTransport>k__BackingField', '_receiveTaskTokenSource', '_tlsClient', '_handshakeThread', 'DataReceivedEvent')
 }
 foreach ($name in $bindings.Keys) {
     $type = $ssmp.MainModule.GetType($name)
@@ -51,6 +66,36 @@ $datagram = $ssmp.MainModule.GetType('SSMP.Networking.Client.ClientDatagramTrans
 $checked++
 if ($null -eq $datagram -or $datagram.BaseType.FullName -ne 'SSMP.Networking.Transport.UDP.UdpDatagramTransport') {
     $missing.Add('ClientDatagramTransport base type')
+}
+
+# Coop Assist extension slots: appended after every stock enum value, with one bounded data
+# type and one queue entry point in each direction. The flag width must stay at one uint.
+$slot = $ssmp.MainModule.GetType('SSMP.Networking.Packet.Data.CoopAssistPacketData')
+$checked++
+if ($null -eq $slot) { $missing.Add('CoopAssistPacketData type missing') }
+else {
+    foreach ($field in @('MaxPayloadBytes', 'MaxItems', 'MaxItemBytes')) {
+        $checked++
+        if ($field -notin $slot.Fields.Name) { $missing.Add("Coop Assist slot bound $field") }
+    }
+    foreach ($method in @('TryAdd', 'WriteData', 'ReadData')) {
+        $checked++
+        if ($method -notin $slot.Methods.Name) { $missing.Add("Coop Assist slot method $method") }
+    }
+}
+foreach ($pair in @(
+    @('SSMP.Networking.Packet.Update.ClientUpdatePacketId', 'CoopAssistHostAnchor', 26),
+    @('SSMP.Networking.Packet.Update.ClientUpdatePacketId', 'CoopAssistEquipment', 33),
+    @('SSMP.Networking.Packet.Update.ServerUpdatePacketId', 'CoopAssistHostAnchor', 22),
+    @('SSMP.Networking.Packet.Update.ServerUpdatePacketId', 'CoopAssistEquipment', 29))) {
+    $checked++
+    $type = $ssmp.MainModule.GetType($pair[0])
+    $field = $type.Fields | Where-Object Name -EQ $pair[1]
+    if ($null -eq $field -or [int]$field.Constant -ne $pair[2]) { $missing.Add("Extension enum $($pair[0]).$($pair[1])") }
+}
+foreach ($manager in @('SSMP.Networking.Client.ClientUpdateManager', 'SSMP.Networking.Server.ServerUpdateManager')) {
+    $checked++
+    if ('QueueCoopAssist' -notin $ssmp.MainModule.GetType($manager).Methods.Name) { $missing.Add("Queue entry $manager.QueueCoopAssist") }
 }
 $rescue = $ssmp.MainModule.GetType('SSMP.Game.Client.Save.CoopSave').NestedTypes | Where-Object Name -eq 'PendingRescue'
 foreach ($prop in @('Outcome', 'ScreenBack')) {
@@ -73,6 +118,7 @@ foreach ($name in $nativeHooks.Keys) {
 $ssmp.Dispose()
 $game = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $GameRoot 'Hollow Knight Silksong_Data\Managed\Assembly-CSharp.dll'), $parameters)
 $gameBindings = @{
+    'Constants' = @('GAME_VERSION')
     'GameManager' = @('hasFinishedEnteringScene','profileID','LastSceneLoad')
     'HeroController' = @('cState','controlReqlinquished')
     'PlayerData' = @('atBench','health')
@@ -82,6 +128,18 @@ foreach ($name in $gameBindings.Keys) {
     foreach ($member in $gameBindings[$name]) {
         if ($member -notin $type.Fields.Name -and $member -notin $type.Properties.Name) { $missing.Add("Game binding $name.$member") }
     }
+}
+$checked++
+if ($game.MainModule.GetType('Constants').Fields | Where-Object { $_.Name -eq 'GAME_VERSION' -and $_.Constant -ne '1.1.33502' }) {
+    $missing.Add('Game version constant is not 1.1.33502')
+}
+$checked++
+if ($game.MainModule.GetType('SaveDataUtility').Fields | Where-Object { $_.Name -eq 'MANUAL_REVISION_BREAK' -and [int]$_.Constant -ne 32850 }) {
+    $missing.Add('Game save revision break is not 32850')
+}
+foreach ($mapField in @('HasBayTownMap','HasBaySeaMap','HasBayFortMap','HasBlueIslandMap','HasBayGalleonMap','HasBayKelpForestMap')) {
+    $checked++
+    if ($mapField -notin $game.MainModule.GetType('PlayerData').Fields.Name) { $missing.Add("Bay DLC map field $mapField") }
 }
 # The waiting view stops drawing the hero's vignette plates; pin the members it reads.
 $vignetteBindings = @{

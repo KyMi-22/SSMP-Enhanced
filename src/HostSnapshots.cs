@@ -74,7 +74,7 @@ namespace Silksong.CoopAssist
             if(!SaveReady || !PlayerData.instance.atBench){Say("请先坐在长椅上，再按房主一键同步；同步会保存并重新加载当前存档。");return;}
             if(waypointTrip!=null || snapshotToken.Length>0 || applyingSnapshot || checkpoints.Saving || NativeSaveBridge.IsWriting() || WalletSavePending)
             {Say("同步或保存正在进行，请稍后再试。");return;}
-            if(appearanceSender==null || !AppearanceWire.CanSend(true,Value(outboundAddon,"Id")))
+            if(appearanceSender==null || !AppearanceWire.CanSend(true))
             {Say("联机通道尚未就绪，请稍后重试同步。");return;}
             snapshotToken=Guid.NewGuid().ToString("N");snapshotSlot=global::GameManager.instance.profileID;
             snapshotDeadline=PlayerMotionRepairs.Now+30;receivedSnapshot=null;

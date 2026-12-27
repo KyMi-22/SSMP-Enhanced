@@ -22,14 +22,14 @@ namespace Silksong.CoopAssist
         public static void Install(ManualLogSource logger)
         {
             log=logger;
-            var manager=typeof(SSMP.Api.Client.ClientAddon).Assembly.GetType("SSMP.Ui.Resources.FontManager");
+            var manager=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Ui.Resources.FontManager");
             var pick=AccessTools.Method(manager,"PickInGameNameFont",new[]{typeof(string)});
             if(pick==null||pick.ReturnType!=typeof(Legacy.TMP_FontAsset))
             {log.LogWarning("[NameFont] Unsupported in-game name font API.");return;}
             var harmony=new Harmony("silksong.coopassist.namefonts");
             harmony.Patch(pick,
                 postfix:new HarmonyMethod(typeof(NameFontRepairs),nameof(AfterPick)));
-            var players=typeof(SSMP.Api.Client.ClientAddon).Assembly.GetType("SSMP.Game.Client.PlayerManager",true);
+            var players=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.PlayerManager",true);
             harmony.Patch(AccessTools.Method(players,"AddNameToPlayer"),postfix:new HarmonyMethod(typeof(NameFontRepairs),nameof(AfterNamed)));
             harmony.Patch(AccessTools.Method(players,"DrawAsOwnName"),postfix:new HarmonyMethod(typeof(NameFontRepairs),nameof(AfterOwnName)));
             harmony.Patch(AccessTools.Method(players,"ChangeNameColor"),postfix:new HarmonyMethod(typeof(NameFontRepairs),nameof(AfterNameColour)));
@@ -149,4 +149,3 @@ namespace Silksong.CoopAssist
         static string fontName()=>"AaXuanYuanTi";
     }
 }
-

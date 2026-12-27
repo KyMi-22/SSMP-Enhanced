@@ -73,10 +73,15 @@ static class SessionRecoveryTests
             var message=HostSnapshotMessage.FromJson(token,json);
             var writer=Packet();message.WriteData(writer);var bytes=Bytes(writer);
             var copy=new HostSnapshotMessage();copy.ReadData(Packet(bytes));
-            Check(copy.Valid && copy.Token==token && JObject.Parse(copy.Json())["text"].ToString().Length==length,"snapshot codec preserves large and padded saves");
-            var builder=typeof(IPacket).Assembly.GetType("SSMP.Networking.Packet.ChunkAddonPacketBuilder",true);
-            var chunk=(IPacket)builder.GetMethod("BuildClientBound").Invoke(null,new object[]{(byte)AssistPacket.HostSnapshot,(byte)2,message});
-            Check(Bytes(chunk).Length>65535,"actual native chunk builder accepts snapshot");
+            Check(copy.Valid && copy.Token==token && JObject.Parse(copy.Json())["text"].ToString().Length==length,"snapshot codec preserves large and unpadded saves");
+            Check(message.Payload.Length==System.Text.Encoding.UTF8.GetByteCount(json),"snapshot is not padded to a chunk");
+            var body=AssistWire.Encode(message);
+            var frames=AssistWire.Frame(body);
+            var receiver=new AssistReceiver();
+            byte[] assembled=null;
+            foreach(var frame in frames) assembled=receiver.Accept(1,AssistPacket.HostSnapshot,frame);
+            Check(assembled!=null && assembled.SequenceEqual(body),"bounded Coop Assist frames carry snapshot length "+length);
+            Check(frames.Count==1 || body.Length>AssistWire.MaxUnfragmentedBody,"small saves use one whole frame; large ones use bounded frames");
         }
         var malformed=Packet();malformed.Write((byte)SnapshotKind.Snapshot);malformed.Write(token);malformed.Write(-1);
         Refused(()=>new HostSnapshotMessage().ReadData(Packet(Bytes(malformed))),"negative size must refuse before allocation");
@@ -104,6 +109,6 @@ static class SessionRecoveryTests
         Check(objects.Any(x=>(string)x["ID"]=="personal-platform"),"personal platform retained");
         var before=aligned.ToString();HostWorldSync.Align(host,aligned,aligned,catalog);
         Check(aligned.ToString()==before,"world alignment idempotent");
-        Console.WriteLine("Passed "+checks+" checkpoint, native snapshot chunk/codec, town/resource and return-point checks. No Unity or sockets.");
+        Console.WriteLine("Passed "+checks+" checkpoint, bounded snapshot frame/codec, town/resource and return-point checks. No Unity or sockets.");
     }
 }

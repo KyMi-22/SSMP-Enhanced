@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $compiler = 'C:\Program Files\dotnet\sdk\9.0.315\Roslyn\bincore\csc.dll'
 $referenceRoot = 'C:\Program Files\dotnet\packs\NETStandard.Library.Ref\2.1.0\ref\netstandard2.1'
-$releaseRoot = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.4.142'
+$releaseRoot = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.5.38.1'
 $ssmpDll = Join-Path $taskRoot 'BepInEx\plugins\SSMP\SSMP.dll'
 if (-not (Test-Path -LiteralPath $ssmpDll)) { $ssmpDll = Join-Path $taskRoot '..\..\BepInEx\plugins\SSMP\SSMP.dll' }
 if (-not (Test-Path -LiteralPath $ssmpDll)) { $ssmpDll = Join-Path $GameRoot 'BepInEx\plugins\SSMP\SSMP.dll' }
@@ -46,7 +46,6 @@ if(-not (Test-Path -LiteralPath $fontSource)){$fontSource=Join-Path $taskRoot '.
 if(-not (Test-Path -LiteralPath $fontSource)){throw 'AaXuanYuanTi font is missing: put it in assets/Fonts or install the coop package so the game folder has it'}
 New-Item -ItemType Directory -Path (Join-Path $outDir 'Fonts') -Force|Out-Null
 Copy-Item -LiteralPath $fontSource -Destination (Join-Path $outDir 'Fonts\AaXuanYuanTi-2.ttf') -Force
-
 
 
 

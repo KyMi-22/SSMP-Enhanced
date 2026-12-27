@@ -33,7 +33,7 @@ namespace Silksong.CoopAssist
         public static ProgressSyncCatalog Parse(string json)
         {
             var root=JObject.Parse(json);
-            if((bool?)root["Complete"]!=true || (string)root["GameVersion"]!="1.0.30000")
+            if((bool?)root["Complete"]!=true || (string)root["GameVersion"]!=SupportedGameVersion)
                 throw new InvalidDataException("Progress catalog is incomplete or targets a different game version");
             var records=new Dictionary<string,IEnumerable<(string,string)>>();
             foreach(var list in new[]{"persistentBools","persistentInts"})
@@ -69,6 +69,7 @@ namespace Silksong.CoopAssist
                 using(var reader=new StreamReader(stream))return Parse(reader.ReadToEnd());
             }
         });
+        public const string SupportedGameVersion="1.1.33502";
         public static ProgressSyncCatalog Bundled=>bundled.Value;
     }
 }

@@ -65,7 +65,8 @@ namespace UnityEngine {
  public static class Time {public static float realtimeSinceStartup;}
  public class MonoBehaviour:Object {public bool enabled=true;public static IEnumerator Running;public object StartCoroutine(IEnumerator flow){Running=flow;return null;} }
 }
-namespace SSMP.Api.Client {public class ClientAddon{} public class Api {public Net NetClient=new Net();public Manager ClientManager=new Manager();} public class Net {public bool IsConnected=true;} public class Manager {public int Sends;private void SendSkinLook(){Sends++;}} }
+namespace Silksong.CoopAssist { public class SsmClient { public SsmNet NetClient=new SsmNet(); public SsmClientManager ClientManager=new SsmClientManager(); } public class SsmNet { public bool IsConnected=true; } public class SsmClientManager { public int Sends; private void SendSkinLook(){Sends++;} } }
+namespace SSMP { public class SSMPPlugin {} }
 namespace SSMP.Game.Client.Skin {
  public static class OwnSkin {
   public static bool IsDressing {get;private set;} public static bool Hang;public static int Redresses;
@@ -106,7 +107,7 @@ namespace CustomizerT2DOnly {
 public class Pack {public string Dir {get;set;}public string Name {get;set;} }
 namespace Silksong.CoopAssist {
  public class CoopAssistPlugin:UnityEngine.MonoBehaviour {
-  public static CoopAssistPlugin Active;public static CoopAssistPlugin Instance=>Active;public List<Pack> Packs=new List<Pack>();public SSMP.Api.Client.Api SkinApi=new SSMP.Api.Client.Api();public bool SkinTransition,BlockSelector;public bool CanChangeSkin=>!SkinTransition&&!BlockSelector;
+  public static CoopAssistPlugin Active;public static CoopAssistPlugin Instance=>Active;public List<Pack> Packs=new List<Pack>();public SsmClient SkinApi=new SsmClient();public bool SkinTransition,BlockSelector;public bool CanChangeSkin=>!SkinTransition&&!BlockSelector;
   public object CurrentSkin(){foreach(var p in Packs)if(File.Exists(Path.Combine(p.Dir,"active.txt")))return p;return null;}
   public static object Value(object target,string name)=>target?.GetType().GetProperty(name)?.GetValue(target);
  }

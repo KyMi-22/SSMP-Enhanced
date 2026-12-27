@@ -11,7 +11,7 @@ if($LASTEXITCODE -ne 0){throw 'Name glyph compilation failed'}
 & dotnet (Join-Path $outDir 'NameGlyphTests.dll')
 if($LASTEXITCODE -ne 0){throw 'Name glyph layout checks failed'}
 Add-Type -Path 'D:\Game\Hollow Knight Silksong\BepInEx\core\Mono.Cecil.dll'
-$native=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $root 'upstream-release/silksong-coop-mod-0.4.142/SSMP/SSMP.dll'))
+$native=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $root 'upstream-release/silksong-coop-mod-0.5.38.1/SSMP/SSMP.dll'))
 try{
  $pick=@($native.MainModule.GetType('SSMP.Ui.Resources.FontManager').Methods|Where-Object Name -EQ 'PickInGameNameFont')
  if($pick.Count -ne 1 -or $pick[0].ReturnType.FullName -ne 'TMProOld.TMP_FontAsset' -or $pick[0].Parameters.Count -ne 1){throw 'Name font selector changed'}
@@ -45,4 +45,3 @@ $face=[System.Windows.Media.GlyphTypeface]::new([Uri]$fontPath)
 if('AaXuanYuanTi' -notin @($face.FamilyNames.Values)){throw 'Wrong font family'}
 foreach($ch in ('禾煜阿克尼中文名字空洞骑士丝之歌Aa27').ToCharArray()){if(-not $face.CharacterToGlyphMap.ContainsKey([int]$ch)){throw ('Aa font lacks sample glyph '+$ch)}}
 'Passed shipped legacy name-colour components/hooks, forced Aa face/27pt and bundled TTF identity/glyph coverage. GPU/font rasterization not executed.'
-

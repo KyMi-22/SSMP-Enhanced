@@ -31,14 +31,8 @@ namespace Silksong.CoopAssist
         {
             var bytes=Encoding.UTF8.GetBytes(json);
             if(bytes.Length>MaxBytes)throw new ArgumentException("Save exceeds snapshot limit");
-            // SSMP's chunk API requires >65535 bytes. JSON permits trailing spaces; pad
-            // small saves to take that one reliable transport, with no second framing path.
-            if(bytes.Length<65536)
-            {
-                var padded=new byte[65536];Array.Copy(bytes,padded,bytes.Length);
-                for(var i=bytes.Length;i<padded.Length;i++)padded[i]=32;
-                bytes=padded;
-            }
+            // Do not pad a small save to a 64 KiB packet. The extension's wire layer keeps
+            // it in one small update; only genuinely large saves are split into frames.
             return new HostSnapshotMessage{Kind=SnapshotKind.Snapshot,Token=token,Payload=bytes};
         }
         public string Json()=>new UTF8Encoding(false,true).GetString(Payload);

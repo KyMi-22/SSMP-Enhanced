@@ -2,13 +2,12 @@ using System;
 using System.Collections;
 using System.Reflection;
 using HarmonyLib;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
     internal static class SessionFreedom
     {
-        static readonly Type Save=typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Save.CoopSave",true);
+        static readonly Type Save=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Save.CoopSave",true);
         static readonly MethodInfo Release=AccessTools.Method(Save,"ReleaseHold");
         static readonly MethodInfo Find=AccessTools.Method(Save,"FindMembers");
         static readonly MethodInfo Unchecked=AccessTools.Method(Save,"HasUncheckedMember");
@@ -23,9 +22,9 @@ namespace Silksong.CoopAssist
         }
         // Use the native owner-aware release: never blindly RegainControl over a death, bench or transition.
         static bool NoHold(object __instance,HeroController __0)
-        { Release.Invoke(__instance,new object[]{__0}); return false; }
+        { Release.Invoke(__instance,null); return false; }
         static void ReleaseBeforePrompt(object __instance)
-        { Release.Invoke(__instance,new object[]{HeroController.SilentInstance}); }
+        { Release.Invoke(__instance,null); }
         // Join alignment is handled before this HOST/solo gate and stays intact; keep the co-op marker.
         static bool OpenWithoutRoster(ref bool __result) { __result=true; return false; }
         // Departed members remain in the save's roster, but no longer veto the active group's play.

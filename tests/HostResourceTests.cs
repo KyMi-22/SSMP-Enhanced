@@ -52,7 +52,7 @@ static class HostResourceTests
             host["playerData"]["hasDash"]=false;
             client["playerData"]["silk"]=9;
             var hostBefore=host.ToString();var clientBefore=client.ToString();
-            object[] args={host,client,data,null,"1.0.30000",(int?)28104};
+            object[] args={host,client,data,null,"1.1.33502",(int?)32850};
             var baseline=(JObject)merge.Invoke(null,args);
             Check(baseline!=null,"real native merge accepts ordinary same-mode saves");
             var baselineBefore=baseline.ToString();

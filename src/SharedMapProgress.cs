@@ -13,13 +13,18 @@ namespace Silksong.CoopAssist
             "HasPeakMap","HasCitadelUnderstoreMap","HasCoralMap","HasSwampMap",
             "HasCloverMap","HasAbyssMap","HasHangMap","HasSongGateMap","HasHallsMap",
             "HasWardMap","HasCogMap","HasLibraryMap","HasCradleMap","HasArboriumMap",
-            "HasAqueductMap","HasWeavehomeMap","hasQuill"
+            "HasAqueductMap","HasWeavehomeMap",
+            // Bay DLC (game 1.1). Appended before hasQuill so map bits stay contiguous.
+            "HasBayTownMap","HasBaySeaMap","HasBayFortMap","HasBlueIslandMap",
+            "HasBayGalleonMap","HasBayKelpForestMap","hasQuill"
         };
         public static readonly string[] RoomFields={"scenesVisited","scenesMapped","scenesEncounteredBench"};
         internal static bool IsOwnershipField(string field) => Array.IndexOf(OwnershipFields, field) >= 0;
-        internal const uint RegionalMapFlags=(1u<<28)-1;
-        public const uint ValidFlags=RegionalMapFlags | (1u<<28);
-        public uint Flags;
+        // 34 map ownership bits followed by the drawing-tool bit. This outgrew the old
+        // 32-bit field when the six Bay DLC maps arrived, so the wire field is a ulong.
+        internal const ulong RegionalMapFlags=(1UL<<34)-1;
+        public const ulong ValidFlags=RegionalMapFlags | (1UL<<34);
+        public ulong Flags;
         public int Quill;
         public readonly HashSet<string>[] Rooms={new HashSet<string>(StringComparer.Ordinal),
             new HashSet<string>(StringComparer.Ordinal),new HashSet<string>(StringComparer.Ordinal)};

@@ -1,4 +1,4 @@
-// SSMP 0.4.142 e5623d5 ConnectInterface.cs waiting-room methods; UI/network boundaries simulated.
+// SSMP 0.5.38.1 ConnectInterface.cs waiting-room methods; UI/network boundaries simulated.
 // Source SHA256: dde0c401f6f90b755afa660441b047b06c6ddd0412f0c592c9553862f69a3efe
 using System;
 using System.Collections.Generic;

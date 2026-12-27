@@ -5,8 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
-using SSMP.Api.Client;
-using SSMP.Api.Client.Networking;
+using SSMP.Game.Client;
 using SSMP.Game.Settings;
 using TMProOld;
 using UnityEngine;
@@ -15,8 +14,7 @@ namespace Silksong.CoopAssist
 {
     public sealed partial class CoopAssistPlugin
     {
-        IClientAddonNetworkSender<AssistPacket> appearanceSender;
-        SSMP.Api.Client.ClientAddon outboundAddon;
+        AssistSender appearanceSender;
         readonly ConcurrentQueue<Appearance> appearances = new ConcurrentQueue<Appearance>();
         readonly Dictionary<ushort, Color> colours = new Dictionary<ushort, Color>();
         readonly ConcurrentQueue<NameStyleMessage> nameStyleInbox=new ConcurrentQueue<NameStyleMessage>();
@@ -28,7 +26,7 @@ namespace Silksong.CoopAssist
         bool enhancementFault;
         sealed class PeerVisual
         {
-            internal IClientPlayer Player;
+            internal ClientPlayerData Player;
             internal GameObject Container, Map;
             internal readonly List<TextMeshPro> Names = new List<TextMeshPro>();
             internal readonly List<tk2dSprite> Icons = new List<tk2dSprite>();
@@ -60,7 +58,7 @@ namespace Silksong.CoopAssist
         Vector2 optionsScroll;
         IList skinChoices;
         string skinStatus = "";
-        static readonly Assembly Ssmp = typeof(SSMP.Api.Client.ClientAddon).Assembly;
+        static readonly Assembly Ssmp = typeof(SSMP.SSMPPlugin).Assembly;
         static readonly Type OwnSkinType = Ssmp.GetType("SSMP.Game.Client.Skin.OwnSkin");
         static readonly MethodInfo SkinChoices = OwnSkinType.GetMethod("Choices", BindingFlags.Static|BindingFlags.Public);
         static readonly MethodInfo ChooseSkin = OwnSkinType.GetMethod("Choose", BindingFlags.Static|BindingFlags.Public);
@@ -69,10 +67,10 @@ namespace Silksong.CoopAssist
         {
             directionHeads=Config.Bind("Team","DirectionPortraits",true,"Named portrait and direction for teammates.");
             teamMap=Config.Bind("Team","MapPositions",true,"Host enables global teammate map icons without a compass requirement.");
-            lowLatency=Config.Bind("Play","LowLatencySmoothing",true,"Use the player-only movement filter. Off restores native player interpolation. Position sampling fix stays enabled.");
+            lowLatency=Config.Bind("Play","LowLatencySmoothing",true,"Cap long visual correction times at high RTT. Native SSMP interpolation always stays enabled.");
             Comfort.Install(Config);
         }
-        internal void SetAppearanceSender(IClientAddonNetworkSender<AssistPacket> value, SSMP.Api.Client.ClientAddon addon) { appearanceSender=value;outboundAddon=addon; }
+        internal void SetAppearanceSender(AssistSender value) { appearanceSender=value; }
         internal void QueueAppearance(Appearance value) { if(value!=null && Appearance.Valid(value.Colour) && appearances.Count<64) appearances.Enqueue(value); }
         internal void QueueNameStyle(NameStyleMessage value)
         {if(value!=null && value.Valid && nameStyleInbox.Count<64)nameStyleInbox.Enqueue(value);}
@@ -103,13 +101,11 @@ namespace Silksong.CoopAssist
             {motionReportAt=Time.unscaledTime+15;Logger.LogInfo(PlayerMotionRepairs.Report());Logger.LogInfo(PlaybackDiagnostics.Report());NetworkDiagnostics.Report(Logger,UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);}
             if(teamMap.Value && server!=null && server.NetServer.IsStarted && Hosting && !mapConfigured)
             {
-                var settings=new ServerSettings();
-                foreach(var p in typeof(ServerSettings).GetProperties().Where(p=>p.CanRead&&p.CanWrite&&p.GetIndexParameters().Length==0))
-                    p.SetValue(settings,p.GetValue(server.ServerManager.ServerSettings));
+                var settings=server.ServerManager.InternalServerSettings;
                 ReflectionCache.Set(settings,"AlwaysShowMapIcons",true);
                 ReflectionCache.Set(settings,"OnlyBroadcastMapIconWithCompass",false);
                 ReflectionCache.Set(settings,"AllowSkins",true);
-                server.ServerManager.ApplyServerSettings(settings);mapConfigured=true;
+                server.ServerManager.OnUpdateServerSettings();mapConfigured=true;
             }
             if(server!=null && !server.NetServer.IsStarted)mapConfigured=false;
             while(appearances.TryDequeue(out var a)) if(ColorUtility.TryParseHtmlString("#"+a.Colour,out var c))
@@ -128,16 +124,15 @@ namespace Silksong.CoopAssist
             var localColour=(Color)OwnColour.Invoke(null,ownColourArguments);
             var colourChanged=lastColour.Length==0||previousOwnColour!=localColour;
             var html=colourChanged?ColorUtility.ToHtmlStringRGBA(localColour):lastColour;
-            if(appearanceSender!=null && AppearanceWire.CanSend(api.NetClient.IsConnected,Value(outboundAddon,"Id")) &&
+            if(appearanceSender!=null && AppearanceWire.CanSend(api.NetClient.IsConnected) &&
                 (html!=lastColour||Time.unscaledTime>=appearanceAt))
             {
-                try{appearanceSender.SendSingleData(AssistPacket.Appearance,new Appearance{Colour=html});}
-                catch(InvalidOperationException) when(!AppearanceWire.CanSend(api.NetClient.IsConnected,Value(outboundAddon,"Id"))){return;}
+                appearanceSender.SendSingleData(AssistPacket.Appearance,new Appearance{Colour=html});
                 if(html!=lastColour)Logger.LogInfo("[NameColour] published colour=#"+html);
                 lastColour=html;previousOwnColour=localColour;appearanceAt=Time.unscaledTime+3;
             }
             var bold=Flag(localSettings,"BoldOwnName");
-            if(appearanceSender!=null && AppearanceWire.CanSend(api.NetClient.IsConnected,Value(outboundAddon,"Id")) &&
+            if(appearanceSender!=null && AppearanceWire.CanSend(api.NetClient.IsConnected) &&
                 (lastBold!=bold || Time.unscaledTime>=nameStyleAt))
             {
                 appearanceSender.SendSingleData(AssistPacket.NameStyle,new NameStyleMessage{Flags=(byte)(bold?1:0)});
@@ -160,7 +155,7 @@ namespace Silksong.CoopAssist
                 if(visual.Username!=p.Username)
                 {visual.Username=p.Username;visual.AwayLabel=p.Username+" / 异图（打开地图查看）";visual.LabelAt=0;visual.Distance=-1;visual.LastArrow=null;}
                 GameObject map=null;
-                if(api.ClientManager.MapManager.TryGetEntry(p.Id,out var entry))map=Value(entry,"GameObject") as GameObject;
+                map=api.ClientManager.MapManager.GetMapObject(p.Id);
                 var refresh=visual.Container!=p.PlayerContainer||visual.Map!=map||Time.unscaledTime>=visual.RefreshAt;
                 if(refresh)
                 {
@@ -343,7 +338,7 @@ namespace Silksong.CoopAssist
             GUILayout.EndHorizontal();
             GUILayout.Label("— 队伍与画面 —");
             directionHeads.Value=GUILayout.Toggle(directionHeads.Value,"队友离开屏幕时显示方向与距离");
-            lowLatency.Value=GUILayout.Toggle(lowLatency.Value,"动作平滑（降低队友移动延迟；关闭后恢复原版插值）");
+            lowLatency.Value=GUILayout.Toggle(lowLatency.Value,"高延迟时限制平滑修正时长（始终使用 SSMP 原生插值）");
             Comfort.Magnet.Value=GUILayout.Toggle(Comfort.Magnet.Value,"念珠与结晶自动吸附（只影响自己拾取）");
             DrawRosaryOptions();
             DrawTravelOptions();
@@ -363,7 +358,7 @@ namespace Silksong.CoopAssist
             ChooseSkin.Invoke(null,new[]{choice});
             skinStatus=(choice==null?"已选择原版":"已选择 "+Value(choice,"Name"))+"；重启游戏应用完整皮肤与 UI";
         }
-        internal IClientApi SkinApi=>api;
+        internal SsmClient SkinApi=>api;
         internal bool SkinTransition=>global::GameManager.instance!=null&&global::GameManager.instance.IsInSceneTransition;
         internal bool CanChangeSkin=>!SkinTransition;
         internal object CurrentSkin()

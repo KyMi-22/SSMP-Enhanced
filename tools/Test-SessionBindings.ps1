@@ -8,7 +8,7 @@ try{
  $save=$native.MainModule.GetType('SSMP.Game.Client.Save.CoopSave')
  $spec=@{
   Hold=@('HeroController','SSMP.Game.Client.Save.CoopSaveMarker','System.Collections.Generic.List`1<SSMP.Game.Client.ClientPlayerData>')
-  ReleaseHold=@('HeroController')
+  ReleaseHold=@()
   UpdateHoldPrompt=@()
   TryOpen=@('UnityEngine.UI.SaveSlotButton','UnityEngine.EventSystems.BaseEventData','SSMP.Game.Client.Save.CoopSaveMarker')
   IsGroupComplete=@('SSMP.Game.Client.Save.CoopSaveMarker','System.Collections.Generic.List`1<SSMP.Game.Client.ClientPlayerData>')

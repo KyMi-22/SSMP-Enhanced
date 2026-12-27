@@ -41,7 +41,7 @@ namespace Silksong.CoopAssist
             {var element=Toggle(label,setting);switches.Add((element,setting));menu.Add(element);}
             AddSwitch("队友方位头像",directionHeads);
             AddSwitch("个人念珠与碎片吸附",Comfort.Magnet);
-            AddSwitch("低延迟动作平滑",lowLatency);
+            AddSwitch("高延迟修正限幅",lowLatency);
             AddSwitch("倒地时观战",spectate);
             AddSwitch("加入后集合到房主",joinHost);
             var refreshTravelMenu=AddTravelMenu(menu);

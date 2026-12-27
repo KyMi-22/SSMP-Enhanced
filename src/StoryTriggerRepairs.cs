@@ -1,6 +1,5 @@
 using HarmonyLib;
 using HutongGames.PlayMaker;
-using SSMP.Api.Client;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +13,7 @@ namespace Silksong.CoopAssist
 
         internal static void Install()
         {
-            var story = typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.BossRoomCoop", true);
+            var story = typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.BossRoomCoop", true);
             var hooks = new Harmony(PatchId);
             hooks.Patch(AccessTools.Method(story, "IsInStoryTriggers"),
                 postfix: new HarmonyMethod(typeof(StoryTriggerRepairs), nameof(NearRemoteTrigger)));
@@ -22,9 +21,15 @@ namespace Silksong.CoopAssist
                 postfix: new HarmonyMethod(typeof(StoryTriggerRepairs), nameof(NearLocalTrigger)));
         }
 
-        static void NearRemoteTrigger(List<Collider2D> __0, Vector2 __1, ref bool __result)
+        static void NearRemoteTrigger(List<Collider2D> __0, object __1, ref bool __result)
         {
-            if (!__result) __result = Near(__0, __1);
+            if (__result || __1 == null) return;
+            // SSMP 0.5.38 passes the teammate rather than their old world point and already
+            // tests their real collider body. Keep only the small edge tolerance fallback
+            // for trigger shapes that report no overlap until the body has moved further in.
+            var body = CoopAssistPlugin.Value(__1, "PlayerObject") as GameObject ??
+                CoopAssistPlugin.Value(__1, "PlayerContainer") as GameObject;
+            if (body != null) __result = Near(__0, body.transform.position);
         }
 
         static void NearLocalTrigger(object __0, ref bool __result)

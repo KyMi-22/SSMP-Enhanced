@@ -43,7 +43,7 @@ static class ProgressConsistencyTests
             ["persistentInts"]=new JObject{["serializedList"]=new JArray()},
             ["geoRocks"]=new JObject{["serializedList"]=new JArray(Record("Mosstown_01","personal-rock",money))}}
     };
-    static JObject Baseline(JObject host,JObject client)=>(JObject)Merge.Invoke(null,new object[]{host,client,rules,null,"1.0.30000",(int?)28104});
+    static JObject Baseline(JObject host,JObject client)=>(JObject)Merge.Invoke(null,new object[]{host,client,rules,null,"1.1.33502",(int?)32850});
     static JObject Align(JObject host,JObject client)=>HostProgressSync.Align(host,client,Baseline(host,client),fields,catalog);
     static int Amount(JObject save,string name)=>(int)save["playerData"]["Collectables"]["savedData"].Single(x=>(string)x["Name"]==name)["Data"]["Amount"];
     static JToken Value(JObject save,string list,string scene,string id)=>Rows(save,list).SingleOrDefault(x=>((string)x["SceneName"]).Equals(scene,StringComparison.OrdinalIgnoreCase) && (string)x["ID"]==id)?["Value"];
@@ -57,7 +57,7 @@ static class ProgressConsistencyTests
         catalog=ProgressSyncCatalog.Bundled;
         CheckJoinResourceOwnership();
         var evidence=JObject.Parse(File.ReadAllText(args[0]));
-        Check((bool)evidence["Complete"] && (int)evidence["SceneCount"]==590,"catalog covers every shipped scene bundle, not a partial scan");
+        Check((bool)evidence["Complete"] && (int)evidence["SceneCount"]==662,"catalog covers every shipped scene bundle, not a partial scan");
         Check(evidence["Quests"]["Mossberry Collection 1"]["Targets"][0]["Asset"].ToString()=="Mossberry","quest material dependency taken from actual game asset");
         foreach(var quest in ((JObject)evidence["Quests"]).Properties())
             foreach(var field in quest.Value["Fields"].Values<string>())

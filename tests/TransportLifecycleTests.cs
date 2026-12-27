@@ -8,12 +8,11 @@ using System.Reflection;
 using System.Threading;
 using BepInEx.Logging;
 using Silksong.CoopAssist;
-using SSMP.Api.Client;
 
 static class TransportLifecycleTests
 {
     const BindingFlags AllMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-    static readonly Assembly Ssmp = typeof(ClientAddon).Assembly;
+    static readonly Assembly Ssmp = typeof(SSMP.SSMPPlugin).Assembly;
     static readonly Type Client = Ssmp.GetType("SSMP.Networking.Client.DtlsClient", true);
     static readonly Type Server = Ssmp.GetType("SSMP.Networking.Server.DtlsServer", true);
 

@@ -83,7 +83,7 @@ namespace Silksong.CoopAssist
             if (Loading || Down || player == null || player.health <= 0 ||
                 HeroController.instance == null || !HeroController.instance.gameObject.activeInHierarchy ||
                 snapshotToken.Length > 0 || applyingSnapshot ||
-                !AppearanceWire.CanSend(true, Value(outboundAddon, "Id"))) return;
+                !AppearanceWire.CanSend(true)) return;
             var key = SaveIdentity;
             var host = Hosting;
             if (key == null || (host ? server?.NetServer.IsStarted != true : !HasCheckedMapPeer())) return;

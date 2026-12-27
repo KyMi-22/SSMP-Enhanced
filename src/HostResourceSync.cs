@@ -16,6 +16,9 @@ namespace Silksong.CoopAssist
             "heartPieces","silk","silkMax","silkRegenMax","silkParts","silkSpoolParts","IsSilkSpoolBroken",
             "nailRange","nailUpgrades","ToolPouchUpgrades","ToolKitUpgrades",
             "Tools","ToolLiquids","toolAmountsOverride","MateriumCollected","Relics",
+            // Sea of Sorrow's collection boards: deposited reelbugs and mementos are
+            // shared progress, just like the existing Materium collection above.
+            "ReelbugsDeposited","MementosDeposited",
             "EnemyJournalKillData",
             "mosstownAspidBerryCollected","druidMossBerriesSold","mossBerryValueList"
         };

@@ -1,16 +1,16 @@
-# 0.3.3-standard 安装和使用
+# 0.4.0-standard 安装和使用
 
-先退出游戏，所有端安装 0.3.3-standard（20261129-network-maintenance）。用 `BepInEx/LogOutput.log` 的启动记录核对各端的完整版本与修订。
+先退出游戏，所有端安装 0.4.0-standard（20261227-sea-of-sorrow）。用 `BepInEx/LogOutput.log` 的启动记录核对各端的完整版本与修订。游戏需为 **1.1.33502（Sea of Sorrow / 悲恸之海 DLC）**。
 
-主菜单左上角的完整模组列表会显示 `Silksong Coop Assist (Standard): 0.3.3`。SSMP 的附加组件校验提示中会显示 `CoopAssist v0.3.3-std3`。旧修订需要更新后才能加入该房间。
+主菜单左上角的完整模组列表会显示 `Silksong Coop Assist (Standard): 0.4.0`、`SSMP 0.5.38.1` 和 `DebugMod 1.2.4`。本版联机握手使用 SSMP 的 `0.5.38.1` 标识；0.3.3 及更早版本、官方 SSMP 0.5.38 / 0.4.142 都会在发送扩展封包前被明确拒绝，各端需一起更新。
 
 ## 安装与回滚
 
-干净游戏：从 Releases 下载 `SSMP-Enhanced-0.3.3-standard.zip`，把包内的 `BepInEx`、`.doorstop_version`、`doorstop_config.ini`、`winhttp.dll` 放到游戏根目录，与 Hollow Knight Silksong.exe 同级。包内已含 BepInEx、SSMP、ModMenu、DebugMod、中文本地化、Modlist 与字体，不含游戏本体文件，游戏版本需为 1.0.30000。
+干净游戏：从 Releases 下载 `SSMP-Enhanced-0.4.0-standard.zip`，把包内的 `BepInEx`、`.doorstop_version`、`doorstop_config.ini`、`winhttp.dll` 放到游戏根目录，与 Hollow Knight Silksong.exe 同级。包内已含 BepInEx、SSMP 0.5.38.1、ModMenu、DebugMod 1.2.4、中文本地化、Modlist 与字体，不含游戏本体文件，游戏版本需为 1.1.33502。
 
-已有合作版：用同一份 `SSMP-Enhanced-0.3.3-standard.zip` 的 `BepInEx` 覆盖到游戏根目录即可，包内已带同一份 `Fonts/AaXuanYuanTi-2.ttf`。不要删除个人配置、皮肤和存档。同步目录内嵌 DLL，不另装 Python 或 JSON。
+已有 0.3.3 合作版：关闭游戏，用 `Silksong-Coop-0.4.0-standard-update.zip` 或新的 `SSMP-Enhanced-0.4.0-standard.zip` 覆盖到游戏根目录。本次更新会同时替换 `BepInEx/plugins/SSMP/SSMP.dll`、`Silksong.CoopAssist.dll`、`BouncyCastle.Cryptography.dll` 和 `BepInEx/plugins/DebugMod/`（1.2.4）；只换 Coop Assist 一个 DLL 不能进入房间。不要删除个人配置、皮肤和存档。同步目录内嵌 DLL，不另装 Python 或 JSON。
 
-需要回滚时，所有端一起换回上一版的 `SSMP-Enhanced-<版本>.zip`，覆盖 `BepInEx` 即可。内部更新包若带有 `Rollback/`，可用其中的上一修订 DLL 做单文件回退。先让各端结清借款和待发退款，再一起更换版本。
+需要回滚时，所有端一起换回上一版的 `SSMP-Enhanced-<版本>.zip`，覆盖 `BepInEx` 即可（0.3.3 的回滚必须同时恢复旧 SSMP 和 DebugMod，不能只回退 Coop Assist）。先让各端结清借款和待发退款，再一起更换版本。
 
 ## 加入与同步
 
@@ -93,8 +93,7 @@ F7 或联机体验菜单选择名字颜色后，会明确采用该颜色并同�
 
 个人皮肤与 UI、Aa轩辕体 27 磅、名字颜色等保留。队友离线后其余人可继续移动和从长椅起身，不必删联机存档标记。
 
-实机验收项目见 Validation-0.3.0-standard.md。
-
+实机验收项目见 Validation-0.4.0-standard.md。
 
 
 

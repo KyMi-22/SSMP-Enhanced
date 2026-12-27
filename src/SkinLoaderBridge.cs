@@ -5,7 +5,6 @@ using System.Linq;
 using System.Reflection;
 using BepInEx.Bootstrap;
 using HarmonyLib;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
@@ -37,7 +36,7 @@ namespace Silksong.CoopAssist
         public static string[] SelectedDirectories(string root)
         {
             var selected=SkinSelection.ActiveDirectories(root).ToList();
-            var bridge=typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Skin.CustomizerT2D");
+            var bridge=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Skin.CustomizerT2D");
             AccessTools.Method(bridge,"AfterSkinsChosen").Invoke(null,new object[]{selected});
             return selected.ToArray();
         }

@@ -22,6 +22,19 @@ try{
  $properties=@{}
  foreach($property in $player.Properties){$properties[$property.Name]=@(Find-PlayerFields $property.GetMethod ([Collections.Generic.HashSet[string]]::new())|Sort-Object -Unique)}
  $properties|ConvertTo-Json -Depth 5|Set-Content -LiteralPath (Join-Path $root 'build/player-data-properties.json') -Encoding utf8
+ $constants=$assembly.MainModule.GetType('Constants')
+ $versionField=$constants.Fields|Where-Object Name -EQ 'GAME_VERSION'|Select-Object -First 1
+ if(-not $versionField -or -not $versionField.HasConstant){throw 'Game version constant GAME_VERSION is missing'}
+ $unityBytes=[IO.File]::ReadAllBytes((Join-Path $GameRoot 'Hollow Knight Silksong_Data/globalgamemanagers'))
+ $unityAscii=[Text.Encoding]::ASCII.GetString($unityBytes)
+ $unityMatch=[regex]::Match($unityAscii,'6000\.\d+\.\d+[a-z]\d+')
+ if(-not $unityMatch.Success){throw 'Unity version marker is missing from globalgamemanagers'}
+ $info=[ordered]@{
+  GameVersion=[string]$versionField.Constant
+  UnityVersion=$unityMatch.Value
+  AssemblySha256=(Get-FileHash -LiteralPath (Join-Path $GameRoot 'Hollow Knight Silksong_Data/Managed/Assembly-CSharp.dll') -Algorithm SHA256).Hash
+ }
+ $info|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $root 'build/progress-game-info.json') -Encoding utf8
 }finally{$assembly.Dispose()}
 # UnityPy is an offline authoring dependency, not a runtime/plugin dependency. The
 # checked catalog ships embedded in the DLL; ordinary builds never rescan the game.

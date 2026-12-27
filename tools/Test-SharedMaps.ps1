@@ -20,7 +20,7 @@ try{
  $strings=@(($schema.Methods|Where-Object Name -EQ '.cctor').Body.Instructions|Where-Object {$_.OpCode.Name -eq 'ldstr'}|ForEach-Object Operand)
  $owned=@($strings|Where-Object {$_ -match '^Has.*Map$' -or $_ -eq 'hasQuill'})
  $nativeOwned=@($game.MainModule.GetType('PlayerData').Fields|Where-Object {$_.Name -match '^Has.*Map$' -and $_.FieldType.FullName -eq 'System.Boolean'}|ForEach-Object Name)
- if($owned.Count -ne 29 -or $nativeOwned.Count -ne 28 -or @(Compare-Object ($owned|Where-Object {$_ -ne 'hasQuill'}|Sort-Object) ($nativeOwned|Sort-Object)).Count -ne 0){throw 'Map schema must cover every actual Silksong regional ownership flag'}
+ if($owned.Count -ne 35 -or $nativeOwned.Count -ne 34 -or @(Compare-Object ($owned|Where-Object {$_ -ne 'hasQuill'}|Sort-Object) ($nativeOwned|Sort-Object)).Count -ne 0){throw 'Map schema must cover every actual Silksong regional ownership flag'}
  $bridge=$assist.MainModule.GetType('Silksong.CoopAssist.NativeMapBridge')
  $bindings=@(($bridge.Methods|Where-Object Name -EQ '.cctor').Body.Instructions|Where-Object {$_.OpCode.Name -eq 'ldftn'}|ForEach-Object {
   $method=$_.Operand.Resolve();$access=@($method.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.FieldReference] -and $_.Operand.DeclaringType.FullName -eq 'PlayerData'})
@@ -47,5 +47,5 @@ try{
  if('get_Cost' -in $hooks -or 'CanBuy' -notin $hooks -or 'SetPurchased' -notin $hooks){throw 'Shop guard must preserve native pricing and reject stale purchases'}
  $available=$game.MainModule.GetType('ShopItem').Methods|Where-Object Name -EQ get_IsAvailable
  if('get_IsPurchased' -notin @($available.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference]}|ForEach-Object {$_.Operand.Name})){throw 'Native shop no longer removes owned map stock'}
- 'Passed all 28 native regional maps, typed bit ordering, actual room fields, join/manual wiring and unchanged price hooks. Static only.'
+ 'Passed all 34 native regional maps (including the six Sea of Sorrow maps), 35-bit typed ordering, actual room fields, join/manual wiring and unchanged price hooks. Static only.'
 }finally{$game.Dispose();$assist.Dispose()}

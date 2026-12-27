@@ -4,14 +4,13 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Newtonsoft.Json.Linq;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
     internal static class HostSyncRepairs
     {
         [ThreadStatic] internal static bool IncludeResources;
-        static readonly System.Reflection.Assembly Native=typeof(ClientAddon).Assembly;
+        static readonly System.Reflection.Assembly Native=typeof(SSMP.SSMPPlugin).Assembly;
         static readonly Type Save=Native.GetType("SSMP.Game.Client.Save.CoopSave",true);
         static FieldInfo[] augmentedStoryFields;
         internal static void Install()
@@ -21,7 +20,6 @@ namespace Silksong.CoopAssist
                 postfix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(AfterMerge)));
             h.Patch(AccessTools.Method(Save,"GetJoinWarning"),postfix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(AfterWarning)));
             h.Patch(AccessTools.Method(Save,"GetJoinSummary"),postfix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(AfterSummary)));
-            h.Patch(AccessTools.Method(Save,"OnJoinSlotSubmit"),prefix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(RequireFreshHost)));
             h.Patch(AccessTools.Method(Save,"GetStoryFields"),postfix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(CompleteStoryFields)));
             h.Patch(AccessTools.Method(Save,"ApplyInteractionFlags"),
                 postfix:new HarmonyMethod(typeof(HostSyncRepairs),nameof(AfterInteractionFlags)));
@@ -62,8 +60,6 @@ namespace Silksong.CoopAssist
                 ? HostProgressSync.Align(__0,__1,__result,fields,ProgressSyncCatalog.Bundled)
                 : HostProgressSync.AlignForJoin(__0,__1,__result,fields,ProgressSyncCatalog.Bundled);
         }
-        // Each connection requests a fresh host snapshot. A missing host does not authorize an unsynchronised load.
-        static void RequireFreshHost(object __instance)=>ReflectionCache.Set(__instance,"_noHostSlot",-1);
         static void AfterWarning(ref string __result)
         {
             __result=__result?.Replace("钱、材料、买的东西和装备搭配都还是你的。进去之前会先备份。",

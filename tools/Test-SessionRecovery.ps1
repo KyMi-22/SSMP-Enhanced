@@ -3,29 +3,33 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $out=Join-Path $root 'build'
 $refs='C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\9.0.17\ref\net9.0'
-$options=@('/nostdlib+','/target:exe','/langversion:latest',('/out:"'+$out+'\SessionRecoveryTests.dll"'),('/reference:"'+$out+'\SSMP.dll"'),('/reference:"'+$out+'\Newtonsoft.Json.dll"'))
+$options=@('/nostdlib+','/target:exe','/langversion:latest',('/out:"'+$out+'\Silksong.CoopAssist.Tests.dll"'),('/reference:"'+$out+'\SSMP.dll"'),('/reference:"'+$out+'\Newtonsoft.Json.dll"'))
 $options+=Get-ChildItem -LiteralPath $refs -Filter '*.dll'|ForEach-Object{'/reference:"'+$_.FullName+'"'}
-$options+=@('src/CheckpointSchedule.cs','src/Waypoint.cs','src/HostSnapshotMessage.cs','src/HostResourceSync.cs','src/HostWorldSync.cs','src/ProgressSyncCatalog.cs','src/HostAnchor.cs','src/Appearance.cs','src/AppearanceWire.cs','src\RosaryLedger.cs','src\RosaryMessage.cs','src\EquipmentMessage.cs','src/SharedMapProgress.cs','src/SharedMapMessage.cs','src/TeamTravelMessage.cs','tests/SessionRecoveryTests.cs')|ForEach-Object{'"'+(Join-Path $root $_)+'"'}
+$options+=@('src/CheckpointSchedule.cs','src/Waypoint.cs','src/HostSnapshotMessage.cs','src/HostResourceSync.cs','src/HostWorldSync.cs','src/ProgressSyncCatalog.cs','src/HostAnchor.cs','src/Appearance.cs','src/AppearanceWire.cs','src/AssistTransport.cs','src/SsmpCompat.cs','src\RosaryLedger.cs','src\RosaryMessage.cs','src\EquipmentMessage.cs','src/SharedMapProgress.cs','src/SharedMapMessage.cs','src/TeamTravelMessage.cs','tests/SessionRecoveryTests.cs')|ForEach-Object{'"'+(Join-Path $root $_)+'"'}
 $options|Set-Content -LiteralPath (Join-Path $out 'session-recovery.rsp') -Encoding utf8
 & dotnet 'C:\Program Files\dotnet\sdk\9.0.315\Roslyn\bincore\csc.dll' /noconfig "@$out\session-recovery.rsp"
 if($LASTEXITCODE -ne 0){throw 'Session recovery tests did not compile'}
-Copy-Item -LiteralPath (Join-Path $out 'ArrivalTests.runtimeconfig.json') -Destination (Join-Path $out 'SessionRecoveryTests.runtimeconfig.json') -Force
-& dotnet (Join-Path $out 'SessionRecoveryTests.dll')
+Copy-Item -LiteralPath (Join-Path $out 'ArrivalTests.runtimeconfig.json') -Destination (Join-Path $out 'Silksong.CoopAssist.Tests.runtimeconfig.json') -Force
+& dotnet (Join-Path $out 'Silksong.CoopAssist.Tests.dll')
 if($LASTEXITCODE -ne 0){throw 'Session recovery tests failed'}
 Add-Type -Path (Join-Path $GameRoot 'BepInEx/core/Mono.Cecil.dll')
 $native=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $out 'SSMP.dll'))
 $assist=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $out 'Silksong.CoopAssist.dll'))
 try {
- $init=$assist.MainModule.GetType('Silksong.CoopAssist.AssistServer').Methods|Where-Object Name -EQ 'Initialize'
- $receivers=@($init.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.Name -eq 'GetNetworkReceiver'})
- if($receivers.Count -ne 1){throw 'Repeated GetNetworkReceiver clears the native packet instantiator'}
+ $plugin=$assist.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin')
+ $register=$plugin.Methods|Where-Object Name -EQ 'RegisterCoopAssistHandlers'
+ $receiverCalls=@($register.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.GenericInstanceMethod]})
+ if(@($receiverCalls|Where-Object {$_.Operand.Name -eq 'RegisterClientUpdatePacketHandler' -and $_.Operand.GenericArguments[0].FullName -eq 'SSMP.Networking.Packet.Data.CoopAssistPacketData'}).Count -ne 1 -or
+    @($receiverCalls|Where-Object {$_.Operand.Name -eq 'RegisterServerUpdatePacketHandler' -and $_.Operand.GenericArguments[0].FullName -eq 'SSMP.Networking.Packet.Data.CoopAssistPacketData'}).Count -ne 1){
+   throw 'Coop Assist extension slot handlers are not registered once per direction'
+ }
  $save=$native.MainModule.GetType('SSMP.Game.Client.Save.CoopSave')
  foreach($name in @('GetStoryFields','LogStoryReadersNow','EndRescueWait','OnClearSaveFile','TakeHostSave','IsGameSaving','GetSaveFilePath','GetSlotKey','ResetSession')) {
   if(@($save.Methods|Where-Object Name -EQ $name).Count -ne 1){throw "Native hook changed: $name"}
  }
  $bridge=$assist.MainModule.GetType('Silksong.CoopAssist.NativeSaveBridge')
  if('BackUp' -notin $bridge.Methods.Name){throw 'Manual replacement must require a confirmed backup'}
- 'Passed single receiver acquisition and new native save/rescue/story bindings. Static only.'
+ 'Passed extension slot handler registration and new native save/rescue/story bindings. Static only.'
  $plugin=$assist.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin')
  $hooks=@(($plugin.Methods|Where-Object Name -EQ ConfigureWaypoints).Body.Instructions|Where-Object {$_.OpCode.Name -eq 'ldstr'}|ForEach-Object Operand)
  if('OnClearSaveFile' -notin $hooks -or @($hooks|Where-Object {$_ -in @('ReadyForRespawn','Respawn','HeroRespawned','EndRescueWait')}).Count){throw 'Waypoints may hook save deletion but must be separate from death and rescue'}

@@ -6,6 +6,7 @@
 *.py   text
 *.md   text
 *.json text
+*.patch text eol=lf
 
 *.ttf   binary
 *.dll   binary

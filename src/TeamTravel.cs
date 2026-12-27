@@ -111,7 +111,7 @@ namespace Silksong.CoopAssist
             if(!Ready || Down){SayChat("请在存活、离开长椅且可以正常操作后传送。");return;}
             if(!Checked((ushort)selectedPeer)){SayChat("队友的存档还在同步，请同步完成后再传送。");return;}
             if(MemberDown((ushort)selectedPeer)){SayChat("目标队友已倒地，请选择存活的队友。");return;}
-            if(appearanceSender==null || !AppearanceWire.CanSend(api.NetClient.IsConnected,Value(outboundAddon,"Id")))
+            if(appearanceSender==null || !AppearanceWire.CanSend(api.NetClient.IsConnected))
             {SayChat("联机通道尚未就绪，请稍后重试传送。");return;}
             arrival.Cancel();travel=null;
             requestPeer=(ushort)selectedPeer;requestToken=Guid.NewGuid().ToString("N");

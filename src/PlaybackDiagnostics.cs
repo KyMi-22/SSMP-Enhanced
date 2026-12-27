@@ -1,5 +1,4 @@
 using HarmonyLib;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
@@ -8,7 +7,7 @@ namespace Silksong.CoopAssist
         static readonly DispatchDelayMeter meter = new DispatchDelayMeter();
         internal static void Install()
         {
-            var assembly = typeof(ClientAddon).Assembly;
+            var assembly = typeof(SSMP.SSMPPlugin).Assembly;
             var h = new Harmony("silksong.coopassist.playbackmetrics");
             h.Patch(AccessTools.Method(assembly.GetType("SSMP.Networking.Packet.Data.PlayerUpdate",true),"ReadData"),
                 postfix:new HarmonyMethod(typeof(PlaybackDiagnostics),nameof(AfterDecode)));

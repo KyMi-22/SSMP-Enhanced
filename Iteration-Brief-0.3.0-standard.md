@@ -1,5 +1,7 @@
 # Silksong Coop 项目交接与迭代简报
 
+> 历史快照：本简报描述 **0.3.3-standard**（游戏 1.0.30000 / SSMP 0.4.142）。当前版本见 [0.4.0 简报](Iteration-Brief-0.4.0-standard.md)。
+
 截至 **2026-12-15（香港时间）**。本文记录当前交付状态、历次修改和下一轮验收重点。此前的 [0.3.0-preview 简报](Iteration-Brief-0.3.0-preview.md) 保留为历史快照。
 
 ## 当前状态

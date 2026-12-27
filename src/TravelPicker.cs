@@ -147,9 +147,9 @@ namespace Silksong.CoopAssist
                     // Use the same map transform as the local origin, even before a peer icon arrives.
                     candidates.Add((peer.Id,(position-coordinates.Origin).sqrMagnitude));
                 }
-                else if(coordinates!=null && manager.TryGetEntry(peer.Id,out var entry) && entry.HasMapIcon)
+                else if(coordinates!=null && manager.TryGetMapEntry(peer.Id,out var hasMapIcon,out var mapX,out var mapY) && hasMapIcon)
                 {
-                    var delta=new Vector2(entry.Position.X,entry.Position.Y)-coordinates.Origin;
+                    var delta=new Vector2(mapX,mapY)-coordinates.Origin;
                     candidates.Add((peer.Id,delta.sqrMagnitude));
                 }
                 else if(coordinates==null && visible)

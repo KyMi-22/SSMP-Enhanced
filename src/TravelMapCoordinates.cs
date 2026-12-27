@@ -1,5 +1,4 @@
 using System.Reflection;
-using SSMP.Api.Client;
 using UnityEngine;
 
 namespace Silksong.CoopAssist
@@ -9,7 +8,7 @@ namespace Silksong.CoopAssist
     internal sealed class TravelMapCoordinates
     {
         const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-        static readonly MethodInfo OwnPosition=typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.MapManager")
+        static readonly MethodInfo OwnPosition=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.MapManager")
             .GetMethod("TryGetMapPosition",Flags);
         static readonly MethodInfo ProjectPosition=typeof(GameMap).GetMethod("GetMapPosition",Flags,null,
             new[]{typeof(Vector2),typeof(GameMapScene),typeof(GameObject),typeof(Vector2),typeof(Vector2)},null);
@@ -28,7 +27,7 @@ namespace Silksong.CoopAssist
             offset=parent!=null?(Vector2)(room.transform.localPosition+parent.localPosition):Vector2.zero;
             size=ReflectionCache.Get(map,"currentSceneSize") is Vector2 value?value:Vector2.zero;
         }
-        internal static TravelMapCoordinates Read(IMapManager manager)
+        internal static TravelMapCoordinates Read(object manager)
         {
             if(manager==null || OwnPosition==null)return null;
             object[] argument={Vector2.zero};

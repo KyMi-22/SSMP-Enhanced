@@ -6,7 +6,6 @@ using System.Reflection;
 using System.Threading;
 using BepInEx.Logging;
 using HarmonyLib;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
@@ -14,7 +13,7 @@ namespace Silksong.CoopAssist
     {
         const string HarmonyId = "silksong.coopassist.transportlifecycle";
         static ManualLogSource log;
-        static FieldInfo socketField, datagramField, dtlsField, tokenSourceField, tlsClientField;
+        static FieldInfo socketField, datagramField, dtlsField, tokenSourceField, tlsClientField, handshakeField;
         static MethodInfo enqueueMethod, receiveMethod, closeDtls, closeDatagram, disposeDatagram, cancelTls;
         static int packetLimit;
 
@@ -23,12 +22,13 @@ namespace Silksong.CoopAssist
 
         internal static void Install(ManualLogSource logger)
         {
-            var client = typeof(ClientAddon).Assembly.GetType("SSMP.Networking.Client.DtlsClient", true);
+            var client = typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Networking.Client.DtlsClient", true);
             socketField = Field(client, "_socket");
             datagramField = Field(client, "_clientDatagramTransport");
             dtlsField = Field(client, "<DtlsTransport>k__BackingField");
             tokenSourceField = Field(client, "_receiveTaskTokenSource");
             tlsClientField = Field(client, "_tlsClient");
+            handshakeField = AccessTools.Field(client, "_handshakeThread");
             packetLimit = (int)Field(client, "MaxPacketSize").GetRawConstantValue();
             enqueueMethod = Method(datagramField.FieldType, "TryEnqueueReceivedData",
                 typeof(byte[]), typeof(int), typeof(CancellationToken), typeof(string));
@@ -170,6 +170,9 @@ namespace Silksong.CoopAssist
             Call(cancelTls, tlsClient);
             Call(disposeDatagram, datagram);
             if (tokens != null) Clean(tokens.Dispose);
+            // 0.5.38 added this reference to the handshake thread; keep it detached as the
+            // stock InternalDisconnect would have done.
+            if (handshakeField != null) handshakeField.SetValue(__instance, null);
             return false;
         }
 

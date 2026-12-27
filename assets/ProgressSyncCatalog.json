@@ -1,12 +1,14 @@
 {
   "Complete": true,
-  "GameVersion": "1.0.30000",
-  "UnityVersion": "6000.0.50f1-uum-100966-branch1",
-  "AssemblySha256": "70713BB2B1F1B0C4C6B7007FA6A8446CF79818CB5E308C48C094C4D1DE7114BB",
+  "GameVersion": "1.1.33502",
+  "UnityVersion": "6000.0.61f1",
+  "AssemblySha256": "38B721584AC2B205BF0771A55DEF07F93C1E6270E1CC2927EAB078DE803A2139",
   "UnityPy": "1.25.4",
-  "SceneCount": 590,
-  "PersistentCount": 4147,
+  "SceneCount": 662,
+  "PersistentCount": 5124,
   "PlayerDataFields": [
+    "BelltownCouriersMet",
+    "BelltownCouriersOpenedBay",
     "BelltownGreeterMetTimePassed",
     "BelltownHouseState",
     "BelltownRelicDealerGaveRelic",
@@ -32,6 +34,7 @@
     "MushroomQuestFound7",
     "PickedUpCrowMemento",
     "QuestCompletionData",
+    "ReelbugsDeposited",
     "SavedFlea_Ant_03",
     "SavedFlea_Belltown_04",
     "SavedFlea_Bone_06",
@@ -64,7 +67,9 @@
     "SprintMasterCurrentRace",
     "SteelQuestSpots",
     "Tools",
+    "UnlockedBaySubmersible",
     "UnlockedMelodyLift",
+    "bayIntroSequenceCompleted",
     "bellShrineBellhart",
     "bellShrineBoneForest",
     "bellShrineGreymoor",
@@ -77,7 +82,9 @@
     "citadelHalfwayComplete",
     "citadelWoken",
     "cityMerchantCanLeaveForBridge",
+    "collectedBayKelpPsalmCylinder",
     "collectedWardKey",
+    "defeatedBayTownAssault",
     "defeatedBoneFlyerGiant",
     "defeatedSongGolem",
     "druidAct3Intro",
@@ -103,10 +110,12 @@
     "pinstressQuestReady",
     "shermaQuestActive",
     "slab_cloak_battle_completed",
+    "smeebugSentQuest",
     "songChevalierQuestReady",
     "soulSnareReady",
     "spinnerDefeated",
     "tamedGiantFlea",
+    "visitedAbyss",
     "visitedEnclave",
     "visitedGreymoor",
     "visitedShellwood"
@@ -141,6 +150,50 @@
       [
         "aspid_01",
         "Geo Small Persistent (2)"
+      ],
+      [
+        "bay_02",
+        "Collectable Item Pickup"
+      ],
+      [
+        "bay_cave_05",
+        "Collectable Item Pickup"
+      ],
+      [
+        "bay_fort_12",
+        "Geo Small Persistent"
+      ],
+      [
+        "bay_fort_12",
+        "Geo Small Persistent (1)"
+      ],
+      [
+        "bay_fort_12",
+        "Geo Small Persistent (2)"
+      ],
+      [
+        "bay_fort_12",
+        "Geo Small Persistent (3)"
+      ],
+      [
+        "bay_island",
+        "Collectable Item Pickup"
+      ],
+      [
+        "bay_island_twins",
+        "Geo Small Persistent"
+      ],
+      [
+        "bay_island_twins",
+        "Geo Small Persistent (1)"
+      ],
+      [
+        "bay_island_twins",
+        "Geo Small Persistent (2)"
+      ],
+      [
+        "bay_mansion",
+        "Collectable Item Pickup"
       ],
       [
         "bellway_peak_02",
@@ -655,6 +708,10 @@
       [
         "ant_05b",
         "rosary_shrine_small"
+      ],
+      [
+        "bay_05",
+        "rosary_cache_hang"
       ],
       [
         "belltown_04",
@@ -1214,6 +1271,146 @@
         }
       ]
     },
+    "Bay Crest": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Crest Pt2": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Crest Pt3": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Donation 1": {
+      "Fields": [
+        "geo"
+      ],
+      "Targets": [
+        {
+          "Type": "QuestTargetCurrency",
+          "Asset": "Rosary Quest Target",
+          "Fields": [
+            "geo"
+          ],
+          "Count": 360
+        }
+      ]
+    },
+    "Bay Donation 2": {
+      "Fields": [
+        "defeatedBayTownAssault",
+        "geo"
+      ],
+      "Targets": [
+        {
+          "Type": "QuestTargetCurrency",
+          "Asset": "Rosary Quest Target",
+          "Fields": [
+            "geo"
+          ],
+          "Count": 580
+        }
+      ]
+    },
+    "Bay Final Treasure": {
+      "Fields": [
+        "Collectables"
+      ],
+      "Targets": [
+        {
+          "Type": "CollectableItemBasic",
+          "Asset": "Bay Wayfinder Stone",
+          "Fields": [
+            "Collectables"
+          ],
+          "Count": 1
+        }
+      ]
+    },
+    "Bay Final Treasure 2": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Final Treasure Final": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Final Treasure Pre": {
+      "Fields": [
+        "smeebugSentQuest"
+      ],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Bay Gull Eggs": {
+      "Fields": [
+        "Collectables"
+      ],
+      "Targets": [
+        {
+          "Type": "CollectableItemBasic",
+          "Asset": "Bay Gull Egg",
+          "Fields": [
+            "Collectables"
+          ],
+          "Count": 6
+        }
+      ]
+    },
+    "Bay Linecaster": {
+      "Fields": [
+        "Collectables",
+        "ReelbugsDeposited"
+      ],
+      "Targets": [
+        {
+          "Type": "ReelbugListQuestTarget",
+          "Asset": "Reelbugs Target",
+          "Fields": [
+            "Collectables",
+            "ReelbugsDeposited"
+          ],
+          "Count": 12
+        }
+      ]
+    },
     "Beastfly Hunt": {
       "Fields": [
         "Collectables",
@@ -1485,6 +1682,57 @@
           "Type": "CompletionCount",
           "Fields": [],
           "Count": 0
+        }
+      ]
+    },
+    "Courier Bay Access": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Courier Bay Access Pre": {
+      "Fields": [
+        "BelltownCouriersMet",
+        "bayIntroSequenceCompleted",
+        "blackThreadWorld",
+        "visitedAbyss"
+      ],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Courier Bay Access Pt2": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
+    "Courier Delivery Bay": {
+      "Fields": [
+        "BelltownCouriersOpenedBay",
+        "Collectables"
+      ],
+      "Targets": [
+        {
+          "Type": "DeliveryQuestItem",
+          "Asset": "Courier Supplies",
+          "Fields": [
+            "Collectables"
+          ],
+          "Count": 5
         }
       ]
     },
@@ -1811,6 +2059,33 @@
         }
       ]
     },
+    "Giant Gull Hunt": {
+      "Fields": [
+        "Collectables"
+      ],
+      "Targets": [
+        {
+          "Type": "CollectableItemBasic",
+          "Asset": "Giant Gull Remains",
+          "Fields": [
+            "Collectables"
+          ],
+          "Count": 1
+        }
+      ]
+    },
+    "Giant Gull Hunt Pre": {
+      "Fields": [
+        "UnlockedBaySubmersible"
+      ],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
     "Grand Gate Bellshrines": {
       "Fields": [
         "bellShrineBellhart",
@@ -2078,6 +2353,16 @@
         }
       ]
     },
+    "Obtain Lightning Shield": {
+      "Fields": [],
+      "Targets": [
+        {
+          "Type": "CompletionCount",
+          "Fields": [],
+          "Count": 0
+        }
+      ]
+    },
     "Pilgrim Rags": {
       "Fields": [
         "Collectables"
@@ -2113,6 +2398,21 @@
           "Type": "CompletionCount",
           "Fields": [],
           "Count": 0
+        }
+      ]
+    },
+    "Retrieve Fishing Hooks": {
+      "Fields": [
+        "Collectables"
+      ],
+      "Targets": [
+        {
+          "Type": "CollectableItemBasic",
+          "Asset": "Fishing Hook",
+          "Fields": [
+            "Collectables"
+          ],
+          "Count": 4
         }
       ]
     },
@@ -2861,6 +3161,345 @@
         "aspid_01",
         "Collectable Item Pickup (2)"
       ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg (4)",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg (4)"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg (1)",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg (1)"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg (3)",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg (3)"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg (2)",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg (2)"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup Egg (5)",
+      "Item": "Bay Gull Egg",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup Egg (5)"
+      ]
+    },
+    {
+      "Scene": "bay_02",
+      "Object": "Collectable Item Pickup",
+      "Item": "Rosary_Set_Medium",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_02",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_06",
+      "Object": "Collectable Item Pickup",
+      "Item": "Fishing Hook",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_06",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_cave_05",
+      "Object": "Collectable Item Pickup",
+      "Item": "Rosary_Set_Huge_Pearl",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_cave_05",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_cave_07",
+      "Object": "Collectable Item Pickup Snag",
+      "Item": "Psalm Cylinder Bay Kelp Caves",
+      "PlayerDataFlag": "collectedBayKelpPsalmCylinder",
+      "Record": [
+        "bay_cave_07",
+        "Collectable Item Pickup Snag"
+      ]
+    },
+    {
+      "Scene": "bay_cave_08",
+      "Object": "Bay Kelp Cave Map Inspect",
+      "Item": "Bay Kelp Cave Map",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_cave_10",
+      "Object": "Pickup Return",
+      "Item": "Deep Pearl",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_cave_10",
+        "Pickup Return"
+      ]
+    },
+    {
+      "Scene": "bay_cave_11",
+      "Object": "Collectable Item Pickup Return",
+      "Item": "Bay Wayfinder Stone",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_cave_11",
+        "Collectable Item Pickup Return"
+      ]
+    },
+    {
+      "Scene": "bay_fort_07",
+      "Object": "Collectable Item Pickup",
+      "Item": "Crest Socket Unlocker",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_fort_sub",
+        "BayFortMemoryLocket"
+      ]
+    },
+    {
+      "Scene": "bay_fort_07",
+      "Object": "Collectable Item Pickup",
+      "Item": "Bone Record Bay Fort",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_fort_07",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_fort_10",
+      "Object": "Collectable Item Pickup",
+      "Item": "Shard Pouch",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_fort_10",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_fort_11",
+      "Object": "Collectable Item Pickup",
+      "Item": "Dustpilo",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_fort_11",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_fort_11",
+      "Object": "Inspect",
+      "Item": "Bay Fort Map",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_fort_sub",
+      "Object": "Collectable Item Pickup",
+      "Item": "Crest Socket Unlocker",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_fort_sub",
+        "BayFortMemoryLocket"
+      ]
+    },
+    {
+      "Scene": "bay_island",
+      "Object": "Collectable Item Pickup",
+      "Item": "Rosary_Set_Small",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_island_clam",
+      "Object": "Collectable Item Pickup",
+      "Item": "Fishing Hook",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_clam",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_island_lab",
+      "Object": "Collectable Item Pickup",
+      "Item": "Bay Island Lab Key",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_lab",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_island_lab",
+      "Object": "Inspect",
+      "Item": "Blue Island Map",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_island_pillars",
+      "Object": "Collectable Item Pickup",
+      "Item": "Giant Gull Remains",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_pillars",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_island_test",
+      "Object": "Collectable Item Pickup Fishing Hook",
+      "Item": "Fishing Hook",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_test",
+        "Collectable Item Pickup Fishing Hook"
+      ]
+    },
+    {
+      "Scene": "bay_island_test",
+      "Object": "Collectable Item Pickup",
+      "Item": "Shard Pouch",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_test",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_island_test",
+      "Object": "Collectable Item Pickup Brig Key",
+      "Item": "Fort Cell Key",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_test",
+        "Collectable Item Pickup Brig Key"
+      ]
+    },
+    {
+      "Scene": "bay_island_twins",
+      "Object": "Collectable Item Pickup",
+      "Item": "Fishing Hook",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_island_twins",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_mansion",
+      "Object": "Collectable Item Pickup",
+      "Item": "Rosary_Set_Large",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_mansion",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_mansion_basement",
+      "Object": "Collectable Item Pickup",
+      "Item": "Seal Chit Bay Mansion Basement",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_mansion_basement",
+        "Collectable Item Pickup"
+      ]
+    },
+    {
+      "Scene": "bay_mansion_interior_top",
+      "Object": "Collectable Item Pickup (1)",
+      "Item": "Mansion Locket",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_mansion_interior_top",
+        "Collectable Item Pickup (1)"
+      ]
+    },
+    {
+      "Scene": "bay_mansion_interior_top",
+      "Object": "Collectable Item Pickup (2) No Plasmium",
+      "Item": "Mansion Locket",
+      "PlayerDataFlag": "",
+      "Record": [
+        "bay_mansion_interior_top",
+        "Collectable Item Pickup (1)"
+      ]
+    },
+    {
+      "Scene": "bay_ship_01",
+      "Object": "Map Inspect",
+      "Item": "BayGalleonMap",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_ship_01",
+      "Object": "Map Inspect",
+      "Item": "BayGalleonMap",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_ship_06",
+      "Object": "Map Inspect",
+      "Item": "BayGalleonMap",
+      "PlayerDataFlag": "",
+      "Record": null
+    },
+    {
+      "Scene": "bay_ship_08",
+      "Object": "Map Inspect",
+      "Item": "BayGalleonMap",
+      "PlayerDataFlag": "",
+      "Record": null
     },
     {
       "Scene": "bellshrine_coral",
@@ -4563,8 +5202,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bellway_08",
@@ -4573,8 +5212,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bellway_aqueduct",
@@ -4583,8 +5222,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bellway_peak",
@@ -4593,8 +5232,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bellway_shadow",
@@ -4603,8 +5242,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bone_01b",
@@ -4613,10 +5252,10 @@
         "Mossberry"
       ],
       "CollectionAction": true,
-      "Records": [],
       "Fields": [
         "bonetownAspidBerryCollected"
-      ]
+      ],
+      "Records": []
     },
     {
       "Scene": "bone_01c",
@@ -4625,8 +5264,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bone_05b",
@@ -4635,10 +5274,10 @@
         "Mossberry"
       ],
       "CollectionAction": true,
-      "Records": [],
       "Fields": [
         "mosstownAspidBerryCollected"
-      ]
+      ],
+      "Records": []
     },
     {
       "Scene": "bone_12",
@@ -4647,8 +5286,13 @@
         "Rosary_Set_Large"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [
+        "PinGalleryHasPlayedFinalChallenge",
+        "PinGalleryLastChallengeOpen",
+        "PinGalleryWallet",
+        "pinGalleriesCompleted"
+      ],
+      "Records": []
     },
     {
       "Scene": "bone_east_15",
@@ -4657,8 +5301,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "bonegrave",
@@ -4667,10 +5311,10 @@
         "Mossberry"
       ],
       "CollectionAction": true,
-      "Records": [],
       "Fields": [
         "bonegraveAspidBerryCollected"
-      ]
+      ],
+      "Records": []
     },
     {
       "Scene": "bonetown",
@@ -4679,10 +5323,10 @@
         "Mossberry"
       ],
       "CollectionAction": true,
-      "Records": [],
       "Fields": [
         "bonetownAspidBerryCollected"
-      ]
+      ],
+      "Records": []
     },
     {
       "Scene": "coral_02",
@@ -4691,8 +5335,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "dock_01",
@@ -4701,8 +5345,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "dust_10",
@@ -4711,8 +5355,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "greymoor_01",
@@ -4721,8 +5365,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "hang_06_bank",
@@ -4731,8 +5375,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "hang_06_bank",
@@ -4741,8 +5385,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "mosstown_02c",
@@ -4751,13 +5395,6 @@
         "Mossberry"
       ],
       "CollectionAction": true,
-      "Records": [
-        [
-          "persistentBools",
-          "mosstown_02c",
-          "Moss Creep NPC"
-        ]
-      ],
       "Fields": [
         "GourmandGivenStew",
         "blackThreadWorld",
@@ -4767,6 +5404,13 @@
         "metDruid",
         "mossBerryValueList",
         "spinnerDefeated"
+      ],
+      "Records": [
+        [
+          "persistentBools",
+          "mosstown_02c",
+          "Moss Creep NPC"
+        ]
       ]
     },
     {
@@ -4776,11 +5420,11 @@
         "Rosary_Set_Large"
       ],
       "CollectionAction": true,
-      "Records": [],
       "Fields": [
         "WoodWitchGaveMandrake",
         "completedMemory_witch"
-      ]
+      ],
+      "Records": []
     },
     {
       "Scene": "shellwood_01b",
@@ -4789,8 +5433,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "shellwood_08c",
@@ -4799,8 +5443,8 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     },
     {
       "Scene": "shellwood_08c",
@@ -4809,2370 +5453,2658 @@
         "Rosary_Set_Small"
       ],
       "CollectionAction": true,
-      "Records": [],
-      "Fields": []
+      "Fields": [],
+      "Records": []
     }
   ],
   "SceneEvidence": [
     {
       "File": "scenes_scenes_scenes/abandoned_town.bundle",
-      "Sha256": "f6e88f4bb9c4a70bd4c46f29f2bb19fff1b21bba3748ac0a93a6f8dcc01ec779"
+      "Sha256": "399430469b6d6b3a3ded72db58ff9c0a3b8ed3b3471c0be592e55e925fc65057"
     },
     {
       "File": "scenes_scenes_scenes/abyss_01.bundle",
-      "Sha256": "2030bffbb730db4271dbd65303cf27d8cbb4d01c18f9c493124d2339ca692e80"
+      "Sha256": "d483a406c11b330c31480397dc9533bcb757e19f07ba55777944abfbe0da20f2"
     },
     {
       "File": "scenes_scenes_scenes/abyss_02.bundle",
-      "Sha256": "e20393e307eaa6f7ccbc22a90585fe233230003f92c387166cda470a4e2d2442"
+      "Sha256": "9845152e671ddadee8db00ca1afe55bd73aef6d1bfce23bb2ec497e5f62c3806"
     },
     {
       "File": "scenes_scenes_scenes/abyss_02b.bundle",
-      "Sha256": "8f081ec033663e14f29e00d2da0dbb778366809a6e3186d112ccd6bf053dde25"
+      "Sha256": "b98c8cfc3462b0d2b2bf2a757f09d9b1f4887380d86abcf3d4109cbd98a20308"
     },
     {
       "File": "scenes_scenes_scenes/abyss_03.bundle",
-      "Sha256": "e19d99893868bff4629d8b8b9544736bfdb0e9d6f2e64a88ad0196bb08633ad3"
+      "Sha256": "2545d5e299823015df6c6fb7a82012b46cd0f9de24ab42f3aad1c7ed4fe85624"
     },
     {
       "File": "scenes_scenes_scenes/abyss_04.bundle",
-      "Sha256": "a53377395e1ea9614916bcfda7ff236b231b401e298082375cd0b846a98ae65b"
+      "Sha256": "88fe18520449bd4d2398c146ee35f54ce267c5cc994648700b4b56bcb492e979"
     },
     {
       "File": "scenes_scenes_scenes/abyss_05.bundle",
-      "Sha256": "f8a69894796d7b6f25ff541d3168a23380d2fd4783a2b3749b170d07190eda4b"
+      "Sha256": "b18734850c2a562e27c5dc3b752fad4d625a1b3be150e3de3b7349657d59de53"
     },
     {
       "File": "scenes_scenes_scenes/abyss_06.bundle",
-      "Sha256": "05d640bd9baa410c0e6cc31b0febca9b01e77916df10baf9d3646b47ae427bd7"
+      "Sha256": "a7c043fa4f50cd63b95270810aa3284ed8d0b844db15f5963b5c267b55375286"
     },
     {
       "File": "scenes_scenes_scenes/abyss_07.bundle",
-      "Sha256": "73f67c77fb11ea288030055f27947aed1613da48bdcbbf5fcc9495dabf26a8f9"
+      "Sha256": "722a2002ae0a7cb0065015b1a25d90bf4365e1a75d702f385078587504ef46eb"
     },
     {
       "File": "scenes_scenes_scenes/abyss_08.bundle",
-      "Sha256": "6ad39a233103908a175581eca9503e8595df420d22d0e05d72aa4deac0d7a9fb"
+      "Sha256": "f6fa8c80db54cfe1754244c4aeb1a786bcf996639d6102160c1b4447dfb5b65a"
     },
     {
       "File": "scenes_scenes_scenes/abyss_09.bundle",
-      "Sha256": "8665da84fd67ee6d72143fed6db8984b3d570cc427a4debfa08866d60e5f7701"
+      "Sha256": "651ddfa006a0035bc3356bf75f16001d262a233722f12aca57cd8d119f13430f"
     },
     {
       "File": "scenes_scenes_scenes/abyss_11.bundle",
-      "Sha256": "313753d6b5a6b6fac6b80db53b64207c5d2391056c87532d5f866ae6f7b3228e"
+      "Sha256": "11f8e5ef376dcdb37d356fbf381b3920e2ba2ae96e35b5a0f446025a953c325c"
     },
     {
       "File": "scenes_scenes_scenes/abyss_12.bundle",
-      "Sha256": "6709ea9a63c1e756ae0e715036205db7ae0b696d33817e8a8e1c0e16102c1a0c"
+      "Sha256": "05f61e3e1aa73a712282eb8f093c723886cb7e4875fe881f375263ab17575b57"
     },
     {
       "File": "scenes_scenes_scenes/abyss_13.bundle",
-      "Sha256": "2f22c1653ba6b4ccd63bec4a11a15cea4ed032b6b975814e310a494cdfff93eb"
+      "Sha256": "c969c1c8cee8effc2484bd475c5903a5a2094a180407c5ddce76ba0c7e987e48"
     },
     {
       "File": "scenes_scenes_scenes/abyss_cocoon.bundle",
-      "Sha256": "68bde14e8e73ee30bdf8dd53daf0b9c8e2ff1655f116fbed177b25d3b1411be9"
+      "Sha256": "e11f446ce9c9d7a1a7b2a18528424bc134ba7a3afd169c363b469efb7cea1dd8"
     },
     {
       "File": "scenes_scenes_scenes/ant_02.bundle",
-      "Sha256": "1dbc5904999ad2e29a932d8a7ab83668aac6cd5aa2313aa84149d640cb3ad277"
+      "Sha256": "f1191b701a12b2465952cb7ade9cee561266eaef1068319477b69ff792bb2de3"
     },
     {
       "File": "scenes_scenes_scenes/ant_03.bundle",
-      "Sha256": "cf960f3055eae4ea29ff49ef335263570d157019be3853b580f3553b6fb8bd81"
+      "Sha256": "7d2495fc1c595e6c2cc1c312d2708b897e174cb651fec1ca70d19e346a3d6a32"
     },
     {
       "File": "scenes_scenes_scenes/ant_04.bundle",
-      "Sha256": "6a8fe3536938776e44613396003247ca78cc3e498eb733030aed8ccf6b7ce584"
+      "Sha256": "b573cdfc9c8ba5d78cec9c560da363d2db88c1d4d133262c615bf2228398014f"
     },
     {
       "File": "scenes_scenes_scenes/ant_04_left.bundle",
-      "Sha256": "cfb59c6ba019b57e871264193d9e74ca451386c73c689de788dd8375a0ea6adc"
+      "Sha256": "4c0ef3614800fe4a3c52bbdf5bb0fe406fbea9bf738f07de4ed331ee4f089fa2"
     },
     {
       "File": "scenes_scenes_scenes/ant_04_mid.bundle",
-      "Sha256": "5d2a6638d28817e1c301d0a21adfc00fd38cec5aaa861d6e6c53caf9a433acc3"
+      "Sha256": "8ac8af7c08782b3f782c596440be1c2dbccb7804fee6c9706d062efea4590f7b"
     },
     {
       "File": "scenes_scenes_scenes/ant_05b.bundle",
-      "Sha256": "cd5e517677ec0ff708c088b6b6730702a72f281aad552834cf5c0668719caf65"
+      "Sha256": "3c92a419cca51175d279aed3837668e6e221d1648f6cfc2cdddbba044c40ed15"
     },
     {
       "File": "scenes_scenes_scenes/ant_05c.bundle",
-      "Sha256": "df07474571b03d10328fb6336ebad9c783af96e8333bba9a32c4084cd7bf6123"
+      "Sha256": "aea24b5487bb5eaabee988ac22c0b61457462ca08c4b23a2a8e42a791656ab08"
     },
     {
       "File": "scenes_scenes_scenes/ant_08.bundle",
-      "Sha256": "21cf41f4dbb43cf902c6f71f1a6a5eb547ce5dd37df3232b5a1bfda01159c50a"
+      "Sha256": "527a4638322527151474f7921b46644b965dde5e0efe2b09f0513169e98edbff"
     },
     {
       "File": "scenes_scenes_scenes/ant_09.bundle",
-      "Sha256": "536a083bc6f4ab0ef38258fcfdabd81707f41ea1bfb4611379ea3938a29b9006"
+      "Sha256": "790e9469d3a5cf4a39256a0244bf4d4705bc19503409e01836633527d6f06174"
     },
     {
       "File": "scenes_scenes_scenes/ant_14.bundle",
-      "Sha256": "f4ae0e9d028ee4025c6f92619a1d720414b3be44ba9a3f46e2502e7fd4f1303b"
+      "Sha256": "3a1647d87e14746d781b4fff26fb80aa98530909943ea21c18277edab7f11af8"
     },
     {
       "File": "scenes_scenes_scenes/ant_17.bundle",
-      "Sha256": "369ea4359c711f9fc1c6f623c4e69414bd0600d85eaf1a885dbf35f8f954ce4f"
+      "Sha256": "91725c958cdcea6360413a5773da4fed84f02dc8c64b02df42e57fee1c93fbbc"
     },
     {
       "File": "scenes_scenes_scenes/ant_19.bundle",
-      "Sha256": "80096ec24522e72e81595c70e1c242f6f95af5a7616f2a8376942cca3f917aaf"
+      "Sha256": "4d021f6f2ea091328773af389a799309694fedcbac0526de83b9fa2c6e3f5131"
     },
     {
       "File": "scenes_scenes_scenes/ant_20.bundle",
-      "Sha256": "1c773454adbfa7ac2bfd49be27927b4d3cfca6c9b257a8db532a417dfd5023e5"
+      "Sha256": "cf3d6946f781b44664aa81d1afa6cb24114cd3c66d33f0b2e9bb15223bd3375d"
     },
     {
       "File": "scenes_scenes_scenes/ant_21.bundle",
-      "Sha256": "3494be5b111bed4c178e77cca01b5e8f11909b14c2b0d5a58a011ebbb98c5f83"
+      "Sha256": "18f0524d6501398fbeff891b2257f70401bea08c2c79f1079fb65398d3e8e936"
     },
     {
       "File": "scenes_scenes_scenes/ant_merchant.bundle",
-      "Sha256": "03ae8f5f5d2602c4ed7b91548ea2a83953009bda65f4b6cab0de900dfd10ba8f"
+      "Sha256": "fa8bce4d27f694a760cc1cfc40c49943da92caed225571837cdaad7d6fb781e3"
     },
     {
       "File": "scenes_scenes_scenes/ant_queen.bundle",
-      "Sha256": "9a344ffeb716e6670d834e5b4b27c5400c01d8b1cb40866017c771fc9aa303a6"
+      "Sha256": "03da51732e127131a20f83785be9e890684849373d6827165d528516f6084470"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_01.bundle",
-      "Sha256": "abf76541a868242bcec5a2639b10663652e534ce8c9f278bd991e6857cdf93f6"
+      "Sha256": "c892a2c6d8e72c3a114f0b6043faff03ff75b8db77f4b6dd46336cd67a2f8403"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_02.bundle",
-      "Sha256": "c83390c4d47574dbc4e428b944918279d23ffc59d832145edce84b816d33c9cd"
+      "Sha256": "c1b8fe6852115418fd07ae3257c8dabaf39b41afc6617940233266332dd1bd18"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_03.bundle",
-      "Sha256": "1d793be6b92b4eda27b93522a542c92d6641d9df91afee7f5a07ee42ca843c59"
+      "Sha256": "1c3f7426178536fe808087e7a025be0a25289c0834267fa63b68356758fe9885"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_04.bundle",
-      "Sha256": "f61f059b337651dca8b57a569404bd4d0b388c8d816cd2def547217ea2945fc1"
+      "Sha256": "70e8d7b2ccc65ee7108ccbd3b282c41ced7e5099a53d82c36e9707e628f022d0"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_05.bundle",
-      "Sha256": "739dfe2f07114be690c9d87dce2633706eef3aa442e303f04b724e1d90b33298"
+      "Sha256": "c795d48261070222928e2f09a538485761cb00dc0d36d96c0307ac6241dd26ef"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_05_caravan.bundle",
-      "Sha256": "125b9810111011ead849e1c4f476f319af52fcc5fca7f68cb98df44a4bd2302a"
+      "Sha256": "45f00cbb1929dbb567ceab0676ea4c552c1675ba8696912d24479c7747eaab09"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_05_festival.bundle",
-      "Sha256": "417f275296c8fff1aebf17e9298de20350270a9473ff0e56752bc2efc5fb3e80"
+      "Sha256": "ca74fe7db1470d43e67f7dce15f8b70839dba146e7d8658c4c2403cb0125299d"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_05_pre.bundle",
-      "Sha256": "d915c3cdcb01684b5fc8c19ceb81eb5e96b6a0281ddea58b5953197a46449cfe"
+      "Sha256": "1064741aca2c868bdf0f7b1d4e283320f8cd6af138b51bef988bd97d01096a52"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_06.bundle",
-      "Sha256": "c7fcef3f9a482744dbb1fbf535a3eb87d9a226217a252ae436c6978bb556d956"
+      "Sha256": "bb665c1d0d63d3419943d2b2fb9489de0d9dc0ee3d1be85b026bcbff3adbf1af"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_07.bundle",
-      "Sha256": "58f4f33d85ee6f8d2b9f479d4151a544a3ef744be72dcc33ea6865f3b305d916"
+      "Sha256": "69caa196c243492a6fe031ea067cfbbafa3050aecafb2226822304b6d5492074"
     },
     {
       "File": "scenes_scenes_scenes/aqueduct_08.bundle",
-      "Sha256": "5d1297372d56874a5d9b61d618ceae93d82b55d79a0c63dbac621cdf23b58254"
+      "Sha256": "eaa5e0fc4b3d7ebef1061b8801726096ed973a18f89ae32dfd7009a36439a5cc"
     },
     {
       "File": "scenes_scenes_scenes/arborium_01.bundle",
-      "Sha256": "36786c767e4d2e5db943718e7a856a0b50db9006ab7175ba53c9dac45b91ed1e"
+      "Sha256": "4f79184dbca2382f040a8f00c73f20e7023792f57cc26353431ccd04c54fe7bb"
     },
     {
       "File": "scenes_scenes_scenes/arborium_02.bundle",
-      "Sha256": "779cc1110e8396b4b3d02b4cdbae938bde2fe172e3d42090b3b4fbac6c52c4f0"
+      "Sha256": "a42260bcd7b3d276190af294b4c5baf253b7d94336881ebe316867b22e556343"
     },
     {
       "File": "scenes_scenes_scenes/arborium_03.bundle",
-      "Sha256": "8764dca76930ab8950830ee6130681ea7aa0fca0e56acd90553cf36d0925d5a4"
+      "Sha256": "1ffd40a162720b16e3e096842b476a5e80dbf3cc6ff6be9c2d6c2135dc058cda"
     },
     {
       "File": "scenes_scenes_scenes/arborium_04.bundle",
-      "Sha256": "f7b3fe97a302759167aefdf26d9175d02895fb5e3ef5f2d730d616703c2fc4d2"
+      "Sha256": "a9d59800cffd4cd4c7c01f19fbe002c8c825747af35e39bb54d29d457a01fb25"
     },
     {
       "File": "scenes_scenes_scenes/arborium_05.bundle",
-      "Sha256": "9f613dd36636d8961bad3f329147e2bcee9180fb35f831e6a63e423db1abf8a8"
+      "Sha256": "b94c4ddcef3bd9d13b15c76afd21250f2c08901631453ce8a16eb0cfebf1e649"
     },
     {
       "File": "scenes_scenes_scenes/arborium_06.bundle",
-      "Sha256": "c0c5c9cbcf12253f59c9df19595bfdbda6a2e28ba7c8fc3016e26b1589cc0983"
+      "Sha256": "92623bc0d2c16f6a1cd14f8960c8b20ba80f66efda17fa145e272fc700d4e546"
     },
     {
       "File": "scenes_scenes_scenes/arborium_07.bundle",
-      "Sha256": "c6376568eff1341e616e1fdda396f5ee87b8221584cd5056093e28a4cdb99403"
+      "Sha256": "eb3f05a571973520b113db0e756b249f64ad485a8c26e0a00701e081cd46040a"
     },
     {
       "File": "scenes_scenes_scenes/arborium_08.bundle",
-      "Sha256": "e02cfa8367a3163d814f80a4eb80055ccc2bf05268caa654d62131f5a7aeda20"
+      "Sha256": "dd482c9c7a743bae85c9cfd71c611fa9b5d7f1268310c6305135c4b998d4203a"
     },
     {
       "File": "scenes_scenes_scenes/arborium_09.bundle",
-      "Sha256": "0dfea5fd7d0c8bd4ea80dc05c87135124b5a2602bfea350cfb019433305dd60a"
+      "Sha256": "c882394926d21bc170d128762b2b7f7cd8cb1301d9fad0ef6d4e867f7ec90522"
     },
     {
       "File": "scenes_scenes_scenes/arborium_10.bundle",
-      "Sha256": "43739f7eab3cd945fc4bfe31dd2871916759f40adddcd1d45b0b74c18b0465f9"
+      "Sha256": "619ae3d92f57cdb422f49eac6170d3a20cbcebac7f2983118b6e11b6e6d80d07"
     },
     {
       "File": "scenes_scenes_scenes/arborium_11.bundle",
-      "Sha256": "6c51d2388bab0a9cf6cddc1941c435cd5a429446953ae05e14eef50300d2815d"
+      "Sha256": "3488bdf489e750286d1e8cad686e68acb233ed65ed735ba4c69abb88477da20a"
     },
     {
       "File": "scenes_scenes_scenes/arborium_tube.bundle",
-      "Sha256": "17e9e28a83f5c1971045a716b950baeb3012b9b56dd5fdbba8e3d1f4ffcbf8c8"
+      "Sha256": "cdabdf61416fd2be48da558c6e3e23889089fa3527b0aaa2e36b4355ba5cdd3f"
     },
     {
       "File": "scenes_scenes_scenes/aspid_01.bundle",
-      "Sha256": "2f3d348cf8527e2da2380828ccaaaadd14f15a75ad4cd8546d19333170877169"
+      "Sha256": "6c1f81551c314abba3268126056d36636935dc18559bded44b43c25327ae1fd4"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_01.bundle",
+      "Sha256": "e67d35c34799161a8c229c2384308d5b63c2deb45e2f1b581860b1d044566a99"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_01_boss.bundle",
+      "Sha256": "2d06f4c899ccf231209fc740b4066346a062330383f8eb1a9c5f1fd4546e5c04"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_02.bundle",
+      "Sha256": "d361e0f833894fbdeeea48001721a1ffa7badd1026c2cfaf069e6661467380e0"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_03.bundle",
+      "Sha256": "1bfabdd8f292df4958ec7d688a5e0c6dbd64c304885967beef310a2dd2307ac3"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_04.bundle",
+      "Sha256": "f2f719e4d9ce305a9070ab02531e127e25ae27b867a1815a00fd262f1678dfbd"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_05.bundle",
+      "Sha256": "4ebc9f9e00e211153ae0cbfbca58cf5c97b6c99af8c013315e2737c581038d58"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_06.bundle",
+      "Sha256": "acef561eb1556f53563a46ae59febb5e870de5befa6624a451c794bc6fc18d80"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_armada.bundle",
+      "Sha256": "27cb108ae4e533aa123a3e9160c83c74d2c2816da7383638668bf97a389abdb9"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_01.bundle",
+      "Sha256": "c5282b6a2766c1a3869b3fb7c64acdf0b593aa051481768b4715c7bd1581a50d"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_02.bundle",
+      "Sha256": "0374fc9c5295e6f7cbda18ca0a68028665d9e7f5697c65e65d1b3f964ea0a2f0"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_03.bundle",
+      "Sha256": "5d6eee044f653c8339593c924d79d36a97259c74a8343952f4fd23c5e08e4a8f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_04.bundle",
+      "Sha256": "05a161f175f3aa06678b7d9e86de2c1bde14a27a6158d40ab7f648102601a66e"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_05.bundle",
+      "Sha256": "3cf4ea3263469af8afc029f610309ac8f1e74a0ff70a602b35dc6bbe2035e4d0"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_06.bundle",
+      "Sha256": "4d9c570969fa7f891b04b014fde33fa91cc612838984f08faa1558f3e2fac254"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_07.bundle",
+      "Sha256": "c1eaac2f6bbcd1e7edf8fc77b25467503c024fdc5d272a3684c798815d7839bf"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_08.bundle",
+      "Sha256": "c399d1ad1b21c1cc3da92f09d7a94a4bdce117b1e4083cd46b0805531c39495d"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_09.bundle",
+      "Sha256": "92989a6a14fe65923a5d14d66b224ca89d3fd55d51200f9198407eb6e434fd67"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_10.bundle",
+      "Sha256": "ec1aec834eed5a6e463cfb3b3f1f84398c7af5b656080946ac40ab6e5ae16261"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_11.bundle",
+      "Sha256": "a48cebc9b3b23a0c52447dcaa22fcdfe9e4119de35e0d032e2f01b37f8764721"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_12.bundle",
+      "Sha256": "1768cdd015b966aed0b90b5c39921ba4d51e691428f0cb1a96482af797770ac6"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_cave_sub.bundle",
+      "Sha256": "b31f88bcc5323f9d597578af9ded42968042636801f5e452a5f44aea7c6a17e2"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_01.bundle",
+      "Sha256": "2a853e36cf50e8f3cd78c78629bc20e31738a02cd5f959528780ce6918cd9479"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_01b.bundle",
+      "Sha256": "f9640eb19b557c8b1b25b45b89de5bc7c75733f49a0dc675b57c8894da3f2f07"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_02.bundle",
+      "Sha256": "cfdc83e2cc01635f42024d8e41f32bc6d05646ea172588d543c1d70c3a8a29e2"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_03.bundle",
+      "Sha256": "1bd6f2c167b5882bf5ee5ea5976169d5549cc01e0d8f5e3393dfceada82ac497"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_04.bundle",
+      "Sha256": "43d56b84e05b628869c4a85fa29933c4b05713d5598ec2256b763d6f05d6aa3f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_05.bundle",
+      "Sha256": "03df27c9f8fbdff2195f9cff4e1aeb3d514dc58536e55a3bacb06bf3445b8f60"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_06.bundle",
+      "Sha256": "e60e12a0cce5f0d07b25c3c7c90e1041b40e555499aceffb7c885555398b63cd"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_07.bundle",
+      "Sha256": "50d116b8795bdbea80c893a58f26a6b2d6feace5aa722af6e64283fa5bef1c5a"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_08.bundle",
+      "Sha256": "490a1fef9bc4ce8149f5755b7e02efa8f53a9c56926f315a631ee910135c8ec1"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_08b.bundle",
+      "Sha256": "d1af522b7ef64aaae8336b779e87ca1c4797d9caa501ace85498c72f80b16cee"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_09.bundle",
+      "Sha256": "d45563427591198febea5e248970cebf6ebf4bd97696b696964822aaf213b913"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_10.bundle",
+      "Sha256": "b68f5eb926789adc6f094688de07f2e810b98da029fb0a9ac93bab0b9dd0cf6e"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_11.bundle",
+      "Sha256": "1529ebe99e1edd70a1a07ba5b3f5c6b78a6f9b295437503aef6c4ec91e9d9510"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_12.bundle",
+      "Sha256": "e3fc35c846a4b197d615a9de1ea151a3de0a27a6e52a4de99146bff77b7e2a06"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_13.bundle",
+      "Sha256": "ba8f5786fbee9a219ddcc6c039211634a8b0e9ced66fae7957f7597cd4bea010"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_14.bundle",
+      "Sha256": "54ccff31926a8d2ae318c90615a5bdac9a1fd63196b5b59c7d41cad32ff96faf"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_15.bundle",
+      "Sha256": "9fded99f3c6c4180ada8d48f50c6145d7ae42db0aca34a4a16c283ffd42b7edf"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_fort_sub.bundle",
+      "Sha256": "d2e6de1e7a683fc61073582f2a156caeece3c76ae59f7a2adee3e1579d1cbea9"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_house.bundle",
+      "Sha256": "a30ca2ee7a3d117e33cba8e31651e863241c8b194613df64fd04b3603dc86ec2"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island.bundle",
+      "Sha256": "acd305736196357ce8cebde22ce32b86bc1deca34ead11952b4116e40fb7e11f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_basement.bundle",
+      "Sha256": "0713c5ba0c9569836f981ed00502b661eeeaee9b0ddd5ab709d80fc65505807f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_basement_03.bundle",
+      "Sha256": "e70d90e3fe993cf8aafbcaa1de9a712c30ff84a06452fb16b55d3e268acf0834"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_basement_boss.bundle",
+      "Sha256": "b2212dab3f80331ed205d864b976e69be63f8d4693424276e28777efbd7ab397"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_clam.bundle",
+      "Sha256": "f07f6794cdd18dbc96f9de69227461fa86e425e3b7d40f6d17d0791edf940419"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_lab.bundle",
+      "Sha256": "0048d8a118115e70e7781372acef067491bb728d66bda9b119adba4a1969ba9a"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_pillars.bundle",
+      "Sha256": "1fc6a1ff57986eb5a9236e34605d372dc03a6fef0330a1abe7fcb1771b5f686e"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_tavern.bundle",
+      "Sha256": "6ae6e09573824e0e9212c56519c613fd71a3a5ff02bd9e6808475644b37351e9"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_tavern_interior.bundle",
+      "Sha256": "3c0391f9543d9a120afe75a06a6b1bdd66eafa4a0bac4ab4762e0eba1cc0d7a1"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_test.bundle",
+      "Sha256": "8a024cffef91d9c582d29110528b9a98b696674bc96d92547e9f4165ce1c6f48"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_island_twins.bundle",
+      "Sha256": "6a628a94c65f945fc300a77a1a2377d168c9c209b4e401aabc66036d33971fdd"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_mansion.bundle",
+      "Sha256": "708ac4c0fa3bc3c4df9d3bf3c77d24b5a8986082f4c0330bbf4fc96435f8bfee"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_mansion_basement.bundle",
+      "Sha256": "c2b072705e105adddc0c5f47f4dfb1c8f0426e46dc1a49a592fc0c2165c21112"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_mansion_interior.bundle",
+      "Sha256": "f3e700e21baaa00f74e36c638fa580f958ac7778ed34f85c62874d01fc1bc2ca"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_mansion_interior_top.bundle",
+      "Sha256": "b11319a652aef2ecd91e3793b8d7abd75b8eefe37c49fdd95bdfda350b701479"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_open_sea.bundle",
+      "Sha256": "dc7b4c263a2f7e29d31a2782553df999f5154ab02cd51dcb84e511679390ab03"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_pirate_intro.bundle",
+      "Sha256": "0fc5a8e0de47b40d95fe728203b3e9fcb53b5f6e41fbe28b6899d20e90209042"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_raft.bundle",
+      "Sha256": "8ac8077e391736ae82d6f13c4451347b82dc1b8ec41c8d44f7349d8a460e3833"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_01.bundle",
+      "Sha256": "a4f2f2a84b441c1a4caac22cf4c0fbeb9d168c788d196d24232b4deb6782b4af"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_02.bundle",
+      "Sha256": "d44b3368d2332c9ff521951b569efb7385bd74cfe1ef9a399e6788563220aa91"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_03.bundle",
+      "Sha256": "96eeaf0c53ab98ebb64f249e96e7dda9ebcdaea6b4f75c294664c36983b535ff"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_04.bundle",
+      "Sha256": "8eec1aafa6adf19ec5b9a469ea4e551d22631f7ad3f856238b3b6f5873eea578"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_05.bundle",
+      "Sha256": "ccb8c6baf0a94978841455ea36ac0d1839a62397f967db29c90b1cdd8a7ea1f7"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_06.bundle",
+      "Sha256": "507d5547ec9118e3955f022f7b14addbc65296051cf68a4a6ee92da71a496359"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_07.bundle",
+      "Sha256": "aec560a33aca49afbcb902b666e97f349b456419fba8b01d11b44b86f6063737"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_08.bundle",
+      "Sha256": "8481f6f4a4bf63ab1c2e6a894234750bd3c7c10fffec3c9e6cf7243a6c66910f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_09.bundle",
+      "Sha256": "0362a3880e8fd785d70cf48a08e6fd2cf2304fb2534a88cdd5f6cb95d76dcb9f"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_ship_escape.bundle",
+      "Sha256": "31723462921da3eb5a71dd8f5c4ee72ba019979bdbf5165c99f4698acbe0b814"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_shop.bundle",
+      "Sha256": "4c983d538f3e874115f4107d499bfad750eacc7f8c0a55508ee08a975d6c1712"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_submersible.bundle",
+      "Sha256": "6b62d05a2e468a4ecdbf7338e755321d5d5fae841a93a39e536f18af98c53251"
+    },
+    {
+      "File": "scenes_scenes_scenes/bay_treasure_island.bundle",
+      "Sha256": "0bad939d2dba8af1816564b7d1c0769a7731ffa4a4ad15a31eaa28d5f90a7192"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine.bundle",
-      "Sha256": "c84ad0990a6563c42b030fc4236a0b0d23a406493d72ea23362f01f6611ef682"
+      "Sha256": "63bb542613d0ac979fa5a2acfc2ec996f49b12a8b5ed1b9821d2733d14aa4191"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_02.bundle",
-      "Sha256": "b5b3fa6f11d2b894b3173810511062cd9f0b514d3890983beff14ebfd7685e24"
+      "Sha256": "b8ab51fb432ee9282c28fac0934585c0ab51d5ffefc17b170caa443ca5586411"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_03.bundle",
-      "Sha256": "ed26c094c31c9d93f728eafed4bb99f481fe6e3ea1f589b2c74ae806b8185ebe"
+      "Sha256": "1f18d60d542864954d1825b895427aacfd06d29c1253deb62f77583df4256a16"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_05.bundle",
-      "Sha256": "d832547eb82cb5fb334fd814dd9b53116966dfbe99b4701798a67ccb1e51337e"
+      "Sha256": "5bcd46c9abb5f884a177300ea914ce397cff9829359484818fba7ea3c7566782"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_coral.bundle",
-      "Sha256": "1adcd1ee3d0f2c18e1dc2162912e7cf5b12421e83b6464918aa8995e36631fa5"
+      "Sha256": "0295de88b54c0b2e3aa17903740a4d5d863ec1d355ab11dc5b6ebd56cce34bad"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_enclave.bundle",
-      "Sha256": "e5dfa1185b8bc1efd36ed9364e68b62745a7cacf63ec3c1cf3d2b794dd08ef0f"
+      "Sha256": "1eeb0f997f14bf251715d8dd743610ad82ae47ee10f88d9f77981cc2795ea875"
     },
     {
       "File": "scenes_scenes_scenes/bellshrine_lore_additive.bundle",
-      "Sha256": "5c30be7078c8b1b8afedcef725e0022eb4ffb0e8b776dc10d5bda4b67b4d0039"
+      "Sha256": "e9488050e4f221dc033f2eaf4ddff9e72338d6d52e9750bda137e65b0204a1b8"
     },
     {
       "File": "scenes_scenes_scenes/belltown.bundle",
-      "Sha256": "ad6ad04c796fe40e482a29275f5cb4566e8d99d1f988eea6c65352b4befd77f2"
+      "Sha256": "eba98e609fd658fa6d9259efa323465b60c01af7de7693cc74095bd63c2b63c9"
     },
     {
       "File": "scenes_scenes_scenes/belltown_04.bundle",
-      "Sha256": "3b76a8d5862bd77b4ea0308cedf8c170eca50a39b0f3ace48f1165696bf0ed7c"
+      "Sha256": "10e80ba14addcd3377a2df881924740984c0bf0af739f62d8459c38faa7673ae"
     },
     {
       "File": "scenes_scenes_scenes/belltown_06.bundle",
-      "Sha256": "5948aa0fbc4a6c2151b98778812e253a5734e448a64c86b4988aaa9b76a12b32"
+      "Sha256": "fb08f682788005a536779a316ff8a68995df742ae67666f8a5ca5ec8161e6416"
     },
     {
       "File": "scenes_scenes_scenes/belltown_07.bundle",
-      "Sha256": "43f691f8def29c569779482d13d90a9b87eb4ce880e8b68f35e5ebe0f8d9b667"
+      "Sha256": "3399df9a56fcdc8312a04fe1a978b068c23e5855d74669670eddd2e102adc4e6"
     },
     {
       "File": "scenes_scenes_scenes/belltown_08.bundle",
-      "Sha256": "d79a6e6bd901451e49d45b538778968b3630d5334355e2af37c32695f0b31827"
+      "Sha256": "b947c056e30b00f3563832cfaced88570524f9a1c3218184b53da4a674528067"
     },
     {
       "File": "scenes_scenes_scenes/belltown_basement.bundle",
-      "Sha256": "7b354a03e4ce121b502ce064ecff20d5a543af8ce2327abc7dfa8253a498b1d6"
+      "Sha256": "c2b0751ac90f0ff380cade007c1f769a88e0eced6aaf18a08cf3e97f6835bae6"
     },
     {
       "File": "scenes_scenes_scenes/belltown_basement_03.bundle",
-      "Sha256": "bf2812813b1c0feb0d3e94f374470c8eccbe28bf26f755bdd5cd7442f400f629"
+      "Sha256": "ef35443b3e16252c89ee2e0c53107c9a1ae3c4480709a455a95278e97b06bbfb"
     },
     {
       "File": "scenes_scenes_scenes/belltown_cutscene.bundle",
-      "Sha256": "86660f8acde491aad2f5685477cb6b027d1d0fb74b7749b731628bdd199ed266"
+      "Sha256": "cd302ac2cdae9fa322c343ad9bbed899f27ffd4a643c751bde418838c8fa9b71"
     },
     {
       "File": "scenes_scenes_scenes/belltown_room_doctor.bundle",
-      "Sha256": "5a964387013feca648c8a79c5fb4a74d515d7fd0300b7fffcbe58174fc55c78f"
+      "Sha256": "b7bdf60185a62b44788148ba1d9d147e60dacf7e143f7b368a2f03678a54c46e"
     },
     {
       "File": "scenes_scenes_scenes/belltown_room_pinsmith.bundle",
-      "Sha256": "f7cdc326903604c7d305349521eed84727f4b135f0e2696d7a14c2752db918e5"
+      "Sha256": "309c0c597951c9627c5f26b3694c33fee00571cb264fec368a89f2577ac2c6f7"
     },
     {
       "File": "scenes_scenes_scenes/belltown_room_relic.bundle",
-      "Sha256": "84b78566bc782e4f694a8cf4e3fc15388f92b1a13feaea4775112a1f3c4eabd4"
+      "Sha256": "6903dbea9b449f8b9112095c8407ae2d2178d9ce325b934650eca13626649cde"
     },
     {
       "File": "scenes_scenes_scenes/belltown_room_shellwood.bundle",
-      "Sha256": "4d7771630bc4ca015e85e89e1372bcbccf3d3ce1605933c672e4c78fe9d681f4"
+      "Sha256": "1433b4ae20b831811c0a40b9d1cb2872b594d706cbfb9dd9282d7dd46d37ec8d"
     },
     {
       "File": "scenes_scenes_scenes/belltown_room_spare.bundle",
-      "Sha256": "330864881ab157c20fd0e222eb00aeacadcd0beed3d73b5ab547b91f69c2df36"
+      "Sha256": "438e6a25c8bd7195fd66c38225265baeaf59c2bbd71324e286453941542aeafc"
     },
     {
       "File": "scenes_scenes_scenes/belltown_shrine.bundle",
-      "Sha256": "4a3406f311b20f2c703fcdbc506f31794d641236e0cd37303bd080f946617317"
+      "Sha256": "692c888a00c15d7b5cca22177e12cb5420fd440810570a8a803892062b0a78ed"
     },
     {
       "File": "scenes_scenes_scenes/bellway_01.bundle",
-      "Sha256": "2f359caa8bfa5e449f9243488dd196575f2d13cba53c38828b79599f784de149"
+      "Sha256": "f4111d090d78b83bc8b91440bd8134271de20b0778626c8df191d447f2c6c9cf"
     },
     {
       "File": "scenes_scenes_scenes/bellway_01_boss.bundle",
-      "Sha256": "6b4658efc32112992f91ad1ba2e5339aa098b00e963c10de328beab4ea224681"
+      "Sha256": "1124a1653cf78330d0e2eaaa542cdd3fa65ba4c21da158dfe098bb18b0eb3565"
     },
     {
       "File": "scenes_scenes_scenes/bellway_02.bundle",
-      "Sha256": "96f7e3282f6176c6026c4bb5d7bfc5e79ed1e98f34fc6bf65d9a11064a4f9615"
+      "Sha256": "06e0e5fba87806bd6b4dc83916f114ad1555493b6fa438410faa34abf6ef3a51"
     },
     {
       "File": "scenes_scenes_scenes/bellway_02_boss.bundle",
-      "Sha256": "fe6bea450ac85b658b4de91e7cff0cdd6abb0c219dd3b9844e372f589e365324"
+      "Sha256": "a2edb736ba0af3f0f2539d0e62fbef4be7f5a3a93262eea3ac692548304f4fdb"
     },
     {
       "File": "scenes_scenes_scenes/bellway_03.bundle",
-      "Sha256": "49b58a88d892137030a723d1049a6ffc4bfc8216d165ee6a57704405fc1bfa71"
+      "Sha256": "12dfacb6bc45c05413c84f9918e1538de8b0e1a5c12232f11a1a5a65bed3662a"
     },
     {
       "File": "scenes_scenes_scenes/bellway_03_boss.bundle",
-      "Sha256": "0a9db696e409a3eb946ea5cd5a7acc9433373e210facf8fc75387e5207b9f4ba"
+      "Sha256": "2aff60dfe92f25ec3b2145a9e6373470360a93078b81ac40648c8d0c47ed4120"
     },
     {
       "File": "scenes_scenes_scenes/bellway_04.bundle",
-      "Sha256": "cd45148efd2d87a0a0e180d9e098491bb23f3e3af0fb50e4e23d84458ab21c25"
+      "Sha256": "1ded60379ea7d9d3d9652085de12ce93914a3eff8706a86e663b2f5ad2c12e0d"
     },
     {
       "File": "scenes_scenes_scenes/bellway_04_boss.bundle",
-      "Sha256": "07b95a7efbc26a67993a1d36be54f2077fd19404f4fd51b4f973c63d8d6a5152"
+      "Sha256": "4467a5f8a486ce9c7e9e8af485502b1587c39d4daf0c38255418e4831d5b6218"
     },
     {
       "File": "scenes_scenes_scenes/bellway_08.bundle",
-      "Sha256": "bc52f6ab224919578a25bb9dd8c2d46016ec671a855014b9cb3e822b1845b15a"
+      "Sha256": "dfd87aac44cfab9777f12dc8ded664e589750f15c384c7fa3f0ee53001916dae"
     },
     {
       "File": "scenes_scenes_scenes/bellway_aqueduct.bundle",
-      "Sha256": "3eb4cdfe2578f5be42af321d7b3682e7dfa89f0291534021be70fb0049864334"
+      "Sha256": "e7bcdf41c5bf67bf756f1442bc425795dca3c6dfe5278e1bc6900636e6835382"
     },
     {
       "File": "scenes_scenes_scenes/bellway_centipede_additive.bundle",
-      "Sha256": "20f1e576473fd4ea1a3c3a12f0d24549795751cb3daf931bec8155876d013241"
+      "Sha256": "1f61981db8e6ac1325d26d3e32ee7fb1b79aef36be031046b30c64fc07b89061"
     },
     {
       "File": "scenes_scenes_scenes/bellway_centipede_arena.bundle",
-      "Sha256": "4de28a58ad9f4a670c8004b0b5354bf354abf61f4247297fb8449bc277c746f1"
+      "Sha256": "cd34690a4f56c768e6c87f66554c7017894fba7cb55b9530b6c2b515f16c1bba"
     },
     {
       "File": "scenes_scenes_scenes/bellway_city.bundle",
-      "Sha256": "a20ca3d7154df4a5b163662f645ad39a8bb18bf9559699f0503f858b239d68f3"
+      "Sha256": "7eb3b806714e8068743d5d09e9b14c10770f3da4951b24619bc90a529951486b"
     },
     {
       "File": "scenes_scenes_scenes/bellway_peak.bundle",
-      "Sha256": "6ac75c1d7714d4ffd55f2305c48004661f1bb86285fb8395d491454fe36ca704"
+      "Sha256": "efb51de08043903c733cfa477c8ad56b3ed3e27a08db0286a9d7371a5159e069"
     },
     {
       "File": "scenes_scenes_scenes/bellway_peak_02.bundle",
-      "Sha256": "a90ebbed0ad6c4199965e31ee82c87f4f6de0a5f28b7a62367f8f39e9b879b78"
+      "Sha256": "34b41cf4628d4fd08947d096a63a4e8dcca51c71db66b59b8ff4a102c15610f5"
     },
     {
       "File": "scenes_scenes_scenes/bellway_shadow.bundle",
-      "Sha256": "be07f6c438691765fc580054c23208eaeb295f86a4d7fff807930db2fc142bf1"
+      "Sha256": "a2b5a5a1be7770489102615e2c0a177eb61ffc9c106e29f341f4bf5ad239900c"
     },
     {
       "File": "scenes_scenes_scenes/bone_01.bundle",
-      "Sha256": "78c047021ce2995acb6696f35a524f0832d08c246586e73dcce16997a3cfa1ee"
+      "Sha256": "030dc46b7e838581b34c3c95b414b83733a8180b471f792e5ce4619fe9bc941a"
     },
     {
       "File": "scenes_scenes_scenes/bone_01b.bundle",
-      "Sha256": "570a0c8e6c247a6fd0bf6b0851a2a8d39a5eb0431b2b852adb2a71d4b117a8f7"
+      "Sha256": "567d507eadf1d548feb8f68e74eea475a03618dd957ab55097770849e9b1d9a7"
     },
     {
       "File": "scenes_scenes_scenes/bone_01c.bundle",
-      "Sha256": "6d651ea4d62d7138888134a14400edf57702e62c192dac667cb8a4a5dabe4ede"
+      "Sha256": "cfbec8dd58dc42d078e7d3d2815fd8910e2be02e3ab6fb5d07e8c78aa447cd66"
     },
     {
       "File": "scenes_scenes_scenes/bone_02.bundle",
-      "Sha256": "89a6eaf64cf6920df938d7174cb8dcf7703a11ce529dde54c52db4fea9d2d5cb"
+      "Sha256": "7f1abca33e032feb1cf1a3bb6169c85ab3e2b7708fd69c771ef9f4cc9b72a8d3"
     },
     {
       "File": "scenes_scenes_scenes/bone_03.bundle",
-      "Sha256": "8e52d5ba2ae95f2b2a5c91a76a5b885ae0b801749c626bd501cafacdec95d466"
+      "Sha256": "38a078120a05580865d37ffbc40e068540c10c42a1ef568e022a0e6a5494aa7a"
     },
     {
       "File": "scenes_scenes_scenes/bone_04.bundle",
-      "Sha256": "598ad9827515bf6a8c2c6b7f494ebae935c5789a64fb18ad1c3ffa683a0e18c5"
+      "Sha256": "22c5c94e7e6b7b70513a14e1830856b6cef1cbf464e5720bdc94da18f775a230"
     },
     {
       "File": "scenes_scenes_scenes/bone_05.bundle",
-      "Sha256": "f50a4654b6c8e88dba8fbdb0074fab4aaf739e52de80ae5282ff8d3ccd36834c"
+      "Sha256": "2772f43a7c7b7859df84aa18d09e0a3c554a8761ffa6e6165e9bdb3876f53ff6"
     },
     {
       "File": "scenes_scenes_scenes/bone_05_bellway.bundle",
-      "Sha256": "1a3c8680229bbb1dfe7aa6f3c12e21c2d544ad1947db9f06e1be18d4926002d6"
+      "Sha256": "2d6cb866fe8e7a67b2332ca92e11bbcef67dc0abcab1e37b25a16fb73296b9b3"
     },
     {
       "File": "scenes_scenes_scenes/bone_05_boss.bundle",
-      "Sha256": "5e4295a07d74ea256169e6e9bd95b33d5b81ed2cee92fe4dc08004e54964fdff"
+      "Sha256": "494dd8554c6304ed387a9c4ca5ffa2b6cb5ebbd45e17708619a2b0ce9b1b92fd"
     },
     {
       "File": "scenes_scenes_scenes/bone_05b.bundle",
-      "Sha256": "4c39bf848d032441eac8d1bda344b8b6ae7dc0a75d511770388bdc5761b25b52"
+      "Sha256": "0d7faa1cf4e6016650febcd41e280f5f693f6b5f6d5b17867e682f9379243e9c"
     },
     {
       "File": "scenes_scenes_scenes/bone_06.bundle",
-      "Sha256": "07cc242b8dac28c71456407ba2f5ded841daead3ce871c3fba3b995c2e99d8d1"
+      "Sha256": "31af01a5f71b26e67c77c4352c347f16d4ceb9c8dd843be3dda5453b22e60a26"
     },
     {
       "File": "scenes_scenes_scenes/bone_07.bundle",
-      "Sha256": "09734fb4b147aef4123fd439fbfb2107420a1ee7a8b01759a3627deb0c55342b"
+      "Sha256": "71798acc2ee0a04313268497490a1c15c80fc5d161cadc43a39464afaed26dff"
     },
     {
       "File": "scenes_scenes_scenes/bone_08.bundle",
-      "Sha256": "d377982185db12e7685cade5bfed4760ad575750177bf49a1e2d088d72263906"
+      "Sha256": "1152e384d49c0c30cd3e3892296832f9b590da3540402b0f0fd7f1cf912f3bb4"
     },
     {
       "File": "scenes_scenes_scenes/bone_09.bundle",
-      "Sha256": "f0f1e153dbdaf67624816f9416b501f81e33fddc1d14a4a99d4f6744d68337ff"
+      "Sha256": "3d6fe888d78b386923b47506653471888dcb3c0d4bc09b01a7c0231ee42c7873"
     },
     {
       "File": "scenes_scenes_scenes/bone_10.bundle",
-      "Sha256": "6ad528497356b7ddacb0f072ff1dd2a6959d561a0802960eb8e4ac783c15cc51"
+      "Sha256": "f196d31ac8d162f96c34278b10bb54c0e9ac6b41a1191523a13a497f9c738a0c"
     },
     {
       "File": "scenes_scenes_scenes/bone_11.bundle",
-      "Sha256": "f4a44dec86b34e6d2b4298f000d2d73512705ec9f077f7ce7d0e734ec45a7b6c"
+      "Sha256": "6695c47559153f3b67879c0aa7b249e52b0cd8bc1b7dea613c0e64ceb2c5a2a1"
     },
     {
       "File": "scenes_scenes_scenes/bone_11b.bundle",
-      "Sha256": "431f92b0feb5f5024bbb05c558796bf15e97a4053073b631e66337451a2d155e"
+      "Sha256": "dfde5c59b6db57d612e9aa64e8864c0cd2a6224fb51f0e279d0e465c4472fda5"
     },
     {
       "File": "scenes_scenes_scenes/bone_12.bundle",
-      "Sha256": "5489448ea5c6daaa442fd2b41b77774cd8b1c217629c7aa3d331d493d32908d9"
+      "Sha256": "7b68a11221fd69dfb8d39f9ec0c24748f8d15be58667788d09e8804a612b0e44"
     },
     {
       "File": "scenes_scenes_scenes/bone_14.bundle",
-      "Sha256": "87aeb332026e3277a68cc6fae78c3687bf1bf2cea79aaf2e3492d3a6880a24f5"
+      "Sha256": "58128623963328598b37aaf0dc00046805ff70d4b87cc305cd718c8c7b6139e6"
     },
     {
       "File": "scenes_scenes_scenes/bone_15.bundle",
-      "Sha256": "36b5185bc353c9e55e4e34bd09bce164610e57444c875eca0dfb658e61e93888"
+      "Sha256": "87cd8923b303c7202f1749693648c036b6dfa6238be2c7e8aacb835a0096847c"
     },
     {
       "File": "scenes_scenes_scenes/bone_16.bundle",
-      "Sha256": "aa70387638907e6e1cc85311aca19c6d800e95de3d0a4c24c21e80df66dcea51"
+      "Sha256": "14a03805b0cfce4ac247e06b00f9de33221c848d05847ea7e1e7b15dbbba4bb7"
     },
     {
       "File": "scenes_scenes_scenes/bone_17.bundle",
-      "Sha256": "7c7d8b2d3385adcc442cfa89047132680432703cacca32803f5648ebf0e3f5df"
+      "Sha256": "0d064002876d70c7f7702291a82589ce6f61aa8a318d90cdc0d81c298c0d594c"
     },
     {
       "File": "scenes_scenes_scenes/bone_18.bundle",
-      "Sha256": "dc4a3253469609ec7d064660e33be47c57699af27104ecaf93dd08928c4d8183"
+      "Sha256": "e9e0a780921dd316744114bc4714aab7b4c0ee5225d12c68f9f955b06ab128df"
     },
     {
       "File": "scenes_scenes_scenes/bone_19.bundle",
-      "Sha256": "ffdb94ea37a082502f1cb12a386f4c2058ca945c25809d92fdd962c5f1bf76d8"
+      "Sha256": "45545a34850dd5fefcc42f0dac5bfd0361bfdcbf7a87938a5e34f2ec0dd250af"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_01.bundle",
-      "Sha256": "d2254d32be142544535e7fd3c4cee2fe08f0543d05dae533d81e6f448f84680f"
+      "Sha256": "b629d311789a37648da7d5b274728c6ae3392051627dae4a92a41126d5593797"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_02.bundle",
-      "Sha256": "6709c854e6b52b93956b38f5c947592f8dedfe56cce39d61baa32bde8d7902fc"
+      "Sha256": "1f169dc529c4f3e383d7e17e128c51aab8d6ff070fa690ee491f9bd336814e12"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_02b.bundle",
-      "Sha256": "3360085fa961457dd77800baf666135f69d9ff8cb57a1918560184f5eb6aaf8c"
+      "Sha256": "d5ba12ea8e600cf8de457479ec6bf3c79a2e3f0427fba8c88c8743838dc814f9"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_03.bundle",
-      "Sha256": "c5cca2e2f6d1d61ff6a5db016fefab32b6e171536ecc4f9af1ece831d98ee8d3"
+      "Sha256": "f66c74e9124c790098115f3efbb672eb8888745cc0904f2b299ee837e0a67c90"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_04.bundle",
-      "Sha256": "7e8114f2d184a574bfe101e5d1467ea2dbae5dd2d22d6e23eedd9f84211f7984"
+      "Sha256": "08a7e194ffbcead58899d6e3ab1d92c39a0a28fe9dcd0adf0151346bf451b732"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_04b.bundle",
-      "Sha256": "8a75d2ba0a9b09e5e921c6b907b4debb162a2600865b100fbb65afc8322bc0b9"
+      "Sha256": "55346969215d846289540e84998e4c90803cf8f3aba5ea9ee2203db8f698c77d"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_04c.bundle",
-      "Sha256": "0a511d3c58fae65ccd74ff01c7be1ce4f989ad21e531ad19dec511732f196a42"
+      "Sha256": "b7ae6f2fbfe725c64fededd2ef18aa248a53205810264b92da20f974a1886fad"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_05.bundle",
-      "Sha256": "79c998d6c69d7dddb328966d7bbcef53d475fe24ef80bbf8a159f0c1d4a4a486"
+      "Sha256": "737dc8313b230dad18add81c5e5b7e27f8f9f309e5c978a1a429506fc2306479"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_07.bundle",
-      "Sha256": "a28957578f918157fd16824a00fb527e9ac9f49648fef45be4b82d188f5ff25a"
+      "Sha256": "a98ff18102fb87cacc53bc859549a2fdcb4c76319372744a6141c44df6ef2414"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_08.bundle",
-      "Sha256": "0ed41d0fb4113e9bc492c2643b589365a46e4f25808065670509269aeb656a2e"
+      "Sha256": "b44e344e9da6d3c74de9df63b50dc5bca94c1bd0a532ed65015db114bd8303ae"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_08_boss_beastfly.bundle",
-      "Sha256": "8a8541c43430854578f1078bbdf1cf3770c8d1018a83e89fe47328730c44810e"
+      "Sha256": "62e1b7d32d5a4c751890e064ec56a66771e6ff22d7d3e677fa486119102414da"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_08_boss_golem.bundle",
-      "Sha256": "2245ac0bcb7745c570f4a3f4a86d0cd36e606dd7d8522f124e2fe9eb253087b7"
+      "Sha256": "7b38e9621b16204426ea38859e40734987068f71996e1e13e3f93b05bd99f6c9"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_08_boss_golem_rest.bundle",
-      "Sha256": "ec137b933850a68e0ec3492450d427f4a094e102921e9eaf04d18c1423ebcc71"
+      "Sha256": "ec59c204eb4263ad8023803571a6b0755f8c52791c96461f48daac21d7ef40be"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_09.bundle",
-      "Sha256": "d1d1433b1746bdc31a8925141e9bc8decd849ef93c7fe4534b47ed1c96c57a85"
+      "Sha256": "8c1d9b2d18c9604ffd81476b7621fee086f9e46feacda9a032e671c015a61376"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_09b.bundle",
-      "Sha256": "c5b3eac3c39cdab15c86c28d218415fd4c5f53964dd4653eb1550328e463f787"
+      "Sha256": "3c29b88defdcac92dc58509ebe94487cc689baf400f996416a1ee0a1907c7fe9"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_10.bundle",
-      "Sha256": "05e7245009036b469594543209295f20e7927a55153e79df8b3d2c446cee8560"
+      "Sha256": "4cb9ab4bcccf58a58737094725487b13f6c8105508572113e3f339301851b201"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_10_church.bundle",
-      "Sha256": "00d390836ebbd422c391d4610767252d7615b6f40c9495cd6d3b7f538cc55f7a"
+      "Sha256": "234b09ac04c5e1843400cddc769787dba09cb7758b229baba66c90f6ccca8167"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_10_room.bundle",
-      "Sha256": "e7448f8761958fe8ac29a6081f65d47cebf31bfe02e744100183464eacb2d7b2"
+      "Sha256": "dbafee5c1ac1d3923ebb5291c16bb7c909a5710426c88aee9866c95534b71392"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_11.bundle",
-      "Sha256": "8eedcdbdf9a4685383117245f499f73d09e1e69eefec0c236f43a4abebb4258d"
+      "Sha256": "783856c03f61ecfa2b98fce4555d2d84698cb49e900d61352988c2b2bf3da2a4"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_12.bundle",
-      "Sha256": "b48382e69d8b459dbf87c080cf67b7b804b1ac7f56606f378b36baf7495ee33a"
+      "Sha256": "f02efeeb7fdcced2e2eb648238235e6e753b78c5db3dd15df0d3b30d040f6d0c"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_13.bundle",
-      "Sha256": "e51c4c2cca3aab7f8b91def71b9aec812ce6d9f2698d16d1230ea459d2d7f70f"
+      "Sha256": "28230f1a5c3709b7a2d270748f11b2b40073c55a72b738dd5e28160561ebcba2"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_14.bundle",
-      "Sha256": "6e1c5d8e8c74e9a183eeb1569d25d2f8cd646afda540bb177c8367510c5cfd43"
+      "Sha256": "b0c0d1a10decc98224f836cf9495b62cdeb24451bf31da361f9ec40340fe0cf7"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_14b.bundle",
-      "Sha256": "36588e7bbf3c5da0737a8c83aa1dea1b9b94b6dbe1a1fa95b0c6c75fdd1f1887"
+      "Sha256": "719bbc778b5baef4a86d811d24307b6b8ebba07b8e26bc6ddb0a0f96269b5381"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_15.bundle",
-      "Sha256": "a58630acfd5453f1a66b79ad855f85528f1137b5cb6c5ad4b74a98edfa1cc7ea"
+      "Sha256": "73c980c612932bb395648d943fcca8b3bf3e734cac532dedc090ae487c392f2f"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_16.bundle",
-      "Sha256": "28b08a0a8ff9d035405c3571029ff88d47d0a51f873e1b38cb22ed749affbcd7"
+      "Sha256": "0496e10a09298d2754683a15b735d2fc1b26b81463bd13b9a9729a103e834e98"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_17.bundle",
-      "Sha256": "09b0302ebe4840cbabdd3eaf38398e433c6e5429114dc64f72608ac7fb3dedd0"
+      "Sha256": "9401d0bac0a6289c0200ca3b88921ab156bf665b0bb1f7faa3f5adb9ab9ba500"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_17b.bundle",
-      "Sha256": "8f783be171b799487a43df8c6ed3ec5bfb226d91be4d491351186f602ebc515b"
+      "Sha256": "604fb52788640dbc5771b93b0732223fd6cafcc0d6d8a38e26550d2b0f347f0d"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_18.bundle",
-      "Sha256": "ba5a0f1683910b6fecfa272de53547c8c73c25be084b4447e603cc8c278f8a11"
+      "Sha256": "c188a2166e6ab74045fbae90a138af60baa253c0d1c9572e5c9e3353237e230a"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_18b.bundle",
-      "Sha256": "751a631373100f94f294b40724e23bf2f9a3e15978bdab68c16735f8646f05ee"
+      "Sha256": "205bee4e2026e311e62c3bdefdd5efebf2c33eca957feaf884afede300699c13"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_18c.bundle",
-      "Sha256": "343ef0b6633047451cbfeee8904dc07c7fe26c40577da5b7ff4e887362dedad7"
+      "Sha256": "93e6fb666687dfb688d6f812048bf18bd5a2bef99e34dbe3217239e1e3f49147"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_20.bundle",
-      "Sha256": "78f3350bf9092e7dfdbe39688386dd5ec97112cdfad48b93a580f6d431c4f255"
+      "Sha256": "fdc71e319ed918448bd3eb23a5bf27ce430d04a13b8f4741ad05407516e2ba4d"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_21.bundle",
-      "Sha256": "2e35532da6813699f9755ea7cdf0009ae378145dd05d613ab3e21a0437927190"
+      "Sha256": "1f819da6bcc5d41c141859ddecced66ea3855c46c0859ffc4751ba618d925f03"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_22.bundle",
-      "Sha256": "7f6664700093ec435d09cb40ccc261cc2956e1c204adce72773aaeffbf25a3ee"
+      "Sha256": "8abdfa068e1725505ab8539cef49da900e88b80606858e12f7972ad7dd6066d8"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_24.bundle",
-      "Sha256": "9026b733219e1af12df38f47928299dce5eb978c334a1432e557ccf690cc9f16"
+      "Sha256": "daae4e751f9de5efd44cf96eb48fa6a3b33ac344abce0ac4bc36f7673dd70801"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_25.bundle",
-      "Sha256": "9460f846d5d291d1b44b0aa964983c8e3f5bc42b70e7c4e335d2be3e6af8529c"
+      "Sha256": "b4c632b16b1390f58355434fc447900c96d9a9dc73570c1a0eb9bcb73197f4e2"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_26.bundle",
-      "Sha256": "0a4fc18ff42a4c500d822987c94c5f6b5aae7407031ffc102c74e7c0e0ae88e1"
+      "Sha256": "2d60c20274cd620b1405e5d983ad1140035ff9bea1f2ae870875540848b0f8b5"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_27.bundle",
-      "Sha256": "1c7164997a1029b08bc7f7168978567135a0f9df8e03c37f64f367f98c594c8a"
+      "Sha256": "6b9785ee3f539a890767bcde2e8f1b2c1441eb5721f0a0c261f9481c88250ffe"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_lavachallenge.bundle",
-      "Sha256": "dce2c2007f7c7b30de99e69fdc9fe58530b8b1a174ec3481131f233ddb6f546e"
+      "Sha256": "7ffa925fa4856778860b70c6d566e1102ae782cc1840a0f024085a65a0ab724b"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_umbrella.bundle",
-      "Sha256": "e4e810630a6abd4e8602d18bd573c892dff0ca5cd67c8abf2d3d68f499c71c6d"
+      "Sha256": "07c6e67718d8f941cfed43117fb5cdd6e781c22870593e8e5d3d1db699bc42aa"
     },
     {
       "File": "scenes_scenes_scenes/bone_east_weavehome.bundle",
-      "Sha256": "a022d6ccd02d878c0b4b1acedcf2f7de91110ff2709dbed255592776c4c1bd73"
+      "Sha256": "b7ed51cf9e0208440d18b7e02009b4d99ecacc6d363b763da7d1c2f7703edb0d"
     },
     {
       "File": "scenes_scenes_scenes/bone_steel_servant.bundle",
-      "Sha256": "aac987e93cb5a3e7702d534981a6d43ea1965a145455e8ec420d11bbcbb3fb1c"
+      "Sha256": "b2cc933fd9c04dbaf8cb85d6264dbf3f8893c86951f2184a1ac9948a680c6791"
     },
     {
       "File": "scenes_scenes_scenes/bonegrave.bundle",
-      "Sha256": "0e4f4818cfda8301ff2a6ec39297cac0671534f5be2c59bbfdc12e6bd1a072fe"
+      "Sha256": "d2afb7175aa2b46789973d217d0945f672384471dc111ab84d2c0ea21df4c0c9"
     },
     {
       "File": "scenes_scenes_scenes/bonetown.bundle",
-      "Sha256": "689e55f0400e7fd2dcd03da2d8a1ca6402214833f22fdf51ef02433bcedacd47"
+      "Sha256": "50702024d9c85bc1f24670c419d3972a79383988800cfb1b6a261fa795308004"
     },
     {
       "File": "scenes_scenes_scenes/bonetown_boss.bundle",
-      "Sha256": "a32c5c31904f310d419c81ac6436244dee4c11ae6ef11e50e3830cb24b8ab251"
+      "Sha256": "c35762fcd1efb92245b9c436197b1a14feb0cd5d3e81a469ab440a1c03e18e27"
     },
     {
       "File": "scenes_scenes_scenes/chapel_wanderer.bundle",
-      "Sha256": "e04fd972107e4e4678b8e66eae32b10a29786015f37fc3ee7e257f0e96c8ab8c"
+      "Sha256": "5a6aeec25336c0e4cb8b99e0bfc80d273fbff4e3219b3c132d0379bfa0865a75"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_ending_a.bundle",
-      "Sha256": "5f3be562b2090f9680697f1cd756d2a87e4a406e44a9fb9b20f329aecd024e32"
+      "Sha256": "56c9f1aef982b412a09330a5229cead30ecc717a86165c970efd13a6969c4161"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_ending_b.bundle",
-      "Sha256": "6769cebbf599dccb0ab304e68ae95494d77445099e6fc8d99bab30a1af6d5483"
+      "Sha256": "7db79cefcdb96dd1ab3f02d0c7b18897c3b7687b7ea5d2f2ae6cfc11b75096ce"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_ending_c.bundle",
-      "Sha256": "2c8f82310bf6f6d3054a2dd519940c7cc941af1fe2a645163a48bc933c013bfd"
+      "Sha256": "7919c4b39222d1891743c912ffb79d6a80d99c66e5013f2cc13367dbd7298b8e"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_ending_d.bundle",
-      "Sha256": "7c9ef903a3449a7c18e6a2c7273533ebbab5874687f119368398d530ebad53f2"
+      "Sha256": "e6bc84081f048fe664c44ffbf7d014ab39e3896ae5cc6c2566997787e02eb819"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_ending_e.bundle",
-      "Sha256": "03d01da35fa354585cddea2b56d9014e8a6e9e37d2901e5b458ca2a491be92b8"
+      "Sha256": "0ebe5fad4d91c3e47ad34b0e8308d50e42f332b8870ce8c8ee8bade4c2b985e5"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_mrmushroom.bundle",
-      "Sha256": "05670bc231d0b6743784ef7768bd1124fd887ddcb0e54483c50c6ab48ac8b931"
+      "Sha256": "1ba28da3da934ef8e72c83d23269e09a9dd5acab3a1219dbce80a3ca8e55c02f"
     },
     {
       "File": "scenes_scenes_scenes/cinematic_stag_travel.bundle",
-      "Sha256": "402ca152ac121b73a1dfd7f40a7a46c5a4909204ec788c9c13a7c8659c4e2ee2"
+      "Sha256": "c0b64f8640229e2329ec5fd70bd4b377969f0613a1a9d21c3cf37c11f63111e7"
+    },
+    {
+      "File": "scenes_scenes_scenes/cinematic_submarine_travel.bundle",
+      "Sha256": "71898bb0565bd96f44446fdf0ca9f3f75e6c8aee5e716496c309d4a02c16d824"
     },
     {
       "File": "scenes_scenes_scenes/city_lace_cutscene.bundle",
-      "Sha256": "562083370a97889fde7260e88d488b8a99ce2fc4dab9a7d4de5a47fa4a1cf20c"
+      "Sha256": "2e89561575a155b1a7744c9b2283624a61bfc6c5e6cdd793b5c8080e3f6b1077"
     },
     {
       "File": "scenes_scenes_scenes/clover_01.bundle",
-      "Sha256": "6a3bec40a189cf08d45efc5c9fe5298b401eb182d342b8f3047aa39c1bcbd84d"
+      "Sha256": "a8af98bf90ebb6bd403f4e7837f6c6f790ae01b57c01b49173926c01aaaa6252"
     },
     {
       "File": "scenes_scenes_scenes/clover_01b.bundle",
-      "Sha256": "e306cdbdf830bed127667cdac9d49be42a5d2c64d24e7723582b68437b4b9766"
+      "Sha256": "27b08c018f911af3943084e017bd7a2bf8dcbccde4c264e891bee1fd8c72743a"
     },
     {
       "File": "scenes_scenes_scenes/clover_02c.bundle",
-      "Sha256": "42e93d0b4c71ec5858fc184d9c5a3e1b0b2fbde49806d79831e198c207523712"
+      "Sha256": "570c2abb5af48f4c841a9544089994dcc0782f0e8e2099e226b0434aac487d4e"
     },
     {
       "File": "scenes_scenes_scenes/clover_03.bundle",
-      "Sha256": "7887c8285114411b41b7620e90c25cde52a03c02806b0f61945cd4fa8357416e"
+      "Sha256": "8abee1432d05920186112df8ceb0b82cad05b85700f6106eae1087f16a2d9a0f"
     },
     {
       "File": "scenes_scenes_scenes/clover_04b.bundle",
-      "Sha256": "5df13003fd371b4b3ea7d21c9d0a3d7e8ed3ae70db0b6010702a97a932dffe4c"
+      "Sha256": "7986bbcc3d4206a7b18e8682e0736a25145b53d07afa9e3b17d75a13bcc54359"
     },
     {
       "File": "scenes_scenes_scenes/clover_05c.bundle",
-      "Sha256": "7e8d32af401eb4cfbcd6223573c8d71926541e31e87f293e714e01e811ba2e4c"
+      "Sha256": "d46cafca9f9add2bd4bc6a8085f0913aba237699be643e853ccecaec45f30151"
     },
     {
       "File": "scenes_scenes_scenes/clover_06.bundle",
-      "Sha256": "e0f0f954240593d51602b744685fa84358ab96fb8a57499f5b364644f1ead56d"
+      "Sha256": "bc4fb165d14df70328a4e3825c2dc74bd9634d9267b2c431cdef66e0a41a80bd"
     },
     {
       "File": "scenes_scenes_scenes/clover_10.bundle",
-      "Sha256": "2473d221d96401923c7c1dba9d2b170d8bfb1b50833fc98302f9907d0174df62"
+      "Sha256": "5d5032671f913384d18a452a460bb69d260de673ed77acbc240e3b57adb5fbfb"
     },
     {
       "File": "scenes_scenes_scenes/clover_10_web.bundle",
-      "Sha256": "8aa32e9ebdc8b4b406fb5b86554d0b548349a07f0e67e0b4a63926aade0ea01e"
+      "Sha256": "d2e97ea4171750d67ba6957ff1323def88d1aa3aa8400514736aa09dffd69aba"
     },
     {
       "File": "scenes_scenes_scenes/clover_11.bundle",
-      "Sha256": "c6a4210ae8a8b3311a27b1b3e4dff39a26ae510c6cf45acb9f5c82b81da7141c"
+      "Sha256": "4e8615e45f0aefa53c0bd6cd41edf21d1a3d30f179104be8cb00ddb6138c868e"
     },
     {
       "File": "scenes_scenes_scenes/clover_16.bundle",
-      "Sha256": "af1881492e10d461d746eb9b6da5b01307cb5033ef52cfb0fc9676d969c81a5e"
+      "Sha256": "22d6a64336172169de58e0b0a3b05dbfcf093cfa5923dd86b0e8d2d2ecba71e1"
     },
     {
       "File": "scenes_scenes_scenes/clover_18.bundle",
-      "Sha256": "d22e286ae1544cbea85ca4ef3a90100b89b05347f1ad672191209d040ffdeb47"
+      "Sha256": "c5303b2759fc9669bde993a8b1b1632927533f0b125e4a96a736a62b9739011b"
     },
     {
       "File": "scenes_scenes_scenes/clover_19.bundle",
-      "Sha256": "fab6bb8b80d2dbb6fa3a4c1c6763804b8dc94a827ab02c6500cf9fd670766cda"
+      "Sha256": "b0be579f688346c5b25e0d322df6a3c312953497fe3d75b97c29c03dc8b9cd81"
     },
     {
       "File": "scenes_scenes_scenes/clover_20.bundle",
-      "Sha256": "55362252c3c3732bff0d3e91b4db2f10eabdfbd9493fc2d5fae706866afd0330"
+      "Sha256": "4338782c8b3f47490dcf2a167da121dff5cf227f73aa64bf4187e557aade0b74"
     },
     {
       "File": "scenes_scenes_scenes/clover_21.bundle",
-      "Sha256": "0d49188ef9529bcd6b61008083fc96d5d029da85564d2abbed9bc07cdc92fca7"
+      "Sha256": "e6f109a819f2f21afed00ee3133247646acae6059db1ba47c589dfc991113da1"
     },
     {
       "File": "scenes_scenes_scenes/cog_04.bundle",
-      "Sha256": "219fd8061cde1d706b8548265b079a6e7a0fb5e48c38d20cf20859e0aba496f6"
+      "Sha256": "f4538eb931294dcd96ef800f8f37ffccc8d20e0f3c0a1973768da20dabb5ce09"
     },
     {
       "File": "scenes_scenes_scenes/cog_05.bundle",
-      "Sha256": "e5e3c191bf87caea771f122a9a54b2ec60dd606d4205e9e10be0e3f8668db77b"
+      "Sha256": "a5a77a6448f30a9901de36765b6d7d457e6e178ef4f13d5c5d47c81549bd2f18"
     },
     {
       "File": "scenes_scenes_scenes/cog_06.bundle",
-      "Sha256": "264c2fea0b8409c12b55594b51aea621be06e007bad490a67d423bd57c3e9543"
+      "Sha256": "88e360f91afb8fec79b3ac00f7d14afff3bd4a4d268b03bf5a92b0b9da8a75d6"
     },
     {
       "File": "scenes_scenes_scenes/cog_07.bundle",
-      "Sha256": "cc60355eba4f2aba0c74256232f6ce9364a4c199463eeb4ba55455d6a540c37a"
+      "Sha256": "f559d9b57b3708fa3731632058ce404e16d08295258c3fedeb2020173778194e"
     },
     {
       "File": "scenes_scenes_scenes/cog_08.bundle",
-      "Sha256": "ec8a20f5177fbc6d3959178b545b63eed41c65fa473359b2d0df9a5345c25a0f"
+      "Sha256": "636750f3520b790070071d8f6e093f84eee83d74fa66b5954584c3f187a1692d"
     },
     {
       "File": "scenes_scenes_scenes/cog_09.bundle",
-      "Sha256": "f8a3d74cec34eb24511de9ac79642511eb717323731e660f55a2e86d8a0da814"
+      "Sha256": "547b140432f147956415e5efb56aca77d29fd1b3335abab3b4736b2d9628c5ad"
     },
     {
       "File": "scenes_scenes_scenes/cog_09_destroyed.bundle",
-      "Sha256": "729009952be071a6b10f4e9dea4462acafc2dd20061eb44c0362f59c455f44da"
+      "Sha256": "69ec044a537b37f8197454388ece944b9abbcf4b6194a08d7fb5413ef44bd155"
     },
     {
       "File": "scenes_scenes_scenes/cog_10.bundle",
-      "Sha256": "983398ce96d821ad9c42bf010b49d878b3325eb2596c69a205f6b00d27a23054"
+      "Sha256": "11a61a26c589cc0bdac671a594a5b0a2986176ac243a2799d115dd22df574ea5"
     },
     {
       "File": "scenes_scenes_scenes/cog_10_destroyed.bundle",
-      "Sha256": "1eba1d7124fe755da9d61b153911f596f7ce384573e7b4bcbaeb2f3256735d44"
+      "Sha256": "25b1b8849372b09942dc45ab711244f4e548e6a26748903a8f8d4b3fc4eb8934"
     },
     {
       "File": "scenes_scenes_scenes/cog_bench.bundle",
-      "Sha256": "baa12360ad5daf369e026caeed4d0204fe2b6bea43df9c3bfb785e970c40a20d"
+      "Sha256": "1b79af21b6e4de9e8c8718df41093ac2604bb70fb8efa96f880c85a052b7baed"
     },
     {
       "File": "scenes_scenes_scenes/cog_dancers.bundle",
-      "Sha256": "aea22a2f51c3934b9237b2e432df17358d5fd80a135c8f670c151544023be6b8"
+      "Sha256": "5539ec8fc37a1c205a09af60f04200f92aca06800ddd16be3d67195686dfa6b7"
     },
     {
       "File": "scenes_scenes_scenes/cog_dancers_boss.bundle",
-      "Sha256": "747fa4fdfa64709ceddf951b074a373d58b8f81bf4e7d6fc4dca042d4405cf2c"
+      "Sha256": "5a91c84e1c2b201a2acad8043a81a3e01a7ee00cedc16fcc962fe1298c873818"
     },
     {
       "File": "scenes_scenes_scenes/cog_pass.bundle",
-      "Sha256": "4cfcf2851ab55670079b9b4feeb42a8b949da2d02365c4ad2239a0924d1fb73e"
+      "Sha256": "72895ab8bb16d69cc2564a74f40919a4209bb381aca9a1cfd4ed6c9d271c43d0"
     },
     {
       "File": "scenes_scenes_scenes/coral_02.bundle",
-      "Sha256": "4b660730702645da866cea3be421e077324437c30b5b6771963bfba2201d96ac"
+      "Sha256": "7165a499d43a62243e4d1d19875ab2de1c9b52648513cf61cfcc4f3259127e27"
     },
     {
       "File": "scenes_scenes_scenes/coral_03.bundle",
-      "Sha256": "927a2007caa5bf59a4e012b9b5cfef1caba8f5e6b5abd84f969b372ceab3ae21"
+      "Sha256": "f3d6bb3d76473f9a144d15bd156c6b355cb581b830b8605fdc4c9ba803721212"
     },
     {
       "File": "scenes_scenes_scenes/coral_10.bundle",
-      "Sha256": "ee7cae00e49499d7bb6f889d26afe0dc4c5349a933af6d323a8c8c875d290721"
+      "Sha256": "bb037a13e1ebd078f8d60b1f9abf1239a5efa95e647a1207ee90df43ecc69fd2"
     },
     {
       "File": "scenes_scenes_scenes/coral_11.bundle",
-      "Sha256": "c8ae2b1b4a1776257c34c7e6998e0390f12d8ddb2cbb32fd6f65a838e30eae63"
+      "Sha256": "a4c057c14235bd220ee17e1fe3b0b6ff6e486ce34d484bfdafabb57e89f58175"
     },
     {
       "File": "scenes_scenes_scenes/coral_11b.bundle",
-      "Sha256": "728752aa03f1e8b84c78bf8dfb7b881b44bd22bcdfd959ddde12ee0725199765"
+      "Sha256": "f2cd6d4296ceb874d904c885614c9e21210a0fb5597877c4fff83d7de824c740"
     },
     {
       "File": "scenes_scenes_scenes/coral_12.bundle",
-      "Sha256": "e4f853dd0982d544986461814aac890a4124a9c6a41ad4310ef7a7aa527535f4"
+      "Sha256": "d65ba635d881e94d760ff82dd7558d03ac87df7713043f6f89f1dddebfdd2d82"
     },
     {
       "File": "scenes_scenes_scenes/coral_19.bundle",
-      "Sha256": "e82a26c964d1221c2a376f452ce0ed6dbff368d1d6c1b52d97f010c4b025424a"
+      "Sha256": "e58b8f96fe86202634b94e1c1a19efdad6f98ac19c355c53929d8316fce9f5b5"
     },
     {
       "File": "scenes_scenes_scenes/coral_19b.bundle",
-      "Sha256": "c4a269033231c16f7d9a02983a4609dc924383feeb54e10a47fd3bf1b01e8767"
+      "Sha256": "7dad70c52ab3b3eab55177efc6a3b48ee46718c7f797238f45ccb41f500e2022"
     },
     {
       "File": "scenes_scenes_scenes/coral_23.bundle",
-      "Sha256": "14a36acac926cce23f7a3995e2fab3b365e1903817cee60a4b99e6ee4c98119d"
+      "Sha256": "060a411287dc456e9b9eada3d2d64aab529730d60f3fe1eaf1b3eb0efe4d04b9"
     },
     {
       "File": "scenes_scenes_scenes/coral_24.bundle",
-      "Sha256": "88faf1235ff8ec19cf564186f61531245933b07843d0d0e66f3419fc2b6aa3a9"
+      "Sha256": "53b158b83e2bd7c93b41f3a5628838ce57350144893b66a35e99726acf2f3e7d"
     },
     {
       "File": "scenes_scenes_scenes/coral_25.bundle",
-      "Sha256": "f71f7ea4eb77821461999dabaf88be88595ff7492935d2fd7b60643b72d98c6a"
+      "Sha256": "01097b42502b84ef21f3710faa7ab31f71467f4aacf1398b590b21c884dfe919"
     },
     {
       "File": "scenes_scenes_scenes/coral_26.bundle",
-      "Sha256": "ba6deba429b554046d2dc4ea4ef90e153e238ec453ea212fbf878fc417e47271"
+      "Sha256": "772566d4d79c12d51a8456479ffd75b6234fdb6090cb0faa3a6c47e9c90cb42d"
     },
     {
       "File": "scenes_scenes_scenes/coral_27.bundle",
-      "Sha256": "35332d6c40f55af489d5952fdeba60735ddbbcebd98d775e031a0d32d6a40d17"
+      "Sha256": "fed3f200c01a40e67c8d473770a23568bf889873c7599b7a09238412b9458c35"
     },
     {
       "File": "scenes_scenes_scenes/coral_28.bundle",
-      "Sha256": "c8b80aa7910a19fe46acbb5b65fc1be89d42c4d11e352e2b7434b720e1d1cc42"
+      "Sha256": "0034489422aaf0b402a9cb3b1b0779fc94b0b527ab33244641aa21d5a3201885"
     },
     {
       "File": "scenes_scenes_scenes/coral_29.bundle",
-      "Sha256": "a7cce3df0b67ee7f1fa4dfd5c56dc443ae3e6e3f9c4494e5a7267a4ea6455bc0"
+      "Sha256": "0f94578e7934c8ce779c37695b7c67665a5fc7783927bbaebcd1c234e97aa24f"
     },
     {
       "File": "scenes_scenes_scenes/coral_32.bundle",
-      "Sha256": "7e45b6c07e939a92f25b057a61305ccecf873e42ee57e1880c768d3eec1af402"
+      "Sha256": "764e3d32c10591a96ebdb002602c25a6acc22ce3406c9e4b84e80d93af9c9cda"
     },
     {
       "File": "scenes_scenes_scenes/coral_33.bundle",
-      "Sha256": "86b84a46800e40492d654066393e56e31a8b58ef7335227c04fb24903dabc770"
+      "Sha256": "d9e4f53668ac076a191d0e02d62e663f140e00e76a214396b41e9efa5bed1bb8"
     },
     {
       "File": "scenes_scenes_scenes/coral_34.bundle",
-      "Sha256": "5531716b9ba99c67b7dc995f987fc81b7812e1bb42ea0ea61bcbe915b1a8ed22"
+      "Sha256": "3dc525f77bf58de88daede8f5e7acf05fcea4eea5ffdd77ae1c3059ae4ef8b24"
     },
     {
       "File": "scenes_scenes_scenes/coral_35.bundle",
-      "Sha256": "4764ea3cff495530b95450bf24de32f5dcf34874b27fe07cf37e068f02878233"
+      "Sha256": "4c38902e2ddfdfface2f0c4dd34604467a9c59e819e29dc51dc024278c97725c"
     },
     {
       "File": "scenes_scenes_scenes/coral_35b.bundle",
-      "Sha256": "1111a6dcacf5a37b0e0cb993f2877f266edf8486b77751899aee9ad502f2b4c4"
+      "Sha256": "cbe23cd609fe6dc6517115156bfe7e79369621e8e1034bfdcfd9c30ddabe7d99"
     },
     {
       "File": "scenes_scenes_scenes/coral_36.bundle",
-      "Sha256": "7a4085f8737106e1c9f99675cf59dd2867d24223f87f88e0680e7ca3206582ab"
+      "Sha256": "a6d086454ee310d95ab30d7be7e8e58bfc9bcc44eb69fe41ffcd1a03b7417559"
     },
     {
       "File": "scenes_scenes_scenes/coral_37.bundle",
-      "Sha256": "3e5c1833b1650cfb1e230fa2a47b184685620bab770bdc8ade16721fc2e6a412"
+      "Sha256": "a8e0e7147cb647c7852a9b0b84349e7a5d3899cff087131c28755c6b37e8f51b"
     },
     {
       "File": "scenes_scenes_scenes/coral_38.bundle",
-      "Sha256": "cc3d609f34ea5ae0f62e024639f909616346b712df9aa5f902b7ad767738073c"
+      "Sha256": "fb822134181ee1a89565215016f39fc25f6a37acb56ae60424a8da71df82d102"
     },
     {
       "File": "scenes_scenes_scenes/coral_39.bundle",
-      "Sha256": "8c74c083d41f12fb099c76c16c52e5f061a72f14dab634a78b242a187b2ad24d"
+      "Sha256": "f4b9e786e377a6e0a797f5b60a780301032d8ce5c8336828a16a25642b33efca"
     },
     {
       "File": "scenes_scenes_scenes/coral_40.bundle",
-      "Sha256": "fb56ba4c5cb2f9be8b4eac0e39ccc97e32c8aff1600906119603cb26c722a86c"
+      "Sha256": "6a36965073e4fe47dd6d8bc59b0333605ea20144e5c964bc6498346fd48e3ee2"
     },
     {
       "File": "scenes_scenes_scenes/coral_41.bundle",
-      "Sha256": "da27b58ccb211434031388f406157016e3cd741cc5215313a28bf97adbdbd907"
+      "Sha256": "551899425239ff099f232fc1735b97424ecd5417dbc4c7b71e5289196f68bf57"
     },
     {
       "File": "scenes_scenes_scenes/coral_42.bundle",
-      "Sha256": "22d56ed476f5b330a9425f65c9bfddb6a04a1317950a7abe460fe36b167b3855"
+      "Sha256": "8ce49570bc88be1e7746eb2553817f917ef36493119dde79877a8a80e23dd928"
     },
     {
       "File": "scenes_scenes_scenes/coral_43.bundle",
-      "Sha256": "c51ae9c7f4661dde24e3738f675cb98ef10c5b60d39f9a3610562089263167c7"
+      "Sha256": "f699774acee363e8ba7f56ab19b200c7b1646652472af400bea780af528037e1"
     },
     {
       "File": "scenes_scenes_scenes/coral_44.bundle",
-      "Sha256": "9982551c7cb6b6c3cd21ed2e54524bdcc1d9347836e41d386b3d1e0023fca48a"
+      "Sha256": "82b804680a97735003c0ae2f8314e2fe291ca9a5d0ad5e6ba413fe124e087c48"
     },
     {
       "File": "scenes_scenes_scenes/coral_judge_arena.bundle",
-      "Sha256": "11ca8effde8301745c8f32d901f6bc7c79cecd706d5047146b7f70cfe7469217"
+      "Sha256": "bf102f921b2a8a3d87fd2277057f0bf73343727df45c47300d037515ba37f490"
     },
     {
       "File": "scenes_scenes_scenes/coral_tower_01.bundle",
-      "Sha256": "0f331b4b06c06a966b82b880c044fb9632e8ab22a3bd5a1b26a026572b9af02d"
+      "Sha256": "eeafc47e231c8c2c7be3cc808e25cabc71d6cdfbf2a2e75e8daf184dda144ce0"
     },
     {
       "File": "scenes_scenes_scenes/cradle_01.bundle",
-      "Sha256": "e862cec393ea21d4f7a7fdf601c0d913e9a52ee48631d04af623d984ab1ab2d1"
+      "Sha256": "5c463c6a4ef9e3bfbefd0e57077c2e331addccdbc4fd68b72f7bd8c53671f334"
     },
     {
       "File": "scenes_scenes_scenes/cradle_01_destroyed.bundle",
-      "Sha256": "7290d098b86e4db69e9aebafddece8d7d2ba5d565831d62bce9d1a4b99a92a2e"
+      "Sha256": "1e352100b64b5f50c11f6a15630dd11cedcb3e1b557e2dee264967766e0a1e21"
     },
     {
       "File": "scenes_scenes_scenes/cradle_02.bundle",
-      "Sha256": "8b74a4b5b292aa59e9be30cbf096ff6eefe1d0039e50f2bdaa6ea46caf7b9d11"
+      "Sha256": "652d391e55908d06e24368dec4bdb9aff95d76c450884693e01b3a253ecc21a6"
     },
     {
       "File": "scenes_scenes_scenes/cradle_02b.bundle",
-      "Sha256": "9fd7478968b3e56fe33d3b6f25d12d5d3c6dc17b92be5d2aa617d846a2911c0c"
+      "Sha256": "cb76d1e39a3f6b3013e2600f9e5b867985af7922275f95dc9caec0f9254b1055"
     },
     {
       "File": "scenes_scenes_scenes/cradle_03.bundle",
-      "Sha256": "8431d7f0cc7275ceffed7d8af4cad216948ded98093f922e66c8c2933dba84d8"
+      "Sha256": "f76f8a203f45e67cd119cd173664596541b9a6da38f8dd12f6f047a923fc1a67"
     },
     {
       "File": "scenes_scenes_scenes/cradle_03_destroyed.bundle",
-      "Sha256": "ce9f638569365fde99f25c8682e182bc9c51f2dcd26c143ca796ef36dd0f6ab9"
+      "Sha256": "3a1fbee6ef2772fd70e4f04eb0bd235b6db0122bf19a904d54c855354098bfc0"
     },
     {
       "File": "scenes_scenes_scenes/cradle_destroyed_challenge_01.bundle",
-      "Sha256": "e166b214a6fd1ef4cb0942866a19b7e949acfe557cb3ec43b110feff33bd2e51"
+      "Sha256": "33354c16d5835a3051559cafe05f7b1caaf59bacfb9df27e424075f207328a4a"
     },
     {
       "File": "scenes_scenes_scenes/cradle_destroyed_challenge_02.bundle",
-      "Sha256": "9c61c0dfaa96198556721a5898381eb850ef90bfbcc1426a834e3fe62d6f06fb"
+      "Sha256": "159f12aa6b6bd9b8982ee6325ba256ecb864842ed550b5b783c2025065918ac2"
     },
     {
       "File": "scenes_scenes_scenes/cradle_destroyed_challenge_bench.bundle",
-      "Sha256": "0e9f53aa9a55593e4e82d9985f8f028b7b5632b566c1d7ccab7ca6896ea1afc5"
+      "Sha256": "099dc3a3c8abef6b2056c073b85b29440bde1467567c1d49f41f1dbe78e63146"
     },
     {
       "File": "scenes_scenes_scenes/crawl_01.bundle",
-      "Sha256": "8d6434f103e27a1d92124777c9e0f3815522d958bba43fa220a3727cd1768520"
+      "Sha256": "dff8906890322620bd61c1ba633bbe5db4f87564d2d497953027411c124a35f4"
     },
     {
       "File": "scenes_scenes_scenes/crawl_02.bundle",
-      "Sha256": "a5ba12667479df4376534b7ec9cc6b71c1c6aee3e18cd1d4f25e3fe236d19354"
+      "Sha256": "fd125d40406d569cc0a9a092c5a5859f0ee0c78b40c33b0a89184f7926f24bb1"
     },
     {
       "File": "scenes_scenes_scenes/crawl_03.bundle",
-      "Sha256": "9efa886d340e69cd68521334ef3734b985f87945b29cd8800392edd663f332c6"
+      "Sha256": "1488fb98c468cb81bc27f01db480e7496724858730e62676fdfdd27738bdf9ff"
     },
     {
       "File": "scenes_scenes_scenes/crawl_03b.bundle",
-      "Sha256": "642c02573a8823ef51d480665e9841bf20f404996e6434ac4a6be176a7d4c535"
+      "Sha256": "e92ef0b80dfdedd48c6a67e670e572572af0ceb14602efa6848aeea33f9cc98d"
     },
     {
       "File": "scenes_scenes_scenes/crawl_04.bundle",
-      "Sha256": "1611065befaae9a6801c232af9e8a0485a7990cb85a048be4331b5c913943a76"
+      "Sha256": "0f72879ba03952bdfb326ebb76c8f94c65ca6f8b3b069d52d0fcde6ebd2acdd7"
     },
     {
       "File": "scenes_scenes_scenes/crawl_05.bundle",
-      "Sha256": "b2db8e4fc0aec3237b15913427dfbbb368f35822a88bfa2dfd4f044b406604bf"
+      "Sha256": "a92445f3091edbddb8e8e89ff3b51354579f658aeb0ce668cf278db1de72cce9"
     },
     {
       "File": "scenes_scenes_scenes/crawl_06.bundle",
-      "Sha256": "8e0cdf4dd34446cab155342b8ef69911e3fd8e12900b67c5f8c4b94e286eba18"
+      "Sha256": "4fd5a3e30eaf8bdd5291fe698b04b5fe323d96fca81f74bc92e33720c5fe1b73"
     },
     {
       "File": "scenes_scenes_scenes/crawl_07.bundle",
-      "Sha256": "58eed9aeaa629ea35dd93fe2c965e36885e21d17d3bc62f831914db64e87c498"
+      "Sha256": "46b1d3d5acabe03446b06a51daafa6c2f9fc9e57942b668800173de74382b93f"
     },
     {
       "File": "scenes_scenes_scenes/crawl_08.bundle",
-      "Sha256": "4a8262aa9a20597bc5f886517c19944b1a57ed73eb1b00ae25445a7b576b88e7"
+      "Sha256": "1583fc0333588657ee532de05e2684056cf4972577f96e4470e8426a6285f085"
     },
     {
       "File": "scenes_scenes_scenes/crawl_09.bundle",
-      "Sha256": "8838bc2edcb94badd5c1f3eee959f82c1c0ac171f2b2ce7dd382e3a283cf0389"
+      "Sha256": "076d5169e69bcbbad973fec17c1f4e4010c56034cc0a7a6d7ba40de1e487af07"
     },
     {
       "File": "scenes_scenes_scenes/crawl_10.bundle",
-      "Sha256": "2868f4c00f76f5c5b63b2b0b1bc3351b8a39d6855c93d596e62f7609397ac9d1"
+      "Sha256": "a46556cae733a7d6105cffd6ac40628b29cfc40b8c1d5b1e5e6cdeeb2ca835e9"
     },
     {
       "File": "scenes_scenes_scenes/demoend.bundle",
-      "Sha256": "177dfa995ea0787c7591f0d83323ee6fc25e3c0b7f00e928310d3d3ddad373f3"
+      "Sha256": "daac416dd32704af3361ed7858c000657ac7aa0cc46532e05b2d0942f7090ca1"
     },
     {
       "File": "scenes_scenes_scenes/demostart.bundle",
-      "Sha256": "e71084c247d8f6e6e4ebdf6c0f480e5f2e50bfd2547b49cf97882b0ead768c53"
+      "Sha256": "0a8521c0108e8785149b15fa8989e329bdc4a937407d7b24c76e6f030dae7cd1"
     },
     {
       "File": "scenes_scenes_scenes/dock_01.bundle",
-      "Sha256": "72c9501de8a5a2d9dd70052a293779afb16106b26694c8bebf73359ab3a55a20"
+      "Sha256": "499bc512d7b9612b77c6a0b8a0f17d676912ed10ea399453c653abfe935a6c7a"
     },
     {
       "File": "scenes_scenes_scenes/dock_02.bundle",
-      "Sha256": "47e58b1b7ea0cc05d80974a57faef46d09d4d410b8fa336649c87e9c37c80daf"
+      "Sha256": "de873c99669a2ae9f5d737071028bef3afd6bd0eaa11c41272df0b8e63358177"
     },
     {
       "File": "scenes_scenes_scenes/dock_02b.bundle",
-      "Sha256": "54bc0c386e8eb77bd9b6f72b61e8d37e14a5198a3aaa5f03ac7418e8ad4b4e5c"
+      "Sha256": "290c220acdf707a6ff1fedc2c99ebdb8a8f842e4537b2e68a6e7cb3a3cbfd27d"
     },
     {
       "File": "scenes_scenes_scenes/dock_03.bundle",
-      "Sha256": "1daeca6ee2187add6e558be27983e3f9bd2ab54e2757ec7164336f4573f2a514"
+      "Sha256": "bacdd8305fef1e99c5a4f9826d5b76671d9901882fcd0a3e550e1f9085c76305"
     },
     {
       "File": "scenes_scenes_scenes/dock_03b.bundle",
-      "Sha256": "ddf37c08654925bbb13b89f457a7d30b18783c18b31b0387b31e68bab6a76dc8"
+      "Sha256": "37984a4121522432595a27feb3f74101ac3c011807366ffb40c0c1cf21e1bd85"
     },
     {
       "File": "scenes_scenes_scenes/dock_03c.bundle",
-      "Sha256": "1ed94037f581ba258c026736a3659d7450278520e6635dcc7b4ccd0380279de3"
+      "Sha256": "eb30dcbdfb428d5059d503aa56fdfaa1b6a2113adc076eb749abda1f276402ab"
     },
     {
       "File": "scenes_scenes_scenes/dock_03d.bundle",
-      "Sha256": "69d6cc91c86afbbe095b830d2ea556e07d693f8ff9ed085cd39afd18d41ae88f"
+      "Sha256": "5b13bcc2d1f06fb0017b224ddf5ad276499990102c35b56f774e6f0e1a4a8d2c"
     },
     {
       "File": "scenes_scenes_scenes/dock_04.bundle",
-      "Sha256": "be2dcb2a5e0dcf606cebf1641f2edd11c2dfa8d9614109d5a3abc0f62bfa7ce9"
+      "Sha256": "b2d0970b1a0fb54bb166f8a309f6ea8e988dac8da6aba8795aaa54aee8a15821"
     },
     {
       "File": "scenes_scenes_scenes/dock_05.bundle",
-      "Sha256": "02f7404a8f2b69f44157cc245ab6a71e3d3773a04dbe941606f422bfb640bd83"
+      "Sha256": "670965d72e7f07cd2e7625fab35ac56bba8175636884b98e0589b0a8592a513d"
     },
     {
       "File": "scenes_scenes_scenes/dock_06_church.bundle",
-      "Sha256": "cd3b2893d10d0097c993c01731e9c7d94925a3f739063855d025dd21f4d3e6f2"
+      "Sha256": "fe72cb699c3ffd5834459d9c5267da9927fdb52d27a84205523c28b7d6fc81a5"
     },
     {
       "File": "scenes_scenes_scenes/dock_08.bundle",
-      "Sha256": "fca4dc662ed28f8304365de93e12f0f05bf43075435a707ba3a8f1d9ce3868c7"
+      "Sha256": "72261ed5d2d267f255fc1a69b02e5a3c6944ce94f0a69b0ca564fd6d4e46333a"
     },
     {
       "File": "scenes_scenes_scenes/dock_09.bundle",
-      "Sha256": "bfe6fe866f7475bd27cf8ef29fa4e4a7cc0cf02e03bc6a4fcdefd77467fafa30"
+      "Sha256": "b9c8186746502033cc9e9d6b2e8ff742a888299f1a7f324b90ba6a0132bbf13c"
     },
     {
       "File": "scenes_scenes_scenes/dock_10.bundle",
-      "Sha256": "1ce4beddf714f33d19a34359b3f1d3de38cdef72e696cfb87a2e5e158fc3ff48"
+      "Sha256": "1466b48f3290e2b4430852b5425c1207e4c4a30c513fdbdc48f33a4b2df85fd3"
     },
     {
       "File": "scenes_scenes_scenes/dock_11.bundle",
-      "Sha256": "6f8bf7da1243e1b919d31cb088ae9a664f8ef3eabc81c7a66c5360e67ac31623"
+      "Sha256": "0742472271d9304bf2da09cc6e53b7b4ca095e2d1cf0384f1496fdcf514646f6"
     },
     {
       "File": "scenes_scenes_scenes/dock_12.bundle",
-      "Sha256": "ec213d3d670fbdeb4b7178816da58cde76c7bd483aad05b65e397956720fcbc9"
+      "Sha256": "ae07c4cf0e66dba81781edcf17eb71b27ee88f7f6f37b209976fa6460ff80cf6"
     },
     {
       "File": "scenes_scenes_scenes/dock_13.bundle",
-      "Sha256": "83a3b5fb7b541b35b8eed54a427973f633ddf2f2c3fd833650d61cd226845522"
+      "Sha256": "b481439d85895514f713600feb5aff82c70b00b0cfbc6f6798e42b322f21ef6b"
     },
     {
       "File": "scenes_scenes_scenes/dock_14.bundle",
-      "Sha256": "007ea8e7c63cb70b5efce7b7082912af73bdf1c5d5d4390bb2b036c226f8b86e"
+      "Sha256": "ec51c24d99f725da1b5ff0d06af14834af8179a9f6edbeeaade7c7b6254340ab"
     },
     {
       "File": "scenes_scenes_scenes/dock_15.bundle",
-      "Sha256": "cd2f17db1750495c29e415b57103fe27515dd08ecbd955b1121a1453b6701446"
+      "Sha256": "f9e55e7808346ca6a01eb38816cc940427e2e78479db33dc14d1f1f916226601"
     },
     {
       "File": "scenes_scenes_scenes/dock_16.bundle",
-      "Sha256": "54ff74d989d7eb3bcd6b81fa04f4937f76a9842811b61b73f2b3b8e8bb46f38c"
+      "Sha256": "6b372287c71cb68c01d68265cdb411865a7742879b027833b32ce493f100a6b0"
     },
     {
       "File": "scenes_scenes_scenes/dust_01.bundle",
-      "Sha256": "7d9dc2bb0ea51a16b3ee8b371f3c48022946e3004bfcf1a9e7a59293dfefa635"
+      "Sha256": "f9edabb395ea82ead9a33784f0b255542998b3e7c483becff8cc465ddee0308f"
     },
     {
       "File": "scenes_scenes_scenes/dust_02.bundle",
-      "Sha256": "f789d680c26249a8a2c45b8efebadc22ffbac5ddd9fa2b7d08696da5fb44a0c3"
+      "Sha256": "12c44ddcd5b385c8171abedbc4d9542c73134405f8e00cfced07857c18449f54"
     },
     {
       "File": "scenes_scenes_scenes/dust_03.bundle",
-      "Sha256": "406eb1bfe3dc2cae4751a9f52a65299f7fae4515b951de47e82eb1c7646372f9"
+      "Sha256": "b53fc518ec0a80282143daa88f3cca9fa42563113962c9250dc8ca6016d19e05"
     },
     {
       "File": "scenes_scenes_scenes/dust_04.bundle",
-      "Sha256": "96eceece74e605f9a4f56118afa08992cd96d3a4d43ce0d4b5c54be9df81aa77"
+      "Sha256": "8bc270b49b87b1d328ccb23ec88c64f6b55e1c708f1e80ff99c345ca3d25740c"
     },
     {
       "File": "scenes_scenes_scenes/dust_05.bundle",
-      "Sha256": "2aca0b3c1912527e5bb256da36d4b176c01835acb8c8d897ab52ed0509600ede"
+      "Sha256": "f3945fb8ef5639b811fae33b4ea52c6b3f76e203e748803ab55cbb5874ab724b"
     },
     {
       "File": "scenes_scenes_scenes/dust_06.bundle",
-      "Sha256": "838831d8e7cb9c58c244b53e9413e23e83782dab5b47b3a8a9eddc8a8da72d36"
+      "Sha256": "dc70a78fea41f4c6cb7ce1b62f200c16f936834e2e5adeb801c87cd83c3ed1ba"
     },
     {
       "File": "scenes_scenes_scenes/dust_09.bundle",
-      "Sha256": "3d4358d07dc35d233b6865605c456f0703a87615600dc361541693e5b1426d6f"
+      "Sha256": "1b1115852f05313f133d704246cdd2dfaa096cea84d0d960f20c9d715e147cab"
     },
     {
       "File": "scenes_scenes_scenes/dust_10.bundle",
-      "Sha256": "7fbd3af3e01f12ef2753fbfa4eaed531a2fb6b2675c1c5bcff1b660d3e7f087b"
+      "Sha256": "be393631daddead85eac1a0330f3871b5974df8bf0275908e0aca84eb1d313da"
     },
     {
       "File": "scenes_scenes_scenes/dust_11.bundle",
-      "Sha256": "8b9a158f34627166f9c072873dcbb94bee6688c59a12cb6bfe08742bae598562"
+      "Sha256": "b017d1b78525757bbbf84982a63e54356a87009a6f72c528f70cc78e331680b0"
     },
     {
       "File": "scenes_scenes_scenes/dust_12.bundle",
-      "Sha256": "4384be06144e827cd5252b388c343d00d2a4526f71d880129106c1b7d45cb7e8"
+      "Sha256": "936a5d42d12eb7e11dda25821ab46c9909ac26fab0d25e8d1730d041e6e8986b"
     },
     {
       "File": "scenes_scenes_scenes/dust_barb.bundle",
-      "Sha256": "b4abb308c352f0cf08f729eac865a06c565c094a7c8d165e55ae2a2ecfd9aaa0"
+      "Sha256": "bf46b68b508870ea9032235979bb1d2df07297df6a4f360f72d42c5a89f44274"
     },
     {
       "File": "scenes_scenes_scenes/dust_chef.bundle",
-      "Sha256": "101dabcd8f8b4463e0e40a14b04b419c6a3799756c6238ae0fe51554bc2b267a"
+      "Sha256": "4a091919dc56dd02eb632816f2d3321ee6435040becb261769048a415bfd142d"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_01.bundle",
-      "Sha256": "33919301576fd566699a718d081081a9d92775917bd9d5e9349b092375bd4e91"
+      "Sha256": "6eedad97eb15ad9163c627fc7545deee985e3a6127c46c4bac6f296e21439d8f"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_02.bundle",
-      "Sha256": "371d0cd8769496156921ad5ad8afff63d53bd04f62f81494c0b61fbfe00243eb"
+      "Sha256": "c8649e83840c1bcd3220b9dc58685524630be42647a34ee5ef219d31a46c8bad"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_03.bundle",
-      "Sha256": "0cce3930d8ea718919600529d56b4ae131333703d54506ccfcf1aa60bdd80752"
+      "Sha256": "6a9feca5805676203debd5b061f865bcb90fe00a4861602a1118ef55b6fbe973"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_04.bundle",
-      "Sha256": "91067700692a75f78e0a8fb499407b7dfc71f1c42c8a0b91c6639929a28d2a5e"
+      "Sha256": "b253f6fc29028828a75e2dc43786f27ec17e2d80ca32140a97a05fa2152a112b"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_05.bundle",
-      "Sha256": "797508d0f0dcf53be0177af08d0771e68b0c047a8b3e07099148e2ad17480d81"
+      "Sha256": "bb7241f5145fd5aa5b9b4456695000e85f3bbabca1f36b28b508dfbe2b3fa066"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_06.bundle",
-      "Sha256": "42ac99a54259eabe441653637fb5e79b42ebfe952757a6e62fac975953e45abd"
+      "Sha256": "d51965924d6521906469acb14876ce8b48a27f3301e5650535cced6ea1a675e0"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_07.bundle",
-      "Sha256": "17b1bfe0618762c2774f29b7100fdf5b6982f81d770d646d4da2bcff8bf74706"
+      "Sha256": "a1a26ed26229d12a546e32a564ee36c80545ba6643d62a25b6f7c33656d413e8"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_08.bundle",
-      "Sha256": "767c4c4b1edc53db878ccdee413992c9c5ad0d0bd8fd3d351f0c00a47554b912"
+      "Sha256": "d69d3df9036892052ec48abe735266f7afbef7e2088c3914bf8f018ebb2a8716"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_08_completed.bundle",
-      "Sha256": "6b789bd536c964063c184ecb57a8ceaf5f58581618705ba413a5a2cacb04e035"
+      "Sha256": "620d6de0718cd5a60fca6a9201cf1ad2f6724d667e2719d62a37d35e07f6cbdd"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_09_entrance.bundle",
-      "Sha256": "ca6ce7c11eb9b85463837fbc0f02c9947fa3624949262e2809e59025aadfb930"
+      "Sha256": "e0c6f76544d181fa2b60834db77518699b27fe028090ce15d0149e7825dccf71"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_crossing.bundle",
-      "Sha256": "2a2ed93f8c41bea4810c5c962c1f426bf8604eb59435a41ef36b7b8f72f99cea"
+      "Sha256": "fb913ae01572c5a8681c257377254b281ccc2e3b92214d2a8a298fc1120ee970"
     },
     {
       "File": "scenes_scenes_scenes/dust_maze_last_hall.bundle",
-      "Sha256": "0fec73099f45b6a5521d45f8f7966be7337713d19cebab9627cf8579a711e7a5"
+      "Sha256": "a76160bf6be759ee41ed1fdf03b6dbd6cc86dca4ba893406bfd97be9474b6f9a"
     },
     {
       "File": "scenes_scenes_scenes/dust_shack.bundle",
-      "Sha256": "91d733f46fff35302de62e0401099dcc2a6544cdeece5243be0236f082e3a596"
+      "Sha256": "ddc827f65ab45ea895d98bc736edb6e414014ea7da865deb4964179b46d2df10"
     },
     {
       "File": "scenes_scenes_scenes/end_credits.bundle",
-      "Sha256": "303a41f8aaf96655d9d01a7e7aaead72613b2f7a47383003abe695d68ff715fe"
+      "Sha256": "98ab289f79a62a587e27a3508eedb45567a04af97135b64260243ecb6b17c6e0"
     },
     {
       "File": "scenes_scenes_scenes/end_credits_scroll.bundle",
-      "Sha256": "cbbe4cdfabc4a7ecd70630d6d29cc96b5727bbdbc2f868e817bec917491b345e"
+      "Sha256": "7ef8afdedbeb27e319ce3c1ae9c679212b533aa5944e14425dfc8e13a67a16a7"
     },
     {
       "File": "scenes_scenes_scenes/end_game_completion.bundle",
-      "Sha256": "59e469d3d09b4ea90ed87a06fc261e2b496ccefdf3c71c3c4a1f33a7888cfe65"
+      "Sha256": "ca569811b6324f851165b96b720ec47682e532ab12c7b5d30b8b733963ab8d83"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_01.bundle",
-      "Sha256": "e9735d471ff859598a84f82a4cc1b5a388644417119a8d524fda4bcb9f2860f8"
+      "Sha256": "41ab7162b1fba788d5913b18f9236af1c7cd7c04a917f40b86859c95b27368dd"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_02.bundle",
-      "Sha256": "e049d11e9201ebf431a500d5ef663d01d0feb3a0c51866ce7bf361695461da7a"
+      "Sha256": "b65bb80b9ae1394ea2ee61ef838fd209a98220249c748e443699ddb90f852559"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_03.bundle",
-      "Sha256": "abdd4b557c624d6602e2ddeb10bc62533b612889d8259ed07e15472b51f699da"
+      "Sha256": "3b082eceab930f3e967bd3cc91f71278e900cfdc5d161011a0d3e80cfe34008e"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_04.bundle",
-      "Sha256": "990844bb93887b8794b7fb667ea68302794b51772e3793b2f924e38f48501fdb"
+      "Sha256": "1a131b616f8d8256ebc913095e8d53be2dae8f74fd40c0f45209a8a2dbd983a1"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_05.bundle",
-      "Sha256": "6f26a57cd6e36a68001885f16a9f636a9f0c8c485bdeaac93a8b614872fdf4e9"
+      "Sha256": "468891743e4e9100f2821084be3302ee97e330bf30d8d5c2127580596e6feb19"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_05_boss.bundle",
-      "Sha256": "81b83afb4b79ffdafa20f868dd38864ae60a49348624f87aa2c0950fc855a9e4"
+      "Sha256": "0873f9c22bc2fe2ab95266405a8cea888a291debb26c946d76f702876fef5d1b"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_06.bundle",
-      "Sha256": "2c94f8e5dd83df2596a209f256bdc8983ac26312e38703e8e2edb95040594895"
+      "Sha256": "a52c668e58af0d682bea90ce918c6cad83c55b215f2bc40970ecc09e5b291208"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_07.bundle",
-      "Sha256": "a8a76ab16f7db62c28b6035d2ed8c60332e28fd36fdd42c16553e49b51e03333"
+      "Sha256": "37807b4f33ece195a7bf2013048945e822a6c1f887f6020f2f075da54fc0da5e"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_08.bundle",
-      "Sha256": "5b22c48e5facb19c7741c89690a4ec0ef14531ae1f1f99d4fdc5d8cb5242e0d9"
+      "Sha256": "2cf48fa2f20bb39e69695e4b7738b634f9d334372e325b586af4e777792fa1e9"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_08_boss.bundle",
-      "Sha256": "91e049e19a73380f06b03b50f63c422c8185fb0781c963e1e8484e11f2a408bd"
+      "Sha256": "392a4ffaa8baf9780d8a991e06836ee6d9e407effe00fc94395036798446c4f1"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_08_caravan.bundle",
-      "Sha256": "55926f3fc86425187cbb792109536f79dc7efc4c91ebc49fd137f3c215389def"
+      "Sha256": "fc36ccddf1ab7f40dcc394afcb1e0becb52ffe4752cfed82c5c4e1f7125a3ec0"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_08_mapper.bundle",
-      "Sha256": "a4efcf547306a2346f99603f3d3d59a2cec939ebb2bfafac289dcb35d9176e82"
+      "Sha256": "23cbf2823a110341a21f0656708c0d38bb017736e0780d65eb4f1fd49c8d063f"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_10.bundle",
-      "Sha256": "cc16207193aca16147633170865c1d784b31c8f6e92fbbd9cafe9a9357e58743"
+      "Sha256": "baf41694cd5b8c20d31ee31fdebedcabb3ca7e7739543b9c980504633ef3338e"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_11.bundle",
-      "Sha256": "f6e098c499d718810118eab238ed6fa55ee7e7d6b79d23b8981af9e166ffd05f"
+      "Sha256": "9f8486df3e86e9999845a654faa067d2dd9a412bfceaaea44d5d0d8a75571175"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_12.bundle",
-      "Sha256": "b3bd01d5208950a9c714656b5bc4b24d7df01d0cfb253021937263ef283423ac"
+      "Sha256": "0dc4733300c2ca9c1e003dad928c494c9160d0611ea93c8bac9158fc48c8e97f"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_13.bundle",
-      "Sha256": "25518bcb47b029627ae44f3fc778bf26b22a29357edacc534682a6903b268140"
+      "Sha256": "ca0c5dbccddfa3b7d40c169b49b75ea28bad89c4fb6131efe182ce5f2c0c36c0"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_15.bundle",
-      "Sha256": "551af5befd106d946f54a9eea3cbfbee6a1a40f83224bdffe1ec797f7688936d"
+      "Sha256": "3e7b9a80e9831cd5ce9d85ca1a276d2a36ee12ca46fe269faa4b89487d7303ca"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_15b.bundle",
-      "Sha256": "78289c14c2c6c3a9332a4c63796e43b3b971327822da540cb7ed50cd91658214"
+      "Sha256": "1f3882197f75bf92150c276ebce15f77f8ee5a12a08dfd57b33bb9cfdc0f6b02"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_16.bundle",
-      "Sha256": "09ab9704ae30ce3646db34fb0a2f1cec13299e7b0503e4f3cd0643a2b19de69b"
+      "Sha256": "2d57f55513efe027011da9146d36e8a8688c68aabb41eeb5129bb508f8cb76e9"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_17.bundle",
-      "Sha256": "c2d646dcce6c62bec6191f05f48f0d6f7c1ba58b1d7319e1260aa8e429461d28"
+      "Sha256": "8bafaf5a9b118f1cff4e8ae513f49e3d05371f76079d6bff5cc8a15bccf3fd19"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_20b.bundle",
-      "Sha256": "4774894bbb690b8783411dc03f2a35e9d3924c45da68cd8dc4163ed931a55d01"
+      "Sha256": "39760235111e909e873114f52c5571c01eea253aadb176ec7c888784dfc03e62"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_20c.bundle",
-      "Sha256": "2699dfdb6e74f85eaa0e8977474a67de7d35517fa142be98939cd683ea42ca37"
+      "Sha256": "b377f68128970bd7e25b6452bfa64557b0b8c18619225e486c70175180e47908"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_21.bundle",
-      "Sha256": "9566d63bca76a036f6acf9a036537aa84a1624211967ab006d724fccb6fef1bd"
+      "Sha256": "9c17ee3d7f25734d9d7200c7f77f9685fb8dba4a6368b3d155df4fa1b2b8bab7"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_22.bundle",
-      "Sha256": "2e14bea5c013a4de25924e6c220bb1dfc8bcdbb5f88fe2ef82de66e323bf0523"
+      "Sha256": "e3d6d1f73bd6e2c702ff64366e31a0b59f9bada1752b2f1203ad5fb7500b354f"
     },
     {
       "File": "scenes_scenes_scenes/greymoor_24.bundle",
-      "Sha256": "9b290ea19de4d69a77a2cc69c547aad669baba5322bc00b683895ddd51cb97dd"
+      "Sha256": "6d3d2a9a3edbbcdfbc38fcc57fbcdc2b115323e059a95d286f7bb8d6e5584308"
     },
     {
       "File": "scenes_scenes_scenes/halfway_01.bundle",
-      "Sha256": "79791f6959f027bcc71fc19a358945b4ae4b7750754523027f68ac7d43c6c258"
+      "Sha256": "c0a469cb8262fbc54dbc31961ba4b596c2419d77bfd6007446e0ba15192c2aa4"
     },
     {
       "File": "scenes_scenes_scenes/hang_01.bundle",
-      "Sha256": "96cefaa4aa99310f446b4227cb27a861356a5a498b23660a5bbc717ea15da712"
+      "Sha256": "d774642ad2fcab46c746d824b1d49922a1464dce766464cfd9ab98cb1da20f24"
     },
     {
       "File": "scenes_scenes_scenes/hang_02.bundle",
-      "Sha256": "108fe19e03ee2d396d5bc2d3f9002714ef7743725bf8dc6bbe3b4c10b56319ee"
+      "Sha256": "4932f9158d2c62018f1459cbaeb1f393ec09d55db66e4eafa16c46fcb5de89f4"
     },
     {
       "File": "scenes_scenes_scenes/hang_03.bundle",
-      "Sha256": "911f9ee30474d11df8b901c2f63b287202febad6e4837268ac136f1f0f3e226f"
+      "Sha256": "a4383ec53d5aeb1479f1efab46d7dfbb095b98d22ab7babdcddc052289f569c9"
     },
     {
       "File": "scenes_scenes_scenes/hang_03_top.bundle",
-      "Sha256": "fa66f678734748a4fcc0c6cd6a18c350da79d6732a9301f7e76d0a52aef32bf9"
+      "Sha256": "3700fc94c360ab5f467dfa617a79345bf2159d1582c8c71b2e13543a8b094c4f"
     },
     {
       "File": "scenes_scenes_scenes/hang_04.bundle",
-      "Sha256": "fb787265ab7a50da29551bc6599a95c6681c4fa9657ba7aa5dbb4b0957ea4e28"
+      "Sha256": "13e7452566f977b0a85e6f4575419eb6aa1401113679af8537b3657ea72a5e7f"
     },
     {
       "File": "scenes_scenes_scenes/hang_04_boss.bundle",
-      "Sha256": "c6534c8cee3ffaa38edb4697cecb7e61efe6527455e3ae6cfb19ba55f47f7627"
+      "Sha256": "f5e90af9f3c5df1480918501ee9acf8ff3aa6f626edfdc8fc9c1f1234e9b7e45"
     },
     {
       "File": "scenes_scenes_scenes/hang_06.bundle",
-      "Sha256": "0c797c0ea9ee5d4436fd248cf3b0275ee01c0b6e58420297bb3c1a07bd098e5d"
+      "Sha256": "8ac4d90f209cd696ade978d912e6d831c02badb504875cd5cc559e0a53cf8e2d"
     },
     {
       "File": "scenes_scenes_scenes/hang_06_bank.bundle",
-      "Sha256": "5bd274c142600161b0c8f899e884266b166d8f6021687041f2594a71758a1a15"
+      "Sha256": "0684b3bfae572e5c537fe0c26166b269312af0c9b0d9ee3e3452a953da263d93"
     },
     {
       "File": "scenes_scenes_scenes/hang_06b.bundle",
-      "Sha256": "232dda6f098f6a4a12cc110c00ad7abc1ae4d7f6b397fa213b2597218458fb81"
+      "Sha256": "cd02d55c54305b7b21ee200c626a5066665e466a92a4d5f22c54c254885cd146"
     },
     {
       "File": "scenes_scenes_scenes/hang_07.bundle",
-      "Sha256": "03614865f5fe9b674fec79f0a356b2b9e0a58a6b096d3969716315593d709a28"
+      "Sha256": "b451ff9aa309ff6ad412e8cdbc3f0ae1685f866d56222966d3b1d15d620dba9e"
     },
     {
       "File": "scenes_scenes_scenes/hang_08.bundle",
-      "Sha256": "09691c7e440da46d02ad38bfa2ef86d6b11d39ac284c4a455bc591bdbc42ee83"
+      "Sha256": "775245dbcf664e61e72dc7cf29760ec5d24b7a4eb0454d679d59321bae782bbd"
     },
     {
       "File": "scenes_scenes_scenes/hang_09.bundle",
-      "Sha256": "0b5c140bc53c3b7779cb78f8013cc233044607cf3405f7e0c904eeadd09b9a30"
+      "Sha256": "bb8882649fcc63ae4d9f8b8435c3e65d98166956c436c3fdaa29a39ee1b96423"
     },
     {
       "File": "scenes_scenes_scenes/hang_10.bundle",
-      "Sha256": "fb49bf394a73132406dcf23c376857f28c201f6d62adbfefad37fdec24365c7b"
+      "Sha256": "c4e1f484436a2b2e495895311d641cb7f2a3f401f149bbe498633dd7d9edb5e3"
     },
     {
       "File": "scenes_scenes_scenes/hang_12.bundle",
-      "Sha256": "380a1ed623f479442f453cd8b3d5e15aa5a5b9948ae9fdc9dd50b14cc1a2586d"
+      "Sha256": "e0aded7c28872c2ebf118c189263d60223be439949d392d508893671a0d8c490"
     },
     {
       "File": "scenes_scenes_scenes/hang_13.bundle",
-      "Sha256": "e7cb1ced9cf5b02edadbd5544b9f9da46b7c30d0f6368199d6248a894f1856f5"
+      "Sha256": "e2bd9cfdf25fa13613c2f78b0d5424e67d36b53a49792291cca5079f4b2a9af0"
     },
     {
       "File": "scenes_scenes_scenes/hang_14.bundle",
-      "Sha256": "10af77b975770034cb8d5c54b222e313b3aa022583e6b8c3d45df73f7e08b7b2"
+      "Sha256": "6c1c6bec33ed47aa30dbb35768eec4ca3b16127471f8c4abb90443c0754253ca"
     },
     {
       "File": "scenes_scenes_scenes/hang_15.bundle",
-      "Sha256": "41d854be08843f57eeeebcfbeb50721c6094edd0a38fa8137b63f39890df2786"
+      "Sha256": "80f01044076c9e9fa99df67dc45c6238fc622786dc66df15834fc1d552fa633b"
     },
     {
       "File": "scenes_scenes_scenes/hang_16.bundle",
-      "Sha256": "bd1c8e20a9089853380b6abd5f3c0acac6c9122814c1eb96e947be190dfafb89"
+      "Sha256": "e96ad551fe68b7a393206b7ec07a3d93807b84bc09dd419a107cd648360ea253"
     },
     {
       "File": "scenes_scenes_scenes/hang_17b.bundle",
-      "Sha256": "c90318302e6ee357af296fe02728896b7c02b8e869f774dc21ad74af7f868b0b"
+      "Sha256": "ffbd23398b8a0feb0202ba9517db6207eea8aaef78d5761c4ffb1ec5c948efca"
     },
     {
       "File": "scenes_scenes_scenes/last_dive.bundle",
-      "Sha256": "ea4805f771085bc1903d6da15168e87bb22730d3c203a0aff8c37f7a137cef72"
+      "Sha256": "15e19452aa2262c1e2d0d7b8056b9e8116571d89d0de77d66c6a5c2159dadcce"
     },
     {
       "File": "scenes_scenes_scenes/last_dive_return.bundle",
-      "Sha256": "128e2cf8539a8e1de2038e878def7872ab9adc470a13b529576e80ff640067be"
+      "Sha256": "50dc990fa3fa3fb5d4db30cc114b48fe572465fcc98dbfdf10f3b4c545589dc6"
     },
     {
       "File": "scenes_scenes_scenes/library_01.bundle",
-      "Sha256": "07d43238096a1d1a389649f14e00cec682377f1f473531d033757a86892eadf6"
+      "Sha256": "e410b577dad6a07f9981387065ff219a2ba4aae7dd4e3f8f1e97deff2d262eed"
     },
     {
       "File": "scenes_scenes_scenes/library_02.bundle",
-      "Sha256": "1bf231fd8dcc8ac67b6e3e54c3f2a3820270ea13b9e006ffa02004a4ab4b0781"
+      "Sha256": "cfaf8cdc45df7bb6e39806108e766699be756a5f472dd7bed36c634c4e3c27e9"
     },
     {
       "File": "scenes_scenes_scenes/library_03.bundle",
-      "Sha256": "a66ab356def58c97a799990ab902bd1bdfb4fd3befb80c27e943fa2a5da672ac"
+      "Sha256": "0956e7bf9526f732a36c1b2dbd0749f79d09316278c8ceee4ad35957a1c981f7"
     },
     {
       "File": "scenes_scenes_scenes/library_04.bundle",
-      "Sha256": "2f03e2e49a79de3b59bc48dc8185f1033cd876b3f011780643c27c7c04cef211"
+      "Sha256": "9146100975150d31032758213fc375ece26bb2443fbf3d64628418c47d07ce15"
     },
     {
       "File": "scenes_scenes_scenes/library_05.bundle",
-      "Sha256": "2d0ece4dc3f48067f39bdc68f9528dcad9619eae7845489cf0fa46c440613beb"
+      "Sha256": "997699f211a9bb3e718b2376c8c3d853c9a80e1de41e9f1d1257452587596cea"
     },
     {
       "File": "scenes_scenes_scenes/library_06.bundle",
-      "Sha256": "46ecdb8cfa922cf555f7a32fbbe317b17f0331428350407157b8efaf192b82ba"
+      "Sha256": "6ef1d49cb3e8b08c6c1befeccf7fff595ea89617e3572e885592498f49e5e381"
     },
     {
       "File": "scenes_scenes_scenes/library_07.bundle",
-      "Sha256": "63782ea80225b558fb641d1cb4c6865ced5e2b5e328727894d63de437b3feb3d"
+      "Sha256": "dacd427f207c78dddb8d2759266c0f1640f4f70e8cfa40994ac291513044ca47"
     },
     {
       "File": "scenes_scenes_scenes/library_08.bundle",
-      "Sha256": "96aaadc485015fd950179becebdd402078f0583aa13db1f3158b33b03ba63e94"
+      "Sha256": "2c5e3f6ee5914353405d910c464d01b54049da38ed55747282bb4a1744fffb97"
     },
     {
       "File": "scenes_scenes_scenes/library_09.bundle",
-      "Sha256": "1b29f936bd79667bf1833460133202072ed99eb7a390e5eb3a7c4721f86e1868"
+      "Sha256": "fb89f1bbb99e31e3a4fdf2b5751f67c566cdb8fe729ad90b0b61f52073a0eb42"
     },
     {
       "File": "scenes_scenes_scenes/library_10.bundle",
-      "Sha256": "e2e6ae659a5160b16e32d4b1521c49cd8481e47f838b0554c53646a03a0a5268"
+      "Sha256": "cd478cb2ee9bc25d61c23390775c7de67ce1512492b3d4a5635ea0d85a3cba3d"
     },
     {
       "File": "scenes_scenes_scenes/library_11.bundle",
-      "Sha256": "746c19053188285c60583a4c45d1e6db746e383fa01ca953093b629ea371ca38"
+      "Sha256": "3b37db027eabfc4698c9ca63a5827c72092ca0b46815830886dd1c22239e6001"
     },
     {
       "File": "scenes_scenes_scenes/library_11b.bundle",
-      "Sha256": "ff4e9e7745aa6ce5a92f0af1420b1c711df0e3cd5a275320d9f35d25f6a52b2b"
+      "Sha256": "c210a5005a792654367f9e7643d0507b49155383c1ba1e5c97ae7e280296c3cb"
     },
     {
       "File": "scenes_scenes_scenes/library_12.bundle",
-      "Sha256": "dde3ddf87e805428f42a5cf17c9461171fc1712645db3cd65fa24a779b34726e"
+      "Sha256": "4ed09831eebadf9f001a2ab049dd89efecb02b9c11e1c0d29d3a71c98d6258fa"
     },
     {
       "File": "scenes_scenes_scenes/library_12b.bundle",
-      "Sha256": "881c8a4603386d646eaa59c0a8e15b51b8b89017deb754c444374dbd8625a46c"
+      "Sha256": "f23faa0200e2d0709a332e90a6d56b3c07851f3cffcf9265061c0770e46cb2de"
     },
     {
       "File": "scenes_scenes_scenes/library_13.bundle",
-      "Sha256": "a605e02b79ef36da27994f1c6bb0e9929bee45bff0314413d30fcf86646285a3"
+      "Sha256": "31442a6508e391eeb7d3b4427c0ea474814e905ebf8a48983bb83f20b442966b"
     },
     {
       "File": "scenes_scenes_scenes/library_13b.bundle",
-      "Sha256": "17a375e59a47f7bb9181115d0427fe6a94cbb97f7ce9484f3765250b895a7a9c"
+      "Sha256": "291b4bca5afc682aea7678dfda193676920a667cff77b1af8152164bb3cdcf4c"
     },
     {
       "File": "scenes_scenes_scenes/library_14.bundle",
-      "Sha256": "ba48446c6c06ce093183042953ee7e6af85aedce79bef7c16f494f10650f653d"
+      "Sha256": "d4c8259565bb6e88fc6cd5a8abe6d8a72dc72e3dfca522846277155debcd787a"
     },
     {
       "File": "scenes_scenes_scenes/library_15.bundle",
-      "Sha256": "606ffef830a832c920588ec12e68996adc25707aa05c62da422057ec20ce5433"
+      "Sha256": "6516c828b65cdcb17560b8ae9513588d3898f99403aee5e7d9ed93205d49cb53"
     },
     {
       "File": "scenes_scenes_scenes/library_16.bundle",
-      "Sha256": "b2c9ba68d6322924fa2946e2a3b87fb426804e6c1af0620be0e821a70c4a3964"
+      "Sha256": "4a18ee2fb00e0eb4e1aee097cd9709255b9d5737849b09a3e8ffe2f0f6323831"
     },
     {
       "File": "scenes_scenes_scenes/memory_ant_queen.bundle",
-      "Sha256": "a97d49889b299d6a806b36a4d56daba003a853155182619111319d5cbad1e67e"
+      "Sha256": "34a5ff0399ec15b26234e22d842a98da4ad51b4ef3fa5111f6617cd0faf3d6a1"
     },
     {
       "File": "scenes_scenes_scenes/memory_coral_tower.bundle",
-      "Sha256": "b00a89cfbeef652a60e032522108f24acd21807236d009c29c6ffa591eac6247"
+      "Sha256": "fe9fa49944eea6c7386930912fb45b9f339ca63722f347273aa6b747a8686a3a"
     },
     {
       "File": "scenes_scenes_scenes/memory_first_sinner.bundle",
-      "Sha256": "874058faf3783784640b9d6856eff63feb2ab9b506aa37976b9ebcd184519654"
+      "Sha256": "3632220886bcf6538675963f2b652deab8f45d9e092e0914720974927f9eaea0"
     },
     {
       "File": "scenes_scenes_scenes/memory_needolin.bundle",
-      "Sha256": "31e15e4198af6bc926506bd52880d4ca85e6088f5c7a2cb737cb6d7fd9da017f"
+      "Sha256": "8bf5d5ecd43a91aa0f97ecec2f1bd43f61dfca1ef20063abc12a8b254ceb92c1"
     },
     {
       "File": "scenes_scenes_scenes/memory_red.bundle",
-      "Sha256": "536a1f69276a8540a3560939eb0c6a071cbcf8dec8c77c45132654a51d097464"
+      "Sha256": "3eb9c5db8c43cadb03973f7dab6efaa2e31e9f5a1b527a6ecee910c925688b86"
     },
     {
       "File": "scenes_scenes_scenes/memory_silk_heart_bellbeast.bundle",
-      "Sha256": "f492f94cdeedbb06e328c2ebd328b95cad8f6f82273dbe93e1a04ab247cc0fea"
+      "Sha256": "4c05284652068b17fe62cbd70c03ceb08385f4e287ee56929521b01ec2abb186"
     },
     {
       "File": "scenes_scenes_scenes/memory_silk_heart_lacetower.bundle",
-      "Sha256": "3fcde8f52e97fb0769705800453bc6df224b0bc9c4665d350042574ec638527f"
+      "Sha256": "cdc5ae3967459c1d6b984e290a2c066fd2b03992706f9dd01c79bd1e323bb0e6"
     },
     {
       "File": "scenes_scenes_scenes/memory_silk_heart_wardboss.bundle",
-      "Sha256": "168bccb321694ab5bf19eda8eabdb79f384c815c1fed926f8af227705bb82fb8"
+      "Sha256": "9574586126dba41e2fb337e7a6015c4d9127750fb45fc26121b5ca1870528b65"
     },
     {
       "File": "scenes_scenes_scenes/menu_credits.bundle",
-      "Sha256": "9d08ebb97adb08ff3f21141dd140294f3161e9b089b46c3fd76d73172010c5f5"
+      "Sha256": "6f69049ce064da69213252effe782d52907b0e0bd2b714115ac2faed2d36273b"
     },
     {
       "File": "scenes_scenes_scenes/menu_title.bundle",
-      "Sha256": "c87fca9aa620bc34e76a37352eea68b145d742186700c1aa2619ebb36a3703ae"
+      "Sha256": "e5b3ac07711ce6fbec98b3cc1dda252ebc0d8db867f18b067cc0e7a63395405f"
     },
     {
       "File": "scenes_scenes_scenes/mosstown_01.bundle",
-      "Sha256": "c05d05b3408416f52980d4c6a48fce5b3dce4d445ecc46001c5b690f5a87e8a5"
+      "Sha256": "1311a1312a76bd178f399c904613bc8bc3ae9b723d5b37c21affa87d7968b2ed"
     },
     {
       "File": "scenes_scenes_scenes/mosstown_02.bundle",
-      "Sha256": "65edd1c42b7fe2afb5d14a2d4f1ddddfaa05a064b19e41b729c0fb608ab4e7e3"
+      "Sha256": "5da899a28af2903478009a7b7b5239ac5ab819188889f98db1eddc3dd4094c49"
     },
     {
       "File": "scenes_scenes_scenes/mosstown_02c.bundle",
-      "Sha256": "4161549e0c947e4d06886b7f54db112129e03db5878ded3945a6d437c7c3d29f"
+      "Sha256": "d23f8c2affa2d2a9e5e0fd878c8c486fdfdffff6dd3a6dae3615eac26e7c3da0"
     },
     {
       "File": "scenes_scenes_scenes/mosstown_03.bundle",
-      "Sha256": "ba9fa9c9fa539590b7ad5c08457ae5b1e4183c7558e59bceb3843138ed50d5b2"
+      "Sha256": "b8be578520745bd6bb9a3029f9de54f1880996f3af42036e5fa4ec7c28eb6e8d"
     },
     {
       "File": "scenes_scenes_scenes/opening_sequence.bundle",
-      "Sha256": "e4b75b49a6ed9ec8e2fdb0238186d94a1e9c5c6f7e015e4484e4e888f41c06e6"
+      "Sha256": "b82ce3b80c90d0ada39f16317feeb6fb31e87faacfee9b2e64e7dcc3bdf4374d"
     },
     {
       "File": "scenes_scenes_scenes/opening_sequence_act3.bundle",
-      "Sha256": "0b74c437fd025f50ad3c3944e9a18a7c5d8c062bce05074551710861c04e3188"
+      "Sha256": "898d8c069d26906f812e4432266811931e9d1c967570e3fc0792505de0a30b64"
     },
     {
       "File": "scenes_scenes_scenes/organ_01.bundle",
-      "Sha256": "c04d821712c235082a03f0890b0d7c5a9002bc1b4b2b08adf8f1cbd85471b461"
+      "Sha256": "1398b437d8640617c1a75580d9bf5587ce18a8cfeb4c64c40b199f9e131ce51b"
     },
     {
       "File": "scenes_scenes_scenes/peak_01.bundle",
-      "Sha256": "23673111c2252b8909b04899a75efd72b5336c2770f5138c1c1f30f81d87ca7e"
+      "Sha256": "e187ba60d8f43d805bb6033a9734e82585d25ee5066d2d5ad2b34f3c7a645b6d"
     },
     {
       "File": "scenes_scenes_scenes/peak_02.bundle",
-      "Sha256": "552467889f713fe4e000d1fe237f5ee47b09940700a90bb8eabbc35d723008aa"
+      "Sha256": "2fe1159f68e982bf01deea08de8d11899021f3c431695c7a3ea601a0f4dd6e33"
     },
     {
       "File": "scenes_scenes_scenes/peak_04.bundle",
-      "Sha256": "7e04146e6e256aaf9a1d855a671bb5e29c37b576248b82e3edcb6cf0cbb75008"
+      "Sha256": "db8c707895432f3bfe4213ee3d0ac0ec226b48162e84ccdf43a3198991de9648"
     },
     {
       "File": "scenes_scenes_scenes/peak_04c.bundle",
-      "Sha256": "95829b282b38df03fdf7b9ea5f54f919e1752b10ec73a944dbb691c66c65abad"
+      "Sha256": "e7d3e798f3b51e9eb9991e2a130ff5104b16dddf4a92b3a8b28768e3fbaa7794"
     },
     {
       "File": "scenes_scenes_scenes/peak_04d.bundle",
-      "Sha256": "e7070a49a4a921eb178054039a19feb8f5987573b460890f999428f9ffdc1bbd"
+      "Sha256": "043d7ddd99ddccfc81627deafa3d04d07217a16877c563a72327aa9b0268492d"
     },
     {
       "File": "scenes_scenes_scenes/peak_05.bundle",
-      "Sha256": "d7e51af58d871911d329a2218cf75995e5df5e6f7749612f0400d192f51c0525"
+      "Sha256": "6065e753b3162475f06b3a7ff5ddc5ccc193fe1b1deeb1b5eca6b705facec6c6"
     },
     {
       "File": "scenes_scenes_scenes/peak_05c.bundle",
-      "Sha256": "5312560b6058a727c68eef3a70aba126be6e203c331a75aa0b842adb395530dc"
+      "Sha256": "42006ff2f39036318c949954891df6512a5acbf8c9a55f8a1c4d623dc730ecf1"
     },
     {
       "File": "scenes_scenes_scenes/peak_05d.bundle",
-      "Sha256": "1ec85abd9d0d0e6c88aa9a09c3e8b0201e2745acc5eb31f398b26c176722e8ed"
+      "Sha256": "f7f2b958cb0cbd2cf34c33f4843d557e8c77950381cdf2bc5a7dd1b72a04860c"
     },
     {
       "File": "scenes_scenes_scenes/peak_05e.bundle",
-      "Sha256": "61deeabe6d42847cc404a7fd191e0b5f572994b47f27d13cd26b5c2cda75d255"
+      "Sha256": "4c74c89b64d76b96cb4f4e15f0ec98e7f75c11cce9f1b03966d8541c253db7fb"
     },
     {
       "File": "scenes_scenes_scenes/peak_06.bundle",
-      "Sha256": "d2cac9556b3ad87f2f6bf948f77a9ffd8fc17714bc1d9bb009bf4bd5aecd011b"
+      "Sha256": "70bc08e4d3b7e85c8246c89d6a7a7e706dffa190095fb5846febc0dddd2d6aba"
     },
     {
       "File": "scenes_scenes_scenes/peak_06b.bundle",
-      "Sha256": "e78785786742e17358751eef91381e69bc8f7c298d9bd252e4a032e9908170f3"
+      "Sha256": "23816c217e938e857e16d7ef68b69ce54368dbc34c4bd753235618c89c88468c"
     },
     {
       "File": "scenes_scenes_scenes/peak_07.bundle",
-      "Sha256": "72ef88bb1333bb7de0c1bd4cd1f4cfeef8effc1dffcb5807b0c124e9d02637a1"
+      "Sha256": "31086e6a203af1b3f415916e9afaeda870d838bc3be4c1b6c136b82b6b472e06"
     },
     {
       "File": "scenes_scenes_scenes/peak_08.bundle",
-      "Sha256": "8efd409c4a16835adf862f1d3b913b9aba5dcbade30390ed0d196809391e5631"
+      "Sha256": "8ba065d665c0a7ce307c27859a9da94f9f680bcb610290a5d31405779c303ef4"
     },
     {
       "File": "scenes_scenes_scenes/peak_08b.bundle",
-      "Sha256": "4ff3d34a69288ba9c47b1000d02075cbed2360c7f0e04bc7771ecdbbf393f35a"
+      "Sha256": "4a18460a6ccea7dfd785253987ce7dc4e54bf24c1e462e2ea20bd716ec50f03f"
     },
     {
       "File": "scenes_scenes_scenes/peak_10.bundle",
-      "Sha256": "268c886d19c3c77f3218e91e0cfef67ca100dea66db4ca63e9a07d0d1bcae865"
+      "Sha256": "db4fc8036b13405f5cdceea6e91b7254c7a44ac763d7bc569004b9cc2d186b55"
     },
     {
       "File": "scenes_scenes_scenes/peak_12.bundle",
-      "Sha256": "89a4e83b2251201b7ae336ed1406a2d2c95c0baaa87f2a922f00b8b5f45923f9"
+      "Sha256": "c1a35f69e6fbbb6dcb48fb146eefade463029ba69f205c11bda39798ffe96ab1"
     },
     {
       "File": "scenes_scenes_scenes/peak_mask_maker.bundle",
-      "Sha256": "dd0301a66db2b0c143e8089a4a7ca6d94c5774dae6848296bdba4052e3c70187"
+      "Sha256": "273e9223002a1e60be971914f0cb8ea5d9cb23469d4d593f5d6c77878e153b27"
     },
     {
       "File": "scenes_scenes_scenes/permadeath.bundle",
-      "Sha256": "d0c608c699925755eba88cb9b31a6449fee2d140a69c99ab6a723cf9156e8e0a"
+      "Sha256": "0ad86d37412ead4521808bc07e690ef0ebf2509d380fa8c31a574d57dbf79fd0"
     },
     {
       "File": "scenes_scenes_scenes/pre_menu_intro.bundle",
-      "Sha256": "9aa892124161f1840408e6653819d8e8c1e34c55139810fc807620c075a1a591"
+      "Sha256": "e33342e7b99780a7cf8998c49b696032260bfb9d1f2f1b49473250f08b3d429e"
     },
     {
       "File": "scenes_scenes_scenes/quit_to_menu.bundle",
-      "Sha256": "2c3f41a68901f8e7dd8c1b85ccb0e2a5ed84de589da7a6a8481ad7f75981afca"
+      "Sha256": "9a33b6b1510428f04bce25479a28ecde7f52175a8436ca28dee4d1e5ee3c3f4f"
     },
     {
       "File": "scenes_scenes_scenes/room_caravan_interior.bundle",
-      "Sha256": "70a22a83ed27296a29aed3627848bc6b61d288cc2851bb5f5f7d3f0f5cca1c40"
+      "Sha256": "7187f9cfce246d58fec7c1b281aefa1c73ca3d2fb24ae8b4419ef34b9cde39a8"
     },
     {
       "File": "scenes_scenes_scenes/room_caravan_interior_travel.bundle",
-      "Sha256": "5f43cf275f15ec6193e5b9867705cb9e5440fcf4f56723168e36a595502ed0e0"
+      "Sha256": "09d39f6f92e93e1db4a7cced3bb3ef8eeaf0856c2bc588110ad28325cefb7588"
     },
     {
       "File": "scenes_scenes_scenes/room_caravan_spa.bundle",
-      "Sha256": "0a3f8a58822a3733bf90dbd3d680b01418259fcecf31682986fff15878d1572c"
+      "Sha256": "72b35619f1620bfad2379c021e6a39b918d9f652a53d259660827ba632957f4a"
     },
     {
       "File": "scenes_scenes_scenes/room_crowcourt.bundle",
-      "Sha256": "d53fbf6a3f3e95b33289978f86e75b478ee9013e4e104ceeba6d4c4bb0f24e0d"
+      "Sha256": "e84e21e3e37d53f6b4a4542db0938384ce812b0b30dc0c0076e70d05b50782dd"
     },
     {
       "File": "scenes_scenes_scenes/room_crowcourt_02.bundle",
-      "Sha256": "6f3d9aee82a1daa0f566f85832fab261f455bbe4f5969e22448f046d6c17a980"
+      "Sha256": "6558142ade6f2ef9721af56677ecad0fb835e8c79be349c2bd343ce994b0dcff"
     },
     {
       "File": "scenes_scenes_scenes/room_diving_bell.bundle",
-      "Sha256": "de059d1909e95714226ebaae73d697d737d42964a923d339a274b80b79ddc515"
+      "Sha256": "dd4a784ead2231918166647e50553a485ddf1f16fa7e08902237e98fd8dceaef"
     },
     {
       "File": "scenes_scenes_scenes/room_diving_bell_abyss.bundle",
-      "Sha256": "4d1ea0b47f7e58a0c95418af95292b59ba102ff08577cffeddffeb89e877af22"
+      "Sha256": "0aecdf15c55b2da3a9441710f335b26e01805ccd1d83b58a9e12372d6058cde2"
     },
     {
       "File": "scenes_scenes_scenes/room_diving_bell_abyss_fixed.bundle",
-      "Sha256": "65dc749981866f6b545d744ef6e59e03aa5c87193063142b8720d2f840bcb32b"
+      "Sha256": "d90893a3cf978883b4e9aac9b01f9132d827af5c004ac410ae65c7605f2d1766"
     },
     {
       "File": "scenes_scenes_scenes/room_forge.bundle",
-      "Sha256": "33007895451b4354ce95bb8c00ba6c5a307ccfb3071cab8cbc9bcefca147bce1"
+      "Sha256": "827c9a4d582608399242a794ffe5b69ca6ff54e1b5313bbfea8ed6aec472e6a2"
     },
     {
       "File": "scenes_scenes_scenes/room_huntress.bundle",
-      "Sha256": "2a1d91abadac02abbc3cd71e2a26407663caa57b936630813bcb8d6de377cace"
+      "Sha256": "d608463e9449812bbf05ee33d068e0e54949a421ef46de7f18da3e96726d08ca"
     },
     {
       "File": "scenes_scenes_scenes/room_pinstress.bundle",
-      "Sha256": "37ba9f8dbcef051cc66379a3d7d23130f45414e8f4563d810d14438efac59665"
+      "Sha256": "01d5bf88cf9125fb8a503b9dc82e4a3abd9575808ac9ff43bb13c5fb3879680c"
     },
     {
       "File": "scenes_scenes_scenes/room_witch.bundle",
-      "Sha256": "4264caba1c3a0fa9224d19de30e3d5ee8b1af2f5ff6410bbf70787c4cfccc020"
+      "Sha256": "52a83a64c085b1bbfe03cf006bfac8298d572592e5eade8146e4adf1a52be396"
     },
     {
       "File": "scenes_scenes_scenes/shadow_01.bundle",
-      "Sha256": "263c2b420e7b191b816648b0a001189a7637765fc82afb842dd5892c6209ffa3"
+      "Sha256": "9ad290d596781cb3221604d5114dc65065a64ce278a9ec2ca27015311930f8a8"
     },
     {
       "File": "scenes_scenes_scenes/shadow_02.bundle",
-      "Sha256": "216a393d20c0a4be179b48d534e56bdd7619b163cc18d57581cf5cf15ed888da"
+      "Sha256": "1e38bb1844230dc9d0fc3fdc95f9f05ce75f140b889cf2b20c07578e3212172d"
     },
     {
       "File": "scenes_scenes_scenes/shadow_03.bundle",
-      "Sha256": "23bd08f0e1367d9cc766d543816e787ecbe060c17073058d3c0c06f0c21444f9"
+      "Sha256": "305866cf639bc0d157bd2e78a41cd662bf176c26db4959d6953162839f5c1e05"
     },
     {
       "File": "scenes_scenes_scenes/shadow_04.bundle",
-      "Sha256": "2337c5782eb1a42de419835e1b2e5755f5bf7fc5c39189565a7e80b53db4aa2c"
+      "Sha256": "bf2980cd24c70eaf7700a4ce9256f21609201135d789f3c6941c9f0077eb4eb2"
     },
     {
       "File": "scenes_scenes_scenes/shadow_04b.bundle",
-      "Sha256": "9e0ab5b973ce18fbf91ef0585566688d914c05eebc08b1076d6c7adbdd431f8a"
+      "Sha256": "e161b2e1391ac0c5d9aca3e78062d1f707c29b8117dddc7942956acdbc1c55a8"
     },
     {
       "File": "scenes_scenes_scenes/shadow_05.bundle",
-      "Sha256": "b2b46384ea09dee6d68cec49bde8fed367d9306f8d1e7f72cdea49a629e47c30"
+      "Sha256": "2568f29ca29944feac08d018c2b9a11b6ca4d3ceffe80e04780cab9715dbaa46"
     },
     {
       "File": "scenes_scenes_scenes/shadow_08.bundle",
-      "Sha256": "7d1ac78efdd354219f007606c718cd8998952159cdab80018334774ee64851e2"
+      "Sha256": "5b36c322c326657ff23b5482e5e0a7f7e2396ec902b466821fa3b07f9f5f0634"
     },
     {
       "File": "scenes_scenes_scenes/shadow_09.bundle",
-      "Sha256": "f100a0d4a6d4b1a83bf24acb64b0370bd7774d32ea619ba34fdca5cd9996b800"
+      "Sha256": "d4305c80c6c76cf556f242b447ea80826c6d2c7cd9ee39962b8402d5e5ddf7d2"
     },
     {
       "File": "scenes_scenes_scenes/shadow_10.bundle",
-      "Sha256": "6d5a048dc2a80ec865d6a2c2e1ea8a26cb6c2003da86d248a8119970ffa75bc8"
+      "Sha256": "3c2a553f5e5ae48ee7ffae943320c8d6a40ab3074abd938a3ffcbc85f780a99b"
     },
     {
       "File": "scenes_scenes_scenes/shadow_11.bundle",
-      "Sha256": "11902ef0b78017402acd6597894ff2aedf173116285cd40744c1782d024f9af7"
+      "Sha256": "d18f9a595fbfa6ffaa906a77e1d9d8ddd85b29e259df893d512a281735374f68"
     },
     {
       "File": "scenes_scenes_scenes/shadow_12.bundle",
-      "Sha256": "d63053e80e35c56040fef487b29db238620f49d78ee9ad74d8e4626bc6d47158"
+      "Sha256": "904e5a82d15f16a6dbec29656ae531f8b5d36ea9190399d4915cb25f6b9bb093"
     },
     {
       "File": "scenes_scenes_scenes/shadow_13.bundle",
-      "Sha256": "723834cb2f1e28bbd83579e85110c3a17144d6f7d6f032fe4f630b3ee0a3d29f"
+      "Sha256": "dfc468ff05a195f96eae631317baf01b6487f1d9a6a0917c2a322c681af27a59"
     },
     {
       "File": "scenes_scenes_scenes/shadow_14.bundle",
-      "Sha256": "f513befcdb57ee43e017857ce6ade08a2f22089ce86651b508a0d90c38a9e163"
+      "Sha256": "f500793f6d00726faf155c6fab9089bfe16e7751eb26f3d767869e22a0cac469"
     },
     {
       "File": "scenes_scenes_scenes/shadow_15.bundle",
-      "Sha256": "cdd08ec8a9e24413f41e269d6000402bbaf62da58d5c56fc126624a164eeed19"
+      "Sha256": "2390cfdc4016f633e6d287300d56981227e9d214dc31b395db125a88ebf60eeb"
     },
     {
       "File": "scenes_scenes_scenes/shadow_16.bundle",
-      "Sha256": "45ce06e4fe8bbc238c6a7395f8bc7e0aa9fc115808c0d5267dce3231ffda139d"
+      "Sha256": "b7427394ef12a427ade3f7a4c218037cda529216060b52f1dabe427544b81d6a"
     },
     {
       "File": "scenes_scenes_scenes/shadow_18.bundle",
-      "Sha256": "a4d07c3338b0edf43e78364336124da99073d57e15828a6dd1684b39398ab2d2"
+      "Sha256": "986a7cc0858517719234d5936fc5bb26524630d2978c13231fcc52a1bf069128"
     },
     {
       "File": "scenes_scenes_scenes/shadow_19.bundle",
-      "Sha256": "50459faa6403fba86671d8438c338b0e3a2b833a7d141bb81661e1c188ed18d9"
+      "Sha256": "6a04c1fda475ab75f693b42e71bc4215b3674b323d84b2ecf16b3bcbfc4c8094"
     },
     {
       "File": "scenes_scenes_scenes/shadow_20.bundle",
-      "Sha256": "7c97f9cf0e0f33c284ec898f809e62624624a3104e28326e28fc89f7faf62128"
+      "Sha256": "a91136aa8c8be7d6e1cf6a64086f680ea0485440ca3aa3f518f80d5f9b6b1461"
     },
     {
       "File": "scenes_scenes_scenes/shadow_21.bundle",
-      "Sha256": "c469312e9d3f09fdebcf2849e09827ee5efe83724628a03bc1467af0bd22c617"
+      "Sha256": "cce614863a0648bcc71a69dc3a85a1617c481967cd3cfd8d3c58fe7c2776e68a"
     },
     {
       "File": "scenes_scenes_scenes/shadow_22.bundle",
-      "Sha256": "972e4d8a313c52b53c47df827fc5d0a9db4a1a92e4d2e9de00391a67acd71fff"
+      "Sha256": "1880054748586fdd42c5af2e429460f01e1fc0e9bde6c7245279e46e5b97477b"
     },
     {
       "File": "scenes_scenes_scenes/shadow_23.bundle",
-      "Sha256": "00a0ee9eaba3d6f6896c2a85f2dec956d842efd8b6c53cafe22bb5f10cf39823"
+      "Sha256": "c2a7043bc9e02d9c9446f35e9d7068d40e7e21608cbf1c489e9f6bfcbf6c6ecc"
     },
     {
       "File": "scenes_scenes_scenes/shadow_24.bundle",
-      "Sha256": "fcb4c25c73ae097585d880cf5521824cd321154669f6df512c9c08c5b78716b1"
+      "Sha256": "1441d65e6d6f95ce820ebdd572e35758224c33233cea8bf5a5202a74178058b6"
     },
     {
       "File": "scenes_scenes_scenes/shadow_25.bundle",
-      "Sha256": "b98fe43aa46dfa02c71e5fe1beb7b47bef15ff06ea6e9fd013041620a330d12a"
+      "Sha256": "45e26150b811b1b33db23db90a45c30436546ac79df39d3857538dd29bf83de9"
     },
     {
       "File": "scenes_scenes_scenes/shadow_26.bundle",
-      "Sha256": "bac7063303ef8af20a6a249a85a00c93f34a061e7c8e885d1cdd97ce090cee09"
+      "Sha256": "1fd630038d817bf55be6526bbac7048dfffe304c9b6c8b2175fa886efdcd3ec4"
     },
     {
       "File": "scenes_scenes_scenes/shadow_27.bundle",
-      "Sha256": "3f76f6794a0d2380a46c9e2da59be96fa1c8b6bcebff494224ad725c5e2b8d24"
+      "Sha256": "04c25d7f9876270b3ba09b65c8e5206dc4435080257f97f25c18af200c58c186"
     },
     {
       "File": "scenes_scenes_scenes/shadow_28.bundle",
-      "Sha256": "423208ec0c064d6014de85cc1c681bddfc5d3848aeb2eb52fa3d76a05b027c43"
+      "Sha256": "1794369103c57c7a47f912058383e4710d83e30a18f436102a50c66861e07dc9"
     },
     {
       "File": "scenes_scenes_scenes/shadow_bilehaven_room.bundle",
-      "Sha256": "4c531aa0afde740575aac90245e796d51204c80aa1342adfc4f138ee5093bb3f"
+      "Sha256": "c1b012b1d1f32f668e8ce2a2db83f323b79ccff74af103293743c504bb35c2f9"
     },
     {
       "File": "scenes_scenes_scenes/shadow_weavehome.bundle",
-      "Sha256": "1c91c1217ce75fdd2d3d2adad397a39199393a72ba69b8d74aa284996f97cfed"
+      "Sha256": "1ee70cd7299db03ab66afcba44827dcb21c491aefb5a35ec9d22ab42193c90ae"
     },
     {
       "File": "scenes_scenes_scenes/shellgrave.bundle",
-      "Sha256": "5cd973fb183c2cacc72acd5ac608382183108e81944e93885747c65978d6290f"
+      "Sha256": "432312c922fc9be84d1ffd0698d291f761562582cc24afa22a34c01d064c2f94"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_01.bundle",
-      "Sha256": "b62a72364ad4c9d87d78d4970192c73c37b60fbad768d893e9f9bfd5d486e60c"
+      "Sha256": "f3fc05a5def7f0c94c2bb0b0797d30f4cd61fcc7507d002256d089257b94eb0c"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_01b.bundle",
-      "Sha256": "2707057f7aab62bfde849a6bf96746947ec7010f62da31861d3f1c1021f601e5"
+      "Sha256": "dc7d7a73b8961f1828258846b3a5843c1749eb441a8ecd3b788322b5c0af1343"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_02.bundle",
-      "Sha256": "5b55da233a0a67df308fa6ec187e18fda6609fec63605b78de98e1d179aa21bc"
+      "Sha256": "fe07e2d85691f7dc682d9fb337006cd196388f26d9dd9f23890f4c8a5485743a"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_03.bundle",
-      "Sha256": "d2bc7ebfaf7b7a75014f2f352733d7d0ba48dbddfa7934bc84e44dc97d86cf1a"
+      "Sha256": "d7552c140eb03c9b40eb724837f6f2a290524eab3d6b965a7a3a5f31045d5c1f"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_04b.bundle",
-      "Sha256": "99e5dbae82c8bc4ed09372acaab5199cc37c2df0563924b05af1dde5fd472da0"
+      "Sha256": "dc7034c3bbd5d10cf932b09c33babe2a6d9288dbd97693114991581e8d4c5bb9"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_04c.bundle",
-      "Sha256": "5142582986fabc4498beb4d80ef1f7b1e4f0e754ddb3ef1831ff61773843caad"
+      "Sha256": "678dafdb55a9486f7cfc1c6dc79c479fa3a9a766eae1f9c418da98746a48e026"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_08.bundle",
-      "Sha256": "e3ee09bd530b93aac7a02d74b4536a65ffd78d7b993df15bb960cacdf9762571"
+      "Sha256": "78defdf9aa3e0c388e9517a8bee49a82da0e6ededc3bb9e2fb28cfc653c63bcf"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_08c.bundle",
-      "Sha256": "e32fc7d4445e071dbfa4196a2a6eaa54e634b992696534e0ef4e3c9000dd58ce"
+      "Sha256": "0f48caac4dce95b89fefecc1af34c355ca26a75eb94965c9996c21e620db0ce7"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_10.bundle",
-      "Sha256": "9860df663fc2b16f638669a7ac96176600a8acf4b9b0c03d52710835ba376d32"
+      "Sha256": "6c582750b41d501ed44b1a28a281ce16c324f4fbd661d26b78ee5e52ab09494c"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_11.bundle",
-      "Sha256": "76e940d7ce33676d85996d505100fb6cac6a6a03ce02248ab2ecab6f192d42af"
+      "Sha256": "2f138fea1ddd904aa15f9735bfce792a6da810991f84fd29a8beac68aea04a4b"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_11b.bundle",
-      "Sha256": "55419c2d08d162577f8e2259f911b212250a798a4ac4f396c059cb6cf2f6275a"
+      "Sha256": "7dc14649adefb4af18cd100cda14548153bc5b466e7b5371f09799fc7f2beb1b"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_11b_memory.bundle",
-      "Sha256": "c86fbdbf6dcf520556ad4c06b793fd7a8a7d56b92ac661b15ee5ad72d279ef3f"
+      "Sha256": "de3aaa22cfcf9a2fdbefb93eb6085f5c6d9f5b9c26f1085472c5a1f11cc057b9"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_13.bundle",
-      "Sha256": "b452f8a6e1495b77f6e8fa3f25389c5756c410809e74a50ac2002a63cf9cbd8b"
+      "Sha256": "f4ee9294ecbc9db588e0c2ae2027cadaeaf30604ac46b8278f16856669e9b6f2"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_14.bundle",
-      "Sha256": "8afdf51a64dd34e710fd6dbcb6861696483706d976b41f401e1b6daf432c52f1"
+      "Sha256": "be84bc84a95cfee645877141d1e5e5f65c782ebe6d33c017d9d24c099df7b607"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_15.bundle",
-      "Sha256": "6e6cd588e61ba4dd00a97adce1735abc2821bdf68ae60461c79a028fb86833af"
+      "Sha256": "1cde7d6466f7c96c317768aac158d090443bb66d9fd9dca743ff0a0a1c854c43"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_16.bundle",
-      "Sha256": "22ecfdd68444c5478079aae63dd65f99632ce9555f1fe085c7052517bd83a5cb"
+      "Sha256": "c841127dc518d5036f44f455755c4d55d2a0dcd39f78ed41e5be6a1bfeb4585d"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_18.bundle",
-      "Sha256": "5e503f932df335a9d0cb51d30bdae63b51e4a5076e1428931e84fa1ab972ac67"
+      "Sha256": "4a0784f211e454eed8d51b4d37a2b9a9fe03f74140be62012a38b86c114a4eaf"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_19.bundle",
-      "Sha256": "816f838a88e2abb23b6d4937dc6d396119f61304ad1bd8a9ddf116b32dedbc11"
+      "Sha256": "2b491c9ed89af9b370fcf232023ff7587cb28d81da59dad3f3f48808f443d062"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_20.bundle",
-      "Sha256": "b1089b84b6c59465cddb109a0587ae308b20b6d0aacb0f6e880c124cf719a9cc"
+      "Sha256": "a89f19889a396b7170dbf7cff28fde0b9ac1a23f62d3075e181169dc08955741"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_22.bundle",
-      "Sha256": "626d11ef43adbe47067e4fab51fe4c2ffb1e36cc8412f55f13b7a1634f60cb9e"
+      "Sha256": "8b5d0cd840d31ceae32af648106b5171d59d621c539b0d304ec47b7738f9ae31"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_25.bundle",
-      "Sha256": "d8875d07ba805822afcfcecc844625f50de714130220d81c60c1b3b1f303e0b0"
+      "Sha256": "d9a492e3a2dca5e65d70c3845acfc019ec9900a8681f62d7cf6df9da897321b7"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_25b.bundle",
-      "Sha256": "69ef1cfde9bdc6773a406c414c5ea242e871afe31ea53c06f51c6700d1262226"
+      "Sha256": "0a9a41b596dfbd065bdfb6a67978125465431c64fbbe2141cc8a55a4a598a15f"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_26.bundle",
-      "Sha256": "343b45c265c1c2d9aea8fc4bc17313fd6984ccd6e7a2f4844d465d6c4c36805a"
+      "Sha256": "a1eb7b1cfaf9b3a395a1b9796d5cbda7037c7644402c16ed091684606a88a6f8"
     },
     {
       "File": "scenes_scenes_scenes/shellwood_witch.bundle",
-      "Sha256": "f06e14164164a75006c6104204321dcf15c7f53276a47266adb66c7285d33086"
+      "Sha256": "c5eb1c523df79d304d08f4b13cec8768fd27444f46912ce5fcc1ea34bd07b2e2"
     },
     {
       "File": "scenes_scenes_scenes/slab_01.bundle",
-      "Sha256": "d7426825673ce9408570c98a6a50edf2f3683cb1d525d913b577b04beae12c81"
+      "Sha256": "7aeaf8dc0e1e8eda56b05f82e5d033b8004821e3489ce94ad30d7e628a3a7611"
     },
     {
       "File": "scenes_scenes_scenes/slab_02.bundle",
-      "Sha256": "d1db8968a6bf1b83fafc21802f8081494b69a228204e89680a574914ec9cb8d0"
+      "Sha256": "7bdbfdde06bd4cb112d53fbf606902e60e07080d3a5ebf3d9801c8bef152fe4d"
     },
     {
       "File": "scenes_scenes_scenes/slab_03.bundle",
-      "Sha256": "8bf494a4788e1c16aa826f62166f85b008fdc39c1ffcb6b414c84a4dbeb184f8"
+      "Sha256": "ff22e16cbdfbc84bec3e0cd5043c4199fcab901b7098f1c0c7eeca33c446d437"
     },
     {
       "File": "scenes_scenes_scenes/slab_04.bundle",
-      "Sha256": "cb048b4482efca798c422f851d0914f69f50978a4ea97f62081c251e9bb88412"
+      "Sha256": "4d5c134afa235061d3638dd8a4fc40d00108d53f6128d14b110d93228ff48c22"
     },
     {
       "File": "scenes_scenes_scenes/slab_05.bundle",
-      "Sha256": "ffa95f189b907406cfa36cb55221f62e3f797a51e32e0c6528afdc2d9de5ad73"
+      "Sha256": "b4ac843961de6eea4d91a9d2615b31538584fa3156974c7797aa9212cbef605e"
     },
     {
       "File": "scenes_scenes_scenes/slab_06.bundle",
-      "Sha256": "7a8709c89e3fea0f491791baf36a2e92f4b33b663c6b100194a04b7b57b977ba"
+      "Sha256": "a1eacbcf8e8cb7db389cc2f83b280b52d2dc95060523119a56ee196a03a5fdc4"
     },
     {
       "File": "scenes_scenes_scenes/slab_07.bundle",
-      "Sha256": "5df17f64fb97843315d1b5b0deb7867ad3600f27c6ae644418a92a98900fa304"
+      "Sha256": "d2d3fb5794c82c39a9586f56661f8d5bab0d7dec8b60d6743c60c99d89e32e67"
     },
     {
       "File": "scenes_scenes_scenes/slab_08.bundle",
-      "Sha256": "85e35933fbebf3918a66313d7fdd5d70f1fa34105b8b25a4e0c3e3b2bdb5f9ab"
+      "Sha256": "4637ee0b9677f700a284539143e5b10abd914de85f774c60bc907e43c30cb2c7"
     },
     {
       "File": "scenes_scenes_scenes/slab_10b.bundle",
-      "Sha256": "8408a42fa1584b6f2ea3f98253092154519290b5c698af61618659984c6f6c85"
+      "Sha256": "5742fb99747838bda86bed2d5a8b6b85df8ce887045e11ddbef9cf0edee57bce"
     },
     {
       "File": "scenes_scenes_scenes/slab_10c.bundle",
-      "Sha256": "0c84dc862140973b89d2901500bd6381fbdc2153a42f283a20c49e79d4bc116b"
+      "Sha256": "cbcf4b0f20987a8c576eb6548f5673dcf58701b7b832390827377ecb687134c3"
     },
     {
       "File": "scenes_scenes_scenes/slab_12.bundle",
-      "Sha256": "bbb0293e4e6d518397d5726c85e81dbfadc7afb32cd84ba8a02736bafecdd34d"
+      "Sha256": "c43426d344d55ed2fe336b517f0465f53d0bdac26c88577bb6469ed065160c2d"
     },
     {
       "File": "scenes_scenes_scenes/slab_13.bundle",
-      "Sha256": "a00cde81a26ffa6af6320abbeeaf2775f268fcad3a016c206fba2402092d4cdc"
+      "Sha256": "f17dc526bd7c743fe48bf8e94650061cb0c919d6c95d1b89cb23cd1ce000a27d"
     },
     {
       "File": "scenes_scenes_scenes/slab_14.bundle",
-      "Sha256": "090be44d4b3573f1dcd0e7f402e4381ac936bc422b32f56a6128db09c02c3c30"
+      "Sha256": "43ea0e63610a1de5d6f7e57dcb525067921d1d55f6161099d1c24aeaa77ba6e1"
     },
     {
       "File": "scenes_scenes_scenes/slab_15.bundle",
-      "Sha256": "878ea2b3b1162c79c190a9d8902faebddd2f04d0f274daa8df18a35d8c505c4a"
+      "Sha256": "a2040abc1799c34ba9ab4abf6f931667619fbc8ec57b883ac667cdf4e8fffdbf"
     },
     {
       "File": "scenes_scenes_scenes/slab_16.bundle",
-      "Sha256": "1c5c35e9f895f378db46fc971d78cb7dc962c3801253a2e949fff3cb166bdda9"
+      "Sha256": "dc857670fa19893fafaa6e879c14e04ab7c29c7b65ab71983058f067e98e4c4d"
     },
     {
       "File": "scenes_scenes_scenes/slab_16b.bundle",
-      "Sha256": "82cad6584ce7822dcdc6738d1422e0ec874de9446da8421e89968ca9b4cee0fe"
+      "Sha256": "4a2f23c6fc8a7c0a4f34d0bb609d67f374103404fe9497e231df397d7b398757"
     },
     {
       "File": "scenes_scenes_scenes/slab_17.bundle",
-      "Sha256": "00e0ef9434d69e7ffee68585f3dc4754cdae81854531fdaa86db93dbd734ef3b"
+      "Sha256": "df027983bae8e0e507b4d96c41870fc30d1c5e020984ae8feac08aa24b40544f"
     },
     {
       "File": "scenes_scenes_scenes/slab_18.bundle",
-      "Sha256": "a1907a453c9c40967b9284c9671bbb3167e84f4b6426f8b818878433d55dd237"
+      "Sha256": "d0bfe13683bc397913909014f9b861b69a7f99e0b89afc0ee58e6e8d4ec0ed7d"
     },
     {
       "File": "scenes_scenes_scenes/slab_19b.bundle",
-      "Sha256": "b7f67ebe431b9f7a1a37495252ee65db57ef4ee468777faa0c96ede1ec705b93"
+      "Sha256": "7009444e3c008d9eabda1cfecd100e0f16bf1b07b2053886cc7b4961c6740b60"
     },
     {
       "File": "scenes_scenes_scenes/slab_20.bundle",
-      "Sha256": "5680e3e45327bceba5028dc7b9ae90b2022fe4080c5a1b52a9f211586030fffd"
+      "Sha256": "4498e2827e1008d965debd7816388777c8903428b94c497c506a0f731e9b9d4a"
     },
     {
       "File": "scenes_scenes_scenes/slab_21.bundle",
-      "Sha256": "7cf4e4beb68fdd9607c48ad1392b2fe917f8e42af2d2a78f772609c5fdc5d5b1"
+      "Sha256": "6d047551aebcee4a3a37680af70607efda43dbdf3029bd7f2d98568c80e7dbee"
     },
     {
       "File": "scenes_scenes_scenes/slab_22.bundle",
-      "Sha256": "0ef35d4893a07a004ee9a821b51b2e1f636a62aa4d1300dfc3c9543a1f0e87cb"
+      "Sha256": "6716b084ed5a83e8f8c6bfb1d3d859f172212f0e1ab16a082ba45159fdf2cfe5"
     },
     {
       "File": "scenes_scenes_scenes/slab_23.bundle",
-      "Sha256": "462ad342ac38c28c81793f76c54d9b93333ea909947f65f3eacc8e9d1191e0a8"
+      "Sha256": "a7d5f90500dc209d2d665c58836b6c8c0a72f1e78cb7dd7b37b101961268ca84"
     },
     {
       "File": "scenes_scenes_scenes/slab_cell.bundle",
-      "Sha256": "e55afdb42348a39ed24c7eb0694ddce17d5ea8f99fc16f239fb27a8624e38451"
+      "Sha256": "2a7363bdaef21f0511c7dc34fcab573f961f17960645c97ce307d23cfef8d3ba"
     },
     {
       "File": "scenes_scenes_scenes/slab_cell_creature.bundle",
-      "Sha256": "75b046a0ae91017b98a2a1e5b539a1c16f8f6d29be9b0aebe9a29d8bde50485f"
+      "Sha256": "8473cc8bf6a7ff33b7f159c61fbd746b349e843c0f57d5e4e0f14423828be146"
     },
     {
       "File": "scenes_scenes_scenes/slab_cell_quiet.bundle",
-      "Sha256": "7d3fec31a464c90651f3e564f937e9cdcb67c0e20a7adfca6bfb344c0c733f75"
+      "Sha256": "56b5637dd0bd854ee8f60219c968fa429e6b8396531f54e044bb25c03d297629"
     },
     {
       "File": "scenes_scenes_scenes/song_01.bundle",
-      "Sha256": "a1af38ac19800f1ce9fd5b0b5f54951a184d2c3d5bf8c830dae9b7e2e2f6bbc0"
+      "Sha256": "fbabf382b34ae7a06d22f8db36c5d2987333209af6b31adcbb8d5ac2b48a4830"
     },
     {
       "File": "scenes_scenes_scenes/song_01b.bundle",
-      "Sha256": "03effe6a6302afbd6dbdc8f7bdbd37399649107728af8072e93ea11ab20c0360"
+      "Sha256": "be72dd782b2cbaa9541d2f777dc9db96bd6ac13eceb524df5f2813baf9624367"
     },
     {
       "File": "scenes_scenes_scenes/song_01c.bundle",
-      "Sha256": "10ab001d5b61d5055c9bd82e02afdc2978f08ea4a7cff74f6ee79574f360138b"
+      "Sha256": "2397312a487ab3b1a4ce834773f553877b2f5d81798280d6200f5ce2305451d3"
     },
     {
       "File": "scenes_scenes_scenes/song_02.bundle",
-      "Sha256": "2a641e04b9c2a83e96df4d33f12c9e82e331c1c3d77455afe1673633a0df05d9"
+      "Sha256": "1cae3a0a5c7b4bd3dfa9b630db6f668b85f47aed174c174fa31fa16e95ff4a3f"
     },
     {
       "File": "scenes_scenes_scenes/song_03.bundle",
-      "Sha256": "4acf5307cbfacccc7e8734f6c00b2706a153c40fe99e0991cba2f937071be844"
+      "Sha256": "091bfe962b0042d05c03b13dca02690d54abdfc765f2cfd4a335a5ad1b2dc396"
     },
     {
       "File": "scenes_scenes_scenes/song_04.bundle",
-      "Sha256": "4e47f879f93852434a687dde7f0238fb846248a9c459f26ef0a6cb96c4522e65"
+      "Sha256": "0ca5bfc39ab73b6e0d7531feea4f48519b355028ae5edcdebdcccf5bebab5c58"
     },
     {
       "File": "scenes_scenes_scenes/song_05.bundle",
-      "Sha256": "e67e785760630e94cf7404ae0868095fcb6171c9563771e603b8b1cc8483ee60"
+      "Sha256": "b0095712f7f2723eadf387eee430a3bf6352066a4c788654f98877340fbe8f01"
     },
     {
       "File": "scenes_scenes_scenes/song_07.bundle",
-      "Sha256": "242fe7f65f0494769031b79a4866fbf55505f00fa0abfeda27bd2c9841a38953"
+      "Sha256": "1eb8767e27181980f12abeb39b1a27c40f84f21bdd9ee1e09fa0cc5569446682"
     },
     {
       "File": "scenes_scenes_scenes/song_08.bundle",
-      "Sha256": "0bf11726558567ff733171c8a2f4acda72166836b387d632bafe8bac55c24f6e"
+      "Sha256": "dde69e3c6bd49cdbecfe03d2d1659f2ffd27a6f67e6bb8bcfad0baa81e50d68e"
     },
     {
       "File": "scenes_scenes_scenes/song_09.bundle",
-      "Sha256": "83db66f4e51d31d2737ad5795717548a6b715a3aec857666e3cae3e0f7db7d84"
+      "Sha256": "be9ae7c921991cfbd67ee10b053a87de980428af4d2de66bbd64da12ba3a70e5"
     },
     {
       "File": "scenes_scenes_scenes/song_09b.bundle",
-      "Sha256": "405192a9151acc4f1242b74d1e7cc9295679443eba2e2f8e2d061ce9f34a07d1"
+      "Sha256": "b8a12740bba5e26d799153e82aaca5545502c7e2c5a353d56a475ef53f49e67d"
     },
     {
       "File": "scenes_scenes_scenes/song_10.bundle",
-      "Sha256": "a7c6c8381b94ec0ee8e6124edc4a4441292e383deba6755438b1b3fdfb9caecd"
+      "Sha256": "f610917f1c980208210832964b7de898688fe5eaa329531fc6f32b414f44568d"
     },
     {
       "File": "scenes_scenes_scenes/song_11.bundle",
-      "Sha256": "e5568a5efb93bac6a14712790d336d80ef9d5d81b6aa842932034b2106e5b22f"
+      "Sha256": "13859d3e562e86ac537405501908b53da3427c48d02df44ad7a92d9a5fa9873b"
     },
     {
       "File": "scenes_scenes_scenes/song_12.bundle",
-      "Sha256": "20b8ae904151d9bf1b6b851e4ed2442265ac9631e114c5a78e69acb591c05201"
+      "Sha256": "92295d5d8b25e4378978e455496195b2652053b03fb66dd0f99a6c89fe971c7f"
     },
     {
       "File": "scenes_scenes_scenes/song_13.bundle",
-      "Sha256": "3b1e1dd63bdaf14e511edc7d68d13559be64de419ff6b2fdc94918d2bda30fef"
+      "Sha256": "7a6126eb8b5917d5091d65e133bdf7c5d37c317aeecac6fa499def9c5f6b7d41"
     },
     {
       "File": "scenes_scenes_scenes/song_14.bundle",
-      "Sha256": "729571222fca1c13dce3b87d99b11cb42c4acb623e6082dc981c59638b64d864"
+      "Sha256": "131fda2469887ae7e927faa271cb7cd0f98e18d2700970cb0016e2ef1269ad99"
     },
     {
       "File": "scenes_scenes_scenes/song_15.bundle",
-      "Sha256": "4f930a3c5623387b0b3b05a9d277ac319d535cc26ade8b160faf80d60df8e110"
+      "Sha256": "79a5f16784886c57e89ed0717665ee801841741283e6fa75aba293bea7a7d1ba"
     },
     {
       "File": "scenes_scenes_scenes/song_17.bundle",
-      "Sha256": "cc4a55210b1c19eae1074664008a555239334b0ff0b7b05324870223296d4ef2"
+      "Sha256": "3b69a316aae0f7f048909b8478dff385dccff96abdf0c6b34b6fde72122b6844"
     },
     {
       "File": "scenes_scenes_scenes/song_18.bundle",
-      "Sha256": "cf25edd559ad03f53a1738f5282431ece39f32ad39a03ef4a984e33489509993"
+      "Sha256": "e3ce6a3e1a173ecdaeb5d37fa2cc9b151732dfe48267809a0a80a7c8b0e59930"
     },
     {
       "File": "scenes_scenes_scenes/song_19_entrance.bundle",
-      "Sha256": "7d98361c66c2d1c842800953a525b45ea9e8505cc875a65be123e3c843afa4e3"
+      "Sha256": "12a907e81034a413e976a328613482799496f2b276e54ed36d5c90c7075ce7bf"
     },
     {
       "File": "scenes_scenes_scenes/song_20.bundle",
-      "Sha256": "68e944170dccebe092d8798b20cea9b2eb5ae05cb332664199f7e799252f6126"
+      "Sha256": "cfa416525255da9a7541fb841d45d0ad5e65e5c80830d17ab26151fcf8011471"
     },
     {
       "File": "scenes_scenes_scenes/song_20b.bundle",
-      "Sha256": "d83109cdd870ce88de97920f03e5c87977efe65e4c7a07da1d8334bc4099cbfe"
+      "Sha256": "57a0eb5b79ed93f8e8bf8233879e1d101fa521504a9fc0b9592d5392f5ea16f6"
     },
     {
       "File": "scenes_scenes_scenes/song_24.bundle",
-      "Sha256": "610cf9bf90c6503ec12b1b5228514c80ac487234c366ae6efd9676db727f3c78"
+      "Sha256": "059e994bd6022e64bda952a483a2686cb670a736592d28245323c86dd51fda72"
     },
     {
       "File": "scenes_scenes_scenes/song_25.bundle",
-      "Sha256": "3223be98891bf674ccd9f41b732c48ef49471f867ed7cf2fc92d9d3216cb0b5f"
+      "Sha256": "c6eae08275b15e1f958e0a269e3203b5f708323eb81e14447f5706d93a9828c6"
     },
     {
       "File": "scenes_scenes_scenes/song_26.bundle",
-      "Sha256": "e271e92ef30aa9bb4cec7dcd35128f25d2429b32bc1b76b8fbc754ec404706ef"
+      "Sha256": "23839914bc68c9443b9659ba0fa05e57aa34cfaf388b4a1ac4f00b1bca512661"
     },
     {
       "File": "scenes_scenes_scenes/song_27.bundle",
-      "Sha256": "ca9bd6f29094e0108b38c952080109abcac52e69041a3069384f28c7f0676fbf"
+      "Sha256": "2243568e138b6f77cb8150c00e91130e6b01ae508a9d7744e5749821085cad68"
     },
     {
       "File": "scenes_scenes_scenes/song_28.bundle",
-      "Sha256": "44ad4bc3d91bf4dfabbabc62e0c7aa0a6f8139a70375ba5c7bde3c69161608dd"
+      "Sha256": "75985380ac04540362647aa32ab00b62e7668d5c51c86f0d472062090ac184fb"
     },
     {
       "File": "scenes_scenes_scenes/song_29.bundle",
-      "Sha256": "073e602fbf241795b5a2d85233bc9001be10565fcd8ca86c3a9d1b2c26005a3c"
+      "Sha256": "b0a28a9e4d606a7cd5cb1a65de852f1c68a68f722a5ae87b59b4d6770f98edb2"
     },
     {
       "File": "scenes_scenes_scenes/song_enclave.bundle",
-      "Sha256": "f783fc9bb7e760a4e7eb3c30dc56e70d7f498b9cb23a6bd9c8f0b1369d6a46b2"
+      "Sha256": "20cb72c1cc15f6a772a717968f026323877fe6949e17b31ab7f8a3e160fc4e40"
     },
     {
       "File": "scenes_scenes_scenes/song_enclave_tube.bundle",
-      "Sha256": "0b59b515ff7de004f3878ea7b6d9d15df845ca25425c9a1d45236f022bd08fee"
+      "Sha256": "fe40176db003d6924c37236660d5f3e435c6ee9b2f5a5f425c8f724220e3439b"
     },
     {
       "File": "scenes_scenes_scenes/song_tower_01.bundle",
-      "Sha256": "0912802e8a40fa28515022d90e28372d36ba9c7e3b69d16b94229f34073ce74d"
+      "Sha256": "ebb17950c6df3b184b167f15b1890f0a59f0585bbd73e6014f79532126e7ce84"
     },
     {
       "File": "scenes_scenes_scenes/song_tower_destroyed.bundle",
-      "Sha256": "aaf7f5becfa0e7f3ea1e4afe4f2f770d3c9f74b71019f9e3b6be65d32368a59d"
+      "Sha256": "6f89bed078a933b3aaf650fc7c55a4bc97a62e24692475353d54b7529c7fa0dd"
     },
     {
       "File": "scenes_scenes_scenes/sprintmaster_cave.bundle",
-      "Sha256": "f65664222e0778dd2d9b6604953c02d0132ffe27bf81f8367e5cef1a048344df"
+      "Sha256": "0acc027397a981c91984e777db58e9ab689fe3d82ae64778f6e5ba9ba2c12886"
     },
     {
       "File": "scenes_scenes_scenes/tube_hub.bundle",
-      "Sha256": "ae56e115979ab747bad8da47d5b5db98c4cf8a5a9db3b87dd09e75827d674d1e"
+      "Sha256": "6b406caca1a60bfe31bc4af046cb047c80715fd720bd4f1b250b3ea5d946ad60"
     },
     {
       "File": "scenes_scenes_scenes/tut_01.bundle",
-      "Sha256": "6a8b360e3189420b751f88cad318f1c0b303a6afc7f7285a5d8a4b0ecd18ef24"
+      "Sha256": "602e85a2c4d57a61e57489e2dbd5f6012075f23d9c713eec1d7305af7c9f8690"
     },
     {
       "File": "scenes_scenes_scenes/tut_01b.bundle",
-      "Sha256": "17c95686aac25774345b77313b85f7f9bd61d9aa2851e7a739c990343157d9d7"
+      "Sha256": "ac7af203ca9b8131b0f399e0d78befe4c85b2c3db0d86f1d5820a5fec8019840"
     },
     {
       "File": "scenes_scenes_scenes/tut_02.bundle",
-      "Sha256": "6bb8aa8f12761f7e8c62279ff22539d7e52b9f4f94b98b5b6067af27d2435178"
+      "Sha256": "b07c006f0e9728c581334bc65a8faf18b7dd696c2f46a2bf48d6e22734fa383d"
     },
     {
       "File": "scenes_scenes_scenes/tut_03.bundle",
-      "Sha256": "45262fa94e75ed6d78e32c7b8cf859e64609feab15dcda3a7adb5a96aafdc949"
+      "Sha256": "718c86583a767d246828d1c305f8f72f3756aef0014f4487c9fb19a3088dc84f"
     },
     {
       "File": "scenes_scenes_scenes/tut_04.bundle",
-      "Sha256": "99cbd1e840b821a3939771926d8826d85427c8189d5342dcd67b5a1c6b6dde46"
+      "Sha256": "3b716b5386b61f7b0f3cad7d3d1566daa277e287908c286a30cec270abe79266"
     },
     {
       "File": "scenes_scenes_scenes/tut_05.bundle",
-      "Sha256": "7e96f1e1a5452cad2e69471e76625bc16a0bdd463dad850ea25a8077c62e6dbc"
+      "Sha256": "defd33032b48c789bc44ce1a234d979ceeae8fa9883caeee731095edd715c38e"
     },
     {
       "File": "scenes_scenes_scenes/under_01.bundle",
-      "Sha256": "c0d7ba45841c7b8e942a3f01283a8ce64e90d6dd32f2a0eaed48ca8514588456"
+      "Sha256": "2f5852462568f218626e26077eb78febc3c64b5de86cc38dbadd5bbf1dc0d415"
     },
     {
       "File": "scenes_scenes_scenes/under_01b.bundle",
-      "Sha256": "a867052ee96b157e22f9f23edd387dc3f1d18701b7386677ff824945234eaacc"
+      "Sha256": "514f3d0ee243610dddacbc0c68eabe7651beb02c68f89d7613cdfedc4b8136f0"
     },
     {
       "File": "scenes_scenes_scenes/under_02.bundle",
-      "Sha256": "448cf1bc253e943587b73fb11e3e72f03028760d07e5cdcec30ad94c08cff2e4"
+      "Sha256": "185d9719eaab9fe173d6090a41ac5ff05e6180e45861c08b8f73abbc9cf5ab96"
     },
     {
       "File": "scenes_scenes_scenes/under_03.bundle",
-      "Sha256": "cc2b17308039f20c608fa52308b7b84d1c82ebca2057a66a385578773189d79c"
+      "Sha256": "ea3c6b7771d62a9c5cd64e290432b3b1b9a0a70fa44c2d8051831a1a26caa6d4"
     },
     {
       "File": "scenes_scenes_scenes/under_03b.bundle",
-      "Sha256": "54f365a860a494205a0fd50c891444b348c34c50b707ce6da0db4ce134939ccf"
+      "Sha256": "75458115b050fb27409492a861c7758056776ef8a688cb58ad0626c0f989bf49"
     },
     {
       "File": "scenes_scenes_scenes/under_03c.bundle",
-      "Sha256": "6601411520e57079d9336ca35f90d62ad7084328219fed44d1691bec30b6f48d"
+      "Sha256": "3ad034d8cdfad56eefc0730ddec2c7d88a6fa8cf3a71eaec372228e7b728d040"
     },
     {
       "File": "scenes_scenes_scenes/under_03d.bundle",
-      "Sha256": "36e565f78a0b8a4032f58d50ab8361d4c6984dfc459ebeca3b7f142afe6f0f7c"
+      "Sha256": "a315d9a4e65891eb161f29668d9e9e79ac7157269786ef0e45262d2290392242"
     },
     {
       "File": "scenes_scenes_scenes/under_04.bundle",
-      "Sha256": "e3328b6f52a911c2d9d5234084eb21f7b0240e3d66f47cd061d65d447740c5f0"
+      "Sha256": "374fca1c59c827338d50a8e6453b4fceb377bd32f9bc18e966115fd1a0213598"
     },
     {
       "File": "scenes_scenes_scenes/under_05.bundle",
-      "Sha256": "b3a063c331e2c75bb0b155d4e87f5330098c62a6beeb76db7602173a81f74887"
+      "Sha256": "71593978b8c5849eaf8cebe6d738072eb8de726b496795685b5f92909f63477f"
     },
     {
       "File": "scenes_scenes_scenes/under_06.bundle",
-      "Sha256": "8266b485b6ba252159513ca84a504d9bc2e9dadf295a2e47765308b11d827733"
+      "Sha256": "536a76531dfabb6fbb2df227fc1f1de4cf76053009a7a0d9715bb3f5568e9bf1"
     },
     {
       "File": "scenes_scenes_scenes/under_07.bundle",
-      "Sha256": "bb7f78a8bb1da896d57148e2bb5db77a62138a67b7e6cc9ed092c1fdf9bb2748"
+      "Sha256": "f50da5cb8366fe28ad770a29d5359093417cda6f6f73a2a7dc9ff47acce11856"
     },
     {
       "File": "scenes_scenes_scenes/under_07b.bundle",
-      "Sha256": "2d5cdb1bd79d63ade29e35673d0ed00f576604c653ddb44b3fff9e3bd83304d4"
+      "Sha256": "2012f374648bc409fff7c479fba2de362ff7a4c205fda4ab9f90844966b0fa21"
     },
     {
       "File": "scenes_scenes_scenes/under_07c.bundle",
-      "Sha256": "ee4da4987cd9c7276955b3f84551e15c82f5080611b962cd94d88da1e3769422"
+      "Sha256": "62f395949d12c32c4f39d7eeaf5a77385a850dd724d9652644ea783abe6c9b87"
     },
     {
       "File": "scenes_scenes_scenes/under_08.bundle",
-      "Sha256": "48e553e19bf7f4c3ed80b76305e4fc9b978b804492fc117f5ef74677e89b1b2a"
+      "Sha256": "b94548b288fe7e7fb9688aa79aa2100dd4cdbf3afeff0e48f9828ef6e5a00e57"
     },
     {
       "File": "scenes_scenes_scenes/under_10.bundle",
-      "Sha256": "636b887c5b8861766680cfc94e6f157804b51d72898cdaf762240f372a995d54"
+      "Sha256": "6228aee24e689dabcc0802226aea6888a7faca8a76c8f81009e8bcbff535275f"
     },
     {
       "File": "scenes_scenes_scenes/under_11.bundle",
-      "Sha256": "ebb93b6b8241b7421073c83dbda3d73615feb099e2f938cc10ea0805039ca0bb"
+      "Sha256": "0c58922466d852a0b111514a5713271d391acc4351e6cc2a6b806a5635d83a4a"
     },
     {
       "File": "scenes_scenes_scenes/under_12.bundle",
-      "Sha256": "2a7ae549df1c3b0893d9e675669e17dc4f9736696e2c260099603fe92bb2f9e7"
+      "Sha256": "6425dddb61e84380f63662950db5d7668e630dfc69416f67571054d1817cc793"
     },
     {
       "File": "scenes_scenes_scenes/under_13.bundle",
-      "Sha256": "4b4dfc2de18c59af639e2ae4893b7f74339fbd438a5a0af837eeb4d6fbd8b908"
+      "Sha256": "04b16c51fb2a4d69dd134f0b6cc8aa936ec3f177221c2b6bd9193d1fcc940ae3"
     },
     {
       "File": "scenes_scenes_scenes/under_14.bundle",
-      "Sha256": "f1e81bf57ee5e56ad0591a1ceee03201a5b3c2d51c9cd7ad76120c848a4e7bde"
+      "Sha256": "3209933d7ad6ff298b0a5e5306e8c804330c7d888024cc098d1387c879676432"
     },
     {
       "File": "scenes_scenes_scenes/under_16.bundle",
-      "Sha256": "fcdd4bdd95a3ba0aeadf165bc03dd43ea915f728c7551777a85ada4528a6a1b8"
+      "Sha256": "6d73578714c9fc5851646ee3455c7e641608603703381e798646aa80b3c56674"
     },
     {
       "File": "scenes_scenes_scenes/under_17.bundle",
-      "Sha256": "25a3483a4bdea07f44e03edea0b611b94b3622890e976e4932ff6a7174b44663"
+      "Sha256": "2246791a4465e648805aa72355a547270dd1385b23672245c8ba061422393cd4"
     },
     {
       "File": "scenes_scenes_scenes/under_18.bundle",
-      "Sha256": "9d08f13f99d8ba95d3f728eb6741d7c351f5cc5dc5abd8958a732b6667122ec0"
+      "Sha256": "003155a85191b98d2d037718f1f182f96787f877e633e4a74d8a0d38fe14b1cd"
     },
     {
       "File": "scenes_scenes_scenes/under_19.bundle",
-      "Sha256": "2652350d500758c9150fd62bf5ce423296e4e71787bc40013c297f8ca5918856"
+      "Sha256": "9a24f7942f43e4c913b03ee35761358917c2499d685d2be522ac01d42e8b3bec"
     },
     {
       "File": "scenes_scenes_scenes/under_19b.bundle",
-      "Sha256": "0522ca1e1b60f022cf5891c2a29cadb5d7cd2b1b7a12d9df2b40f584f5197293"
+      "Sha256": "bd2e2ca899e14e8cdda99c2d5e6623b2bf4d49dd77d8838e015af0c2d7bcb34c"
     },
     {
       "File": "scenes_scenes_scenes/under_19c.bundle",
-      "Sha256": "6bf31dc321313ae3f4bf5af3cf7811dcb036dbe88b5cab8aef464b929ad477b9"
+      "Sha256": "75bf0659da7984fd308d8d8c6ca77138168431aa5c5c27859190bb94635872a1"
     },
     {
       "File": "scenes_scenes_scenes/under_20.bundle",
-      "Sha256": "5a90e55db6a8e8ab19b723c46e5ece7713efe3cee0c3a87bc4e7d563f0a3003d"
+      "Sha256": "2aafc643440054c371ceb26bdf4077587a7789e011edcc82155eda378f8c472e"
     },
     {
       "File": "scenes_scenes_scenes/under_21.bundle",
-      "Sha256": "f81ee9da0f6c6743419af9a785be9569ed05f4b07e0bb7494c6dac60ac9abef9"
+      "Sha256": "6e005638d017cf222d2472199c2a58f25027c5388b6bac9a0c50be8685981446"
     },
     {
       "File": "scenes_scenes_scenes/under_22.bundle",
-      "Sha256": "607f99a129ce3a2b686e980ed76bbf3196ff3514eba356beafc68344f9c38020"
+      "Sha256": "497b0a3f53aa9910fb7f4cb42f463f8fcb12710e18d0e438b3353c63974bcd48"
     },
     {
       "File": "scenes_scenes_scenes/under_23.bundle",
-      "Sha256": "a6cedde6fb98094b10a61e4547b7ec63e6107d59288a06f7cdd8c5933f57bb7c"
+      "Sha256": "88b13f78ca274e6dcad7148a6a4978efe4f957db774fec4e8617d2fc34c9ac77"
     },
     {
       "File": "scenes_scenes_scenes/under_27.bundle",
-      "Sha256": "5eebc0d81416a8bd13d3cb2ea85222d429293841e758127657ed38b57cf42ded"
+      "Sha256": "15afad348c1c7f62e6210231109f3f4f96d3b2c64647c9842b38ce3538d4c936"
     },
     {
       "File": "scenes_scenes_scenes/ward_01.bundle",
-      "Sha256": "0df8fab6e8bb0ddc608a82dbc7f35adc401d7954c4e959e971425f8c9fe0916c"
+      "Sha256": "a0b30997c0251c5be986e978de8d58df36c54b0eab557d5bcedca5ca7f365616"
     },
     {
       "File": "scenes_scenes_scenes/ward_02.bundle",
-      "Sha256": "abd6c7a4364f11c9323c4cdec3008e4f3df5f196094a9c42721dfb43f2283ba4"
+      "Sha256": "8c0377820065a7169837c72b88c99c1fcd6b00c46840840105456b253467dfa6"
     },
     {
       "File": "scenes_scenes_scenes/ward_02_boss.bundle",
-      "Sha256": "8a640e696ac2e4e1d4afb6ed4192cefe86ee8f903f4b74e21f7c2a2b23fc03c7"
+      "Sha256": "656c3c398a3889c1d10851620583f2a444cc009b9a22d4cd03295a5fcb01988e"
     },
     {
       "File": "scenes_scenes_scenes/ward_02b.bundle",
-      "Sha256": "a2de57a3cf1f20d1ac179cc145efb352d189b1050bfdc35fe7460f4a929cc7c6"
+      "Sha256": "41a06821af6b1a5daac4ff0e2bbd223d2252eb2c21a87093a0edd90aa67e217e"
     },
     {
       "File": "scenes_scenes_scenes/ward_03.bundle",
-      "Sha256": "a2b2138b756c083cd429014e6c83efdfd9c5122a67cb902f857e18e962ea1d9c"
+      "Sha256": "647010fddec7281ad2d21c9f39f3c661bf48e4ea9d2be6a089d4f284ba16b500"
     },
     {
       "File": "scenes_scenes_scenes/ward_04.bundle",
-      "Sha256": "d67371a3ea583c8e2264d9b769b9ef1f3952d657c40e66b9760aac795c79ab3a"
+      "Sha256": "2338f4ba7b96064d43b1014c2d8928d1fbcf75123cfbfc32ea085011d844453c"
     },
     {
       "File": "scenes_scenes_scenes/ward_05.bundle",
-      "Sha256": "8b4c0d4637a802b2917d6e7986c3393405cea1fcc9cd7bb0e725ae134ce99796"
+      "Sha256": "0f05f3af592e0164bcc1edb068f2032ad74ead945509e29fb5ef8e2a0e743a1c"
     },
     {
       "File": "scenes_scenes_scenes/ward_06.bundle",
-      "Sha256": "b4b384b362f9fab79cdd88f2e8e02ec1ced94b16ba035cc4ef8f09098be5f8a3"
+      "Sha256": "0a5a9a17d7a2670759a648684e2a1adbbc7e0c70ddd5254d23eab3efb94c947c"
     },
     {
       "File": "scenes_scenes_scenes/ward_07.bundle",
-      "Sha256": "c06c7cee866c05c129951bc5d15aa0c8fa42abcc4d930de68955d973b7ff994f"
+      "Sha256": "df9bc1473d0845494dd54f76a622b3e8fb6fbe7874007d0e7bdb967b69bb8ab9"
     },
     {
       "File": "scenes_scenes_scenes/ward_09.bundle",
-      "Sha256": "508bf60c7d2c1d4255d8779410569cf804e7f1296f273eef9ab97307d2081fd2"
+      "Sha256": "b889f6bc9cd5811608cc0aed30a34237f5b14e30219800509d7d5fcecb7630b7"
     },
     {
       "File": "scenes_scenes_scenes/weave_02.bundle",
-      "Sha256": "f1dd9890e7f4daff3c44f321c26fc712ff915eba3fd2f95cfa9d863510ebbed5"
+      "Sha256": "4aed1065918b14d0ef5b9e3b64d0fb1a61fc97cc2b1f83c3e1bde46ba33ca743"
     },
     {
       "File": "scenes_scenes_scenes/weave_03.bundle",
-      "Sha256": "6fb7e5070ed2a0bbd380f6a1d1f7f234810ce425a00c60df8b00e2e77e2ba172"
+      "Sha256": "d09d8dac06b043870c5d6a65b2602e968e384b546f36d2cceaecf974ad3591c7"
     },
     {
       "File": "scenes_scenes_scenes/weave_04.bundle",
-      "Sha256": "b9b31f8ff4afd86686701749ea0dc272c2c6bf05434e63b5a9bac35e97d28eb0"
+      "Sha256": "84d88930c40791ccb0c5cb57258025519ec020845a537b3c4f226d1f50a64eb7"
     },
     {
       "File": "scenes_scenes_scenes/weave_05b.bundle",
-      "Sha256": "baf90e93f38a8cf6afd2c46979b6f4b86907a060e128a65b262665df775d80df"
+      "Sha256": "1a13b9a2da2a427de59a5f7b9a61c0e6454c2a6c9d16aa322b934050657df8b5"
     },
     {
       "File": "scenes_scenes_scenes/weave_07.bundle",
-      "Sha256": "0d858c79f4108fba5a0b717bb8627d1f1b0ec83c466f7e35577db12c29fe6f14"
+      "Sha256": "4437adf05093ecd56057e59582a9fb621194d3094d645bf80fa34cbf3ae1f87e"
     },
     {
       "File": "scenes_scenes_scenes/weave_08.bundle",
-      "Sha256": "7efdd819d19aff7a91e6e79540bc80dc1312391d3ebc1123215f72fcfd6638cc"
+      "Sha256": "8a4813d64f9120ad871e4a3294178fac6d1662b04b64edc20ed37cd7ac923398"
     },
     {
       "File": "scenes_scenes_scenes/weave_10.bundle",
-      "Sha256": "3a326adb5f34fbec2c8347c84a808ec908c20c6c6d2638e5b6f27ee0624b2488"
+      "Sha256": "6b6cec277eebf0b0f287084f853e6f85dfd24e734386d5b42fe613635278bc43"
     },
     {
       "File": "scenes_scenes_scenes/weave_11.bundle",
-      "Sha256": "5ec731aa5b87f0e90d0240e1846f399613be8e753bba0a35d053b6f0a9234b91"
+      "Sha256": "3d336385f592c6e362e880ce534cec3cd7b2122b7a8edd8bd218c67686533b9f"
     },
     {
       "File": "scenes_scenes_scenes/weave_12.bundle",
-      "Sha256": "3a72257873d7e75bad63e35b33d747f3a011a6f2e2b0b0a8eac3fb11f299caa5"
+      "Sha256": "ff2e084206e8a44979988298547cc79d685099dd75418bf92f3b6a7adb0a62b3"
     },
     {
       "File": "scenes_scenes_scenes/weave_13.bundle",
-      "Sha256": "f638c29a7037d3f0c7f0000969165e77911d876c06267b842e42530c7f4b8040"
+      "Sha256": "c4c53796562580654ac3160898378639140fda28177797c13e1667271aae8439"
     },
     {
       "File": "scenes_scenes_scenes/weave_14.bundle",
-      "Sha256": "a78060bf43251ccb24d88a93fa37c850bf19cc8de3384cb3faa3875eaeebc1e3"
+      "Sha256": "1badf828015fe47ceb51ef20090e766cad95e2ab5cbf80e5ba959481507e4c5f"
     },
     {
       "File": "scenes_scenes_scenes/wisp_02.bundle",
-      "Sha256": "394735ce9562e5fc7372ac9c6da1681be7a5d25f85aa1b89544d8d41203d3fc2"
+      "Sha256": "d3d91364df85c549afeb3b06a4fd1b5e3ace1765d04afc68ca728049fd5332db"
     },
     {
       "File": "scenes_scenes_scenes/wisp_03.bundle",
-      "Sha256": "e1ba26a1c694d2330bdbd0ccb0a3ee704e478d936d97f3295eaa40fce8704478"
+      "Sha256": "c2c09d3f9c0ccae3dc48d8abafff17bda9695721de19a64fbea74f90851fb136"
     },
     {
       "File": "scenes_scenes_scenes/wisp_04.bundle",
-      "Sha256": "b89272bd0fa4044d53e9c42273958f7d497e2bcb2e11c3cee9d2ef1cf9ef5f19"
+      "Sha256": "b198ab868bbb6798bc43dfbb9fc82c6e45f50cc372b1e25f3a63668921caf3ee"
     },
     {
       "File": "scenes_scenes_scenes/wisp_05.bundle",
-      "Sha256": "e490d74af338d1d60cd49d69f28f32c629dcdfd4e8cc4f60d860a6bb05d080d7"
+      "Sha256": "fd6e160d571b7f5ec2467a5718dde02eaf2c1a0c86a1daa22b9aa73e1fee76dd"
     },
     {
       "File": "scenes_scenes_scenes/wisp_06.bundle",
-      "Sha256": "5fad88c3f03174583d6b26faa51c94fccd6e288053ae9d931268c9a6f53c561a"
+      "Sha256": "22faa66e31d4fc03ed39a334c18dd0331d2383dd170137713c1a57f8a548b66b"
     },
     {
       "File": "scenes_scenes_scenes/wisp_07.bundle",
-      "Sha256": "b7d8383e421085e3039849f7790cb5b9019fc8da34cfb187d4bb499392b7baea"
+      "Sha256": "c8aa812f141c976cea6b22302a22b4f04c170ad0a0545c20801ee950df0294f5"
     },
     {
       "File": "scenes_scenes_scenes/wisp_08.bundle",
-      "Sha256": "414009c32be7943937c919ebb87f145c89bfa9f25b0d346694a3cd3744d233e2"
+      "Sha256": "ad673919286f679805e8bee861e3de84a445e81e148172982b0e70cc5cfc1ab0"
     },
     {
       "File": "scenes_scenes_scenes/wisp_09.bundle",
-      "Sha256": "9ed3b89d6fb6f4a60d3e5d870921b21546cdc1706e35e822c5a22aaca8762daa"
+      "Sha256": "32efacbab71f6ba7c73a05b8dcd054f59c06a8aa9e0aa107af450dad3a831195"
     }
   ]
 }

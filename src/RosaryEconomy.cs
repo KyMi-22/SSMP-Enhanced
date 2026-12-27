@@ -5,8 +5,8 @@ using System.Linq;
 using System.Threading;
 using BepInEx.Configuration;
 using HarmonyLib;
-using SSMP.Api.Client;
-using SSMP.Api.Server;
+using SSMP.Game.Client;
+using SSMP.Game.Server;
 using UnityEngine;
 
 namespace Silksong.CoopAssist
@@ -54,7 +54,7 @@ namespace Silksong.CoopAssist
         string RosaryIdentity = "";
         bool LoansOpen => Hosting ? loanSetting.Value : roomLoans;
         bool RosaryConnected => compatible && rosaryHooks && appearanceSender != null &&
-            AppearanceWire.CanSend(api?.NetClient.IsConnected == true, Value(outboundAddon, "Id"));
+            AppearanceWire.CanSend(api?.NetClient.IsConnected == true);
         bool WalletReady => rosarySave != null && !rosaryFailed && !Loading && !Down && rosaryPlayer != null &&
             rosaryPlayer == PlayerData.instance && rosaryPlayer.health > 0 && !applyingSnapshot && snapshotToken.Length == 0;
         bool CanWriteWallet => WalletReady && !rosarySaving && !NativeSaveBridge.IsWriting();
@@ -370,7 +370,7 @@ namespace Silksong.CoopAssist
         }
 
         // One definition of "a teammate we can trade rosaries with", used by both the borrow dialog and the pool panel.
-        bool IsRosaryPeer(IClientPlayer peer) => peer != null && Checked(peer.Id) && rosaryPeers.ContainsKey(peer.Id);
+            bool IsRosaryPeer(ClientPlayerData peer) => peer != null && Checked(peer.Id) && rosaryPeers.ContainsKey(peer.Id);
         bool PeerOnline(string identity) => rosaryPeers.ContainsValue(identity);
 
         bool TryRosaryIdentity(ushort peer, out string identity)
@@ -425,7 +425,7 @@ namespace Silksong.CoopAssist
 
         internal void LogWarning(string message) => Logger.LogWarning(message);
 
-        void AskRosaries(IClientPlayer peer, RosaryMode mode)
+        void AskRosaries(ClientPlayerData peer, RosaryMode mode)
         {
             if (!CanWriteWallet || purchase == null || purchase.Request != null ||
                 !TryRosaryIdentity(peer.Id, out var identity)) return;

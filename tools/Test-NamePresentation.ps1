@@ -13,7 +13,7 @@ Copy-Item -LiteralPath (Join-Path $out 'NameGlyphTests.runtimeconfig.json') -Des
 if($LASTEXITCODE -ne 0){throw 'Name presentation tests failed'}
 Add-Type -Path 'D:/Game/Hollow Knight Silksong/BepInEx/core/Mono.Cecil.dll'
 $assist=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $out 'Silksong.CoopAssist.dll'))
-$native=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $root 'upstream-release/silksong-coop-mod-0.4.142/SSMP/SSMP.dll'))
+$native=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $root 'upstream-release/silksong-coop-mod-0.5.38.1/SSMP/SSMP.dll'))
 try{
  $plugin=$assist.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin')
  function Calls($type,$name){@(($type.Methods|Where-Object Name -EQ $name).Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference]}|ForEach-Object {$_.Operand.Name})}
@@ -33,11 +33,16 @@ try{
  foreach($name in @('AddNameToPlayer','ChangeNameColor','DrawAsOwnName')){
   if(@($native.MainModule.GetType('SSMP.Game.Client.PlayerManager').Methods|Where-Object Name -EQ $name).Count -ne 1){throw 'Native name lifecycle hook changed'}
  }
- $server=$assist.MainModule.GetType('Silksong.CoopAssist.AssistServer')
- $client=$assist.MainModule.GetType('Silksong.CoopAssist.AssistClient')
- foreach($type in @($server,$client)){
-  $styleHandler=@(($type.Methods|Where-Object Name -EQ Initialize).Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.GenericInstanceMethod] -and $_.Operand.Name -eq 'RegisterPacketHandler' -and $_.Operand.GenericArguments.FullName -contains 'Silksong.CoopAssist.NameStyleMessage'})
-  if($styleHandler.Count -ne 1){throw 'Name style sender/receiver handler missing'}
- }
+ $plugin=$assist.MainModule.GetType('Silksong.CoopAssist.CoopAssistPlugin')
+ $register=$plugin.Methods|Where-Object Name -EQ 'RegisterCoopAssistHandlers'
+ $extensionHandlers=@($register.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.GenericInstanceMethod] -and $_.Operand.GenericArguments[0].FullName -eq 'SSMP.Networking.Packet.Data.CoopAssistPacketData'})
+ if(@($extensionHandlers|Where-Object {$_.Operand.Name -eq 'RegisterClientUpdatePacketHandler'}).Count -ne 1 -or
+    @($extensionHandlers|Where-Object {$_.Operand.Name -eq 'RegisterServerUpdatePacketHandler'}).Count -ne 1){throw 'Extension packet handlers missing'}
+ $receiver=$plugin.Methods|Where-Object Name -EQ 'ReceiveClientPacket'
+ $namedStyle=@($receiver.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.Name -eq 'QueueNameStyle'})
+ if($namedStyle.Count -ne 1){throw 'Name style client receiver missing'}
+ $serverReceiver=$plugin.Methods|Where-Object Name -EQ 'ReceiveServerPacket'
+ $relay=@($serverReceiver.Body.Instructions|Where-Object {$_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.Name -eq 'Publish'})
+ if($relay.Count -lt 1){throw 'Name style server relay missing'}
  'Passed native name lifecycle, independent polling, shared style application, white identity and style network bindings. Static only.'
 }finally{$assist.Dispose();$native.Dispose()}

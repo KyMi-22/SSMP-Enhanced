@@ -9,7 +9,6 @@ using System.Text;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
-using SSMP.Api.Client;
 using UnityEngine;
 
 namespace Silksong.CoopAssist
@@ -23,8 +22,8 @@ namespace Silksong.CoopAssist
         static readonly ConditionalWeakTable<SimpleShopMenu, object> SimpleShopOpenings = new ConditionalWeakTable<SimpleShopMenu, object>();
         static readonly ConditionalWeakTable<object, RosaryTransfer> Contributions = new ConditionalWeakTable<object, RosaryTransfer>();
         static readonly ConditionalWeakTable<Fsm, BenchConfirmation> BenchConfirmations = new ConditionalWeakTable<Fsm, BenchConfirmation>();
-        static readonly Type ScenePath = typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.ScenePath", true);
-        static readonly MethodInfo GetScenePath = AccessTools.Method(ScenePath, "Get", new[] { typeof(Transform) });
+        static readonly Type ScenePath = typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.ScenePath", true);
+        static readonly MethodInfo GetScenePath = AccessTools.Method(ScenePath, "Get", new[] { typeof(Transform), typeof(Transform) });
         static CoopAssistPlugin Plugin => CoopAssistPlugin.Instance;
 
         sealed class BenchConfirmation
@@ -37,7 +36,7 @@ namespace Silksong.CoopAssist
         internal static void Install()
         {
             var hooks = new Harmony(PatchId);
-            var native = typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Save.CoopSave", true);
+            var native = typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Save.CoopSave", true);
             var dialogue = AccessTools.Inner(typeof(DialogueYesNoBox), "<>c__DisplayClass33_0");
             Patch(typeof(ShopItemStats), "BuyFail", postfix: nameof(OfferShopItem));
             Patch(typeof(ShopItemStats), "CanBuy", postfix: nameof(CanBuyShopItem));
@@ -443,7 +442,7 @@ namespace Silksong.CoopAssist
         static bool RecordBench(Fsm bench, int personal, string contribution)
         {
             if (bench.GameObject == null || GetScenePath == null) return false;
-            var path = (string)GetScenePath.Invoke(null, new object[] { bench.GameObject.transform });
+            var path = (string)GetScenePath.Invoke(null, new object[] { bench.GameObject.transform, null });
             var unique = bench.GameObject.scene.name + "/" + path;
             using var sha = SHA256.Create();
             var key = new Guid(sha.ComputeHash(Encoding.UTF8.GetBytes(unique)).Take(16).ToArray()).ToString("N");

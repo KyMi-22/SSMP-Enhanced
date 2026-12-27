@@ -27,8 +27,8 @@ namespace Silksong.CoopAssist
         static readonly Dictionary<int,Original> originals=new Dictionary<int,Original>();
         static readonly HashSet<int> captureFailed=new HashSet<int>();
         static readonly List<int> dead=new List<int>();
-        static readonly Type own=typeof(SSMP.Api.Client.ClientAddon).Assembly.GetType("SSMP.Game.Client.Skin.OwnSkin");
-        static readonly Type nativeT2D=typeof(SSMP.Api.Client.ClientAddon).Assembly.GetType("SSMP.Game.Client.Skin.CustomizerT2D");
+        static readonly Type own=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Skin.OwnSkin");
+        static readonly Type nativeT2D=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Skin.CustomizerT2D");
         static MonoBehaviour loader;
         static ManualLogSource log;
         static MethodInfo swap,choose,dress,afterChosen;

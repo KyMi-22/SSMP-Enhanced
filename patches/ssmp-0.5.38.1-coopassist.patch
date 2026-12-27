@@ -1,0 +1,498 @@
+diff --git a/SSMP/Game/Client/ClientManager.cs b/SSMP/Game/Client/ClientManager.cs
+index c900165..95526f9 100644
+--- a/SSMP/Game/Client/ClientManager.cs
++++ b/SSMP/Game/Client/ClientManager.cs
+@@ -339,6 +339,26 @@ internal class ClientManager {
+     /// </summary>
+     public IServerSettings ServerSettings => _serverSettings;
+ 
++    // Accessors and notifications for the bundled Coop Assist extension. They are the same
++    // values and moments that the old addon API exposed, without making the rest of SSMP a
++    // public API again.
++    internal IReadOnlyCollection<ClientPlayerData> Players => _playerData.Values;
++
++    internal ClientPlayerData? GetPlayer(ushort id) =>
++        _playerData.TryGetValue(id, out var player) ? player : null;
++
++    internal ModSettings ModSettings => _modSettings;
++
++    internal MapManager MapManager => _mapManager;
++
++    internal PlayerManager PlayerManager => _playerManager;
++
++    internal event Action<ClientPlayerData>? PlayerDisconnectEvent;
++
++    internal event Action<ClientPlayerData>? PlayerEnterSceneEvent;
++
++    internal event Action<ClientPlayerData>? PlayerLeaveSceneEvent;
++
+     public ClientManager(
+         NetClient netClient,
+         PacketManager packetManager,
+@@ -1173,6 +1193,14 @@ internal class ClientManager {
+ 
+         // The player's data before it is removed
+         _playerData.TryGetValue(id, out var playerData);
++
++        if (playerData != null) {
++            try {
++                PlayerDisconnectEvent?.Invoke(playerData);
++            } catch (Exception e) {
++                Logger.Warn($"Exception in Coop Assist player disconnect event: {e}");
++            }
++        }
+         
+         // Tell the animation manager that the player left the scene (because they disconnected)
+         if (playerData != null) {
+@@ -1401,6 +1429,12 @@ internal class ClientManager {
+         _bossRoomCoop.OnPlayerEnterScene();
+         _entityManager.OnPlayerEnterScene();
+         _coopSave.OnPlayerEnterScene(playerData, cameIn);
++
++        try {
++            PlayerEnterSceneEvent?.Invoke(playerData);
++        } catch (Exception e) {
++            Logger.Warn($"Exception in Coop Assist player enter event: {e}");
++        }
+     }
+ 
+     /// <summary>
+@@ -1445,6 +1479,12 @@ internal class ClientManager {
+         // Their character goes back among the spare ones, for whoever comes in next; left on their record, a lookup by
+         // the character could take that player for them (the user, 12-08, after the review of c452906)
+         playerData.PlayerObject = null;
++
++        try {
++            PlayerLeaveSceneEvent?.Invoke(playerData);
++        } catch (Exception e) {
++            Logger.Warn($"Exception in Coop Assist player leave event: {e}");
++        }
+     }
+ 
+     /// <summary>
+diff --git a/SSMP/Game/Client/MapManager.cs b/SSMP/Game/Client/MapManager.cs
+index d600d76..9eb8632 100644
+--- a/SSMP/Game/Client/MapManager.cs
++++ b/SSMP/Game/Client/MapManager.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Collections.Generic;
++using System.Collections.Generic;
+ using System.Diagnostics;
+ using GlobalEnums;
+ using GlobalSettings;
+@@ -37,6 +37,31 @@ internal class MapManager {
+     /// </summary>
+     private readonly Dictionary<ushort, PlayerMapEntry> _mapEntries;
+ 
++    /// <summary>
++    /// The map icon object currently held for a player, or null when they have none.
++    /// Used by the bundled Coop Assist extension to keep colours on the teammate map icons.
++    /// </summary>
++    internal GameObject? GetMapObject(ushort id) =>
++        _mapEntries.TryGetValue(id, out var entry) ? entry.GameObject : null;
++
++    /// <summary>
++    /// Last map icon position and visibility for a teammate. Travel selection uses the same
++    /// map coordinates as the icon without depending on the removed public map interface.
++    /// </summary>
++    internal bool TryGetMapEntry(ushort id, out bool hasMapIcon, out float x, out float y) {
++        if (_mapEntries.TryGetValue(id, out var entry)) {
++            hasMapIcon = entry.HasMapIcon;
++            x = entry.Position.X;
++            y = entry.Position.Y;
++            return true;
++        }
++
++        hasMapIcon = false;
++        x = 0;
++        y = 0;
++        return false;
++    }
++
+     /// <summary>
+     /// The last sent map position.
+     /// </summary>
+diff --git a/SSMP/Game/GameManager.cs b/SSMP/Game/GameManager.cs
+index c3e40e9..bb02615 100644
+--- a/SSMP/Game/GameManager.cs
++++ b/SSMP/Game/GameManager.cs
+@@ -1,4 +1,4 @@
+-﻿using SSMP.Game.Client;
++using SSMP.Game.Client;
+ using SSMP.Game.Server;
+ using SSMP.Game.Settings;
+ using SSMP.Networking.Client;
+@@ -15,6 +15,23 @@ namespace SSMP.Game;
+ /// Instantiates all necessary classes to start multiplayer activities.
+ /// </summary>
+ internal class GameManager {
++    /// <summary>
++    /// The live manager of this game, for the bundled Coop Assist extension. Cleared on shutdown.
++    /// </summary>
++    internal static GameManager? Current { get; private set; }
++
++    internal UiManager UiManager => _uiManager;
++
++    internal ClientManager ClientManager => _clientManager;
++
++    internal ModServerManager ServerManager => _serverManager;
++
++    internal NetServer NetServer => _netServer;
++
++    internal NetClient NetClient => _netClient;
++
++    internal PacketManager PacketManager { get; }
++
+     /// <summary>
+     /// The UI manager instance for the mod.
+     /// </summary>
+@@ -47,6 +64,7 @@ internal class GameManager {
+         var modSettings = ModSettings.Load();
+ 
+         var packetManager = new PacketManager();
++        PacketManager = packetManager;
+ 
+         var netClient = new NetClient(packetManager);
+         _netClient = netClient;
+@@ -79,6 +97,7 @@ internal class GameManager {
+             clientServerSettings,
+             modSettings
+         );
++        Current = this;
+     }
+ 
+     /// <summary>
+@@ -135,6 +154,9 @@ internal class GameManager {
+     /// </summary>
+     public void Shutdown() {
+         Logging.Logger.Info("GameManager: Shutting down...");
++        if (ReferenceEquals(Current, this)) {
++            Current = null;
++        }
+ 
+         // Each step on its own, so that one that fails does not keep the ones after it from running: Steam is let go
+         // last, and only once nothing is left asking it anything (SteamRelayRecorder)
+diff --git a/SSMP/Game/Server/ServerManager.cs b/SSMP/Game/Server/ServerManager.cs
+index a39828a..7a8b3c9 100644
+--- a/SSMP/Game/Server/ServerManager.cs
++++ b/SSMP/Game/Server/ServerManager.cs
+@@ -153,6 +153,12 @@ internal abstract class ServerManager {
+     /// </summary>
+     public IReadOnlyCollection<IServerPlayer> Players => new List<IServerPlayer>(_playerData.Values);
+ 
++    /// <summary>
++    /// Looks a connected player up by id, for the bundled Coop Assist extension.
++    /// </summary>
++    internal IServerPlayer? GetPlayer(ushort id) =>
++        _playerData.TryGetValue(id, out var player) ? player : null;
++
+     /// <summary>
+     /// Event that is called when a player connects to the server.
+     /// </summary>
+diff --git a/SSMP/Networking/Client/ClientUpdateManager.cs b/SSMP/Networking/Client/ClientUpdateManager.cs
+index b0b468a..90b8f68 100644
+--- a/SSMP/Networking/Client/ClientUpdateManager.cs
++++ b/SSMP/Networking/Client/ClientUpdateManager.cs
+@@ -121,6 +121,32 @@ internal class ClientUpdateManager : UpdateManager<ServerUpdatePacket, ServerUpd
+         }
+     }
+ 
++    /// <summary>
++    /// Adds one encoded Coop Assist frame to the packet being assembled. On a full slot the
++    /// caller keeps the frame in its own bounded outbox and tries again on a later update.
++    /// </summary>
++    internal bool QueueCoopAssist(byte kind, byte[] payload, bool replace) {
++        if (kind > 7) return false;
++        var id = (ServerUpdatePacketId) (22 + kind);
++        lock (Lock) {
++            if (replace) {
++                var fresh = new CoopAssistPacketData(kind == 0);
++                if (!fresh.TryAdd(payload)) return false;
++                CurrentUpdatePacket.SetSendingPacketData(id, fresh);
++                return true;
++            }
++
++            if (CurrentUpdatePacket.TryGetSendingPacketData(id, out var existing)) {
++                return existing is CoopAssistPacketData data && data.TryAdd(payload);
++            }
++
++            var created = new CoopAssistPacketData(false);
++            if (!created.TryAdd(payload)) return false;
++            CurrentUpdatePacket.SetSendingPacketData(id, created);
++            return true;
++        }
++    }
++
+     /// <summary>
+     /// Update the player map position in the current packet.
+     /// </summary>
+diff --git b/SSMP/Networking/Packet/Data/CoopAssistPacketData.cs b/SSMP/Networking/Packet/Data/CoopAssistPacketData.cs
+new file mode 100644
+index 0000000..1dc8601
+--- /dev/null
++++ b/SSMP/Networking/Packet/Data/CoopAssistPacketData.cs
+@@ -0,0 +1,81 @@
++using System;
++using System.Collections.Generic;
++
++namespace SSMP.Networking.Packet.Data;
++
++/// <summary>
++/// One Coop Assist update slot. The enum slot identifies the message kind; this class only
++/// carries already encoded frames. Keeping each kind in its own slot preserves the update
++/// packet's normal "newer supersedes older" reliability rule for state-like messages.
++///
++/// The slot is deliberately bounded. A frame that does not fit stays in Coop Assist's own
++/// per-peer outbox (and is retried on the next update) instead of growing an update packet
++/// until its two-byte length overflows and the whole packet is dropped.
++/// </summary>
++internal sealed class CoopAssistPacketData : IPacketData {
++    /// <summary>Maximum bytes of frames in one update slot, excluding the two-byte count.</summary>
++    internal const int MaxPayloadBytes = 32 * 1024;
++
++    /// <summary>Maximum number of frames carried by one update slot.</summary>
++    internal const int MaxItems = 128;
++
++    /// <summary>Largest single encoded frame accepted from the wire.</summary>
++    internal const int MaxItemBytes = 32 * 1024;
++
++    private readonly List<byte[]> _items = new();
++    private int _payloadBytes;
++
++    internal CoopAssistPacketData(bool dropIfNewer) {
++        DropReliableDataIfNewerExists = dropIfNewer;
++    }
++
++    public bool IsReliable => true;
++
++    public bool DropReliableDataIfNewerExists { get; }
++
++    internal int Count => _items.Count;
++
++    internal int PayloadBytes => _payloadBytes;
++
++    internal IReadOnlyList<byte[]> Items => _items;
++
++    /// <summary>Appends a frame if it fits the bounded slot.</summary>
++    internal bool TryAdd(byte[] item) {
++        if (item == null || item.Length == 0 || item.Length > MaxItemBytes) return false;
++        var cost = 4 + item.Length;
++        if (_items.Count >= MaxItems || _payloadBytes + cost > MaxPayloadBytes) return false;
++        _items.Add(item);
++        _payloadBytes += cost;
++        return true;
++    }
++
++    public void WriteData(IPacket packet) {
++        packet.Write((ushort) _items.Count);
++        for (var i = 0; i < _items.Count; i++) {
++            var item = _items[i];
++            packet.Write(item.Length);
++            packet.Write(item);
++        }
++    }
++
++    public void ReadData(IPacket packet) {
++        var count = packet.ReadUShort();
++        if (count > MaxItems) throw new InvalidOperationException("Coop Assist slot has too many frames");
++        var total = 0;
++        for (var i = 0; i < count; i++) {
++            var length = packet.ReadInt();
++            if (length <= 0 || length > MaxItemBytes) {
++                throw new InvalidOperationException("Coop Assist frame has an invalid length");
++            }
++
++            total += 4 + length;
++            if (total > MaxPayloadBytes) {
++                throw new InvalidOperationException("Coop Assist slot exceeds its payload limit");
++            }
++
++            _items.Add(packet.ReadBytes(length));
++        }
++
++        _payloadBytes = total;
++    }
++}
+diff --git a/SSMP/Networking/Packet/Update/ClientUpdatePacket.cs b/SSMP/Networking/Packet/Update/ClientUpdatePacket.cs
+index 79b9760..9e748b8 100644
+--- a/SSMP/Networking/Packet/Update/ClientUpdatePacket.cs
++++ b/SSMP/Networking/Packet/Update/ClientUpdatePacket.cs
+@@ -51,6 +51,16 @@ internal class ClientUpdatePacket : UpdatePacket<ClientUpdatePacketId> {
+                 return new PacketDataCollection<CoopHitUpdate>();
+             case ClientUpdatePacketId.CoopCheckUpdate:
+                 return new PacketDataCollection<CoopCheckUpdate>();
++            case ClientUpdatePacketId.CoopAssistHostAnchor:
++                return new CoopAssistPacketData(true);
++            case ClientUpdatePacketId.CoopAssistAppearance:
++            case ClientUpdatePacketId.CoopAssistTeamTravel:
++            case ClientUpdatePacketId.CoopAssistHostSnapshot:
++            case ClientUpdatePacketId.CoopAssistNameStyle:
++            case ClientUpdatePacketId.CoopAssistSharedMaps:
++            case ClientUpdatePacketId.CoopAssistRosaries:
++            case ClientUpdatePacketId.CoopAssistEquipment:
++                return new CoopAssistPacketData(false);
+             default:
+                 return new EmptyData();
+         }
+diff --git a/SSMP/Networking/Packet/Update/ClientUpdatePacketId.cs b/SSMP/Networking/Packet/Update/ClientUpdatePacketId.cs
+index ada0cb3..6b3de99 100644
+--- a/SSMP/Networking/Packet/Update/ClientUpdatePacketId.cs
++++ b/SSMP/Networking/Packet/Update/ClientUpdatePacketId.cs
+@@ -124,4 +124,15 @@ internal enum ClientUpdatePacketId {
+     /// The room another player is in now, or none while they are between rooms.
+     /// </summary>
+     PlayerRoom = 25,
++
++    // Coop Assist extension slots. They are append-only so every existing bit stays in place
++    // and the flag is still one uint (23 + 8 values). CoopAssistPacketData carries their data.
++    CoopAssistHostAnchor = 26,
++    CoopAssistAppearance = 27,
++    CoopAssistTeamTravel = 28,
++    CoopAssistHostSnapshot = 29,
++    CoopAssistNameStyle = 30,
++    CoopAssistSharedMaps = 31,
++    CoopAssistRosaries = 32,
++    CoopAssistEquipment = 33,
+ }
+diff --git a/SSMP/Networking/Packet/Update/ServerUpdatePacket.cs b/SSMP/Networking/Packet/Update/ServerUpdatePacket.cs
+index 022fb42..8e1b52a 100644
+--- a/SSMP/Networking/Packet/Update/ServerUpdatePacket.cs
++++ b/SSMP/Networking/Packet/Update/ServerUpdatePacket.cs
+@@ -35,6 +35,16 @@ internal class ServerUpdatePacket : UpdatePacket<ServerUpdatePacketId> {
+                 return new PacketDataCollection<CoopHitUpdate>();
+             case ServerUpdatePacketId.CoopCheckUpdate:
+                 return new PacketDataCollection<CoopCheckUpdate>();
++            case ServerUpdatePacketId.CoopAssistHostAnchor:
++                return new CoopAssistPacketData(true);
++            case ServerUpdatePacketId.CoopAssistAppearance:
++            case ServerUpdatePacketId.CoopAssistTeamTravel:
++            case ServerUpdatePacketId.CoopAssistHostSnapshot:
++            case ServerUpdatePacketId.CoopAssistNameStyle:
++            case ServerUpdatePacketId.CoopAssistSharedMaps:
++            case ServerUpdatePacketId.CoopAssistRosaries:
++            case ServerUpdatePacketId.CoopAssistEquipment:
++                return new CoopAssistPacketData(false);
+             default:
+                 return new EmptyData();
+         }
+diff --git a/SSMP/Networking/Packet/Update/ServerUpdatePacketId.cs b/SSMP/Networking/Packet/Update/ServerUpdatePacketId.cs
+index 82d9b07..ebc9572 100644
+--- a/SSMP/Networking/Packet/Update/ServerUpdatePacketId.cs
++++ b/SSMP/Networking/Packet/Update/ServerUpdatePacketId.cs
+@@ -105,5 +105,15 @@ public enum ServerUpdatePacketId {
+     /// A comparison of the state of the room between the games of the two players of a two-player save, for the other
+     /// player.
+     /// </summary>
+-    CoopCheckUpdate = 21
++    CoopCheckUpdate = 21,
++
++    // Coop Assist extension slots, appended after the stock IDs (19 + 8 values, still one uint).
++    CoopAssistHostAnchor = 22,
++    CoopAssistAppearance = 23,
++    CoopAssistTeamTravel = 24,
++    CoopAssistHostSnapshot = 25,
++    CoopAssistNameStyle = 26,
++    CoopAssistSharedMaps = 27,
++    CoopAssistRosaries = 28,
++    CoopAssistEquipment = 29
+ }
+diff --git a/SSMP/Networking/Server/ServerUpdateManager.cs b/SSMP/Networking/Server/ServerUpdateManager.cs
+index b8c034a..834e2b6 100644
+--- a/SSMP/Networking/Server/ServerUpdateManager.cs
++++ b/SSMP/Networking/Server/ServerUpdateManager.cs
+@@ -108,6 +108,32 @@ internal class ServerUpdateManager : UpdateManager<ClientUpdatePacket, ClientUpd
+         return collection;
+     }
+ 
++    /// <summary>
++    /// Adds one encoded Coop Assist frame to this client's packet. Returns false when the
++    /// current slot is full; the extension retries from its per-peer outbox on a later tick.
++    /// </summary>
++    internal bool QueueCoopAssist(byte kind, byte[] payload, bool replace) {
++        if (kind > 7) return false;
++        var id = (ClientUpdatePacketId) (26 + kind);
++        lock (Lock) {
++            if (replace) {
++                var fresh = new CoopAssistPacketData(kind == 0);
++                if (!fresh.TryAdd(payload)) return false;
++                CurrentUpdatePacket.SetSendingPacketData(id, fresh);
++                return true;
++            }
++
++            if (CurrentUpdatePacket.TryGetSendingPacketData(id, out var existing)) {
++                return existing is CoopAssistPacketData data && data.TryAdd(payload);
++            }
++
++            var created = new CoopAssistPacketData(false);
++            if (!created.TryAdd(payload)) return false;
++            CurrentUpdatePacket.SetSendingPacketData(id, created);
++            return true;
++        }
++    }
++
+     /// <summary>
+     /// Send a slice packet immediately, bypassing the gameplay tick loop.
+     /// </summary>
+diff --git a/SSMP/SSMP.csproj b/SSMP/SSMP.csproj
+index 99f7b6f..5a74da6 100644
+--- a/SSMP/SSMP.csproj
++++ b/SSMP/SSMP.csproj
+@@ -40,7 +40,10 @@
+         version as the last one is indistinguishable from it, which is what made the old fixed 0.3.1.0 useless
+         to compare against. Kept ahead of upstream's own 0.3.1.0 because this copy is a fork, not a patch of it.
+         -->
+-        <Version>0.5.38.0</Version>
++        <!-- 0.5.38.1 is the bundled build with the Coop Assist extension slots. The fourth
++             component is part of ModVersion.Short, so a stock 0.5.38 peer is refused at the
++             handshake instead of receiving an update packet it cannot read. -->
++        <Version>0.5.38.1</Version>
+         <PackageId>Silksong.SSMP</PackageId>
+     </PropertyGroup>
+ 
+diff --git a/SSMP/SSMPPlugin.cs b/SSMP/SSMPPlugin.cs
+index 6ab0e71..dbc9b64 100644
+--- a/SSMP/SSMPPlugin.cs
++++ b/SSMP/SSMPPlugin.cs
+@@ -2,6 +2,12 @@ using BepInEx;
+ using SSMP.Hooks;
+ using SSMP.Logging;
+ using SSMP.Util;
++using System.Runtime.CompilerServices;
++
++// Coop Assist is bundled with this build and extends its update packets with cooperative
++// features that are optional to SSMP itself. All exported types stay unchanged.
++[assembly: InternalsVisibleTo("Silksong.CoopAssist")]
++[assembly: InternalsVisibleTo("Silksong.CoopAssist.Tests")]
+ 
+ namespace SSMP;
+ 
+diff --git a/SSMP/Ui/UiManager.cs b/SSMP/Ui/UiManager.cs
+index 31cefbe..d354334 100644
+--- a/SSMP/Ui/UiManager.cs
++++ b/SSMP/Ui/UiManager.cs
+@@ -112,6 +112,9 @@ internal class UiManager {
+     /// </summary>
+     internal static ChatBox InternalChatBox = null!;
+ 
++    /// <summary>The chat box, for the bundled Coop Assist extension.</summary>
++    internal ChatBox ChatBox => InternalChatBox;
++
+     /// <summary>
+     /// Event raised when text is submitted in the chat box.
+     /// Subscribers process the message for network transmission.
+diff --git a/SSMP/Util/ModVersion.cs b/SSMP/Util/ModVersion.cs
+index e2c8972..27fc882 100644
+--- a/SSMP/Util/ModVersion.cs
++++ b/SSMP/Util/ModVersion.cs
+@@ -118,6 +118,10 @@ internal static class ModVersion {
+     /// </summary>
+     private static string ReadShort() {
+         var version = Assembly.GetExecutingAssembly().GetName().Version;
+-        return version == null ? "0.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
++        if (version == null) return "0.0.0";
++        var shortVersion = $"{version.Major}.{version.Minor}.{version.Build}";
++        // Stock builds have a zero revision. The bundled extension build has 1 and must be
++        // distinguishable from stock 0.5.38 before any extension packet is sent.
++        return version.Revision > 0 ? shortVersion + "." + version.Revision : shortVersion;
+     }
+ }

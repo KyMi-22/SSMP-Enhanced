@@ -41,7 +41,8 @@ public sealed class PlayerData
         HasShellwoodMap,HasCrawlMap,HasHuntersNestMap,HasJudgeStepsMap,HasDustpensMap,HasSlabMap,
         HasPeakMap,HasCitadelUnderstoreMap,HasCoralMap,HasSwampMap,HasCloverMap,HasAbyssMap,HasHangMap,
         HasSongGateMap,HasHallsMap,HasWardMap,HasCogMap,HasLibraryMap,HasCradleMap,HasArboriumMap,
-        HasAqueductMap,HasWeavehomeMap,hasQuill;
+        HasAqueductMap,HasWeavehomeMap,HasBayTownMap,HasBaySeaMap,HasBayFortMap,HasBlueIslandMap,
+        HasBayGalleonMap,HasBayKelpForestMap,hasQuill;
     public HashSet<string> scenesVisited=new HashSet<string>(),scenesMapped=new HashSet<string>(),
         scenesEncounteredBench=new HashSet<string>(),scenesEncounteredCocoon=new HashSet<string>{"my-personal-cocoon"};
 }
@@ -49,7 +50,7 @@ namespace Silksong.CoopAssist
 {
     public static class PlayerMotionRepairs {public static double Now;}
     public static class NativeSaveBridge {public static bool Writing;public static bool IsWriting()=>Writing;}
-    public static class AppearanceWire {public static bool CanSend(bool connected,object id)=>connected && id is byte;}
+    public static class AppearanceWire {public static bool CanSend(bool connected,object id=null)=>connected;}
     public sealed class MapTestApi {public MapTestNet NetClient=new MapTestNet();}
     public sealed class MapTestNet {public bool IsConnected=true,IsStarted=true;}
     public sealed class MapTestServer {public MapTestNet NetServer=new MapTestNet();public MapTestPlayers ServerManager=new MapTestPlayers();}
@@ -110,7 +111,7 @@ static class SharedMapTests
         {
             var data=new PlayerData();typeof(PlayerData).GetField(name).SetValue(data,true);
             var state=NativeMapBridge.Capture(data);int index=Array.IndexOf(SharedMapProgress.OwnershipFields,name);
-            Check(state.Flags==(1u<<index),"typed read bit: "+name);
+            Check(state.Flags==(1UL<<index),"typed read bit: "+name);
             var other=new PlayerData();Check(NativeMapBridge.Apply(other,state),"grant changes map: "+name);
             Check((bool)typeof(PlayerData).GetField(name).GetValue(other),"typed grant field: "+name);
             Check(!NativeMapBridge.Apply(other,state),"grant is idempotent: "+name);
@@ -143,7 +144,7 @@ static class SharedMapTests
         }
         Check(received.Same(progress),"out-of-order large explored map converges without truncation");
         Check(SharedMapMessage.Batches(SharedMapKind.Offer,token,epoch,progress,progress).Single().Rooms.Length==0,"unchanged map avoids re-sending explored rooms");
-        Refused(()=>new SharedMapMessage{Kind=SharedMapKind.Offer,Token=token,Epoch=epoch,Flags=1u<<31}.WriteData(Packet()),"unknown map flags refused");
+        Refused(()=>new SharedMapMessage{Kind=SharedMapKind.Offer,Token=token,Epoch=epoch,Flags=1UL<<35}.WriteData(Packet()),"unknown map flags refused");
         Refused(()=>new SharedMapMessage{Kind=SharedMapKind.State,Token=token,Epoch=epoch,Rooms=new[]{new SharedMapRoom{Kind=3,Name="x"}}}.WriteData(Packet()),"personal map categories cannot enter wire");
         var a=new CoopAssistPlugin{Hosting=true,server=new MapTestServer()};
         var b=new CoopAssistPlugin();var c=new CoopAssistPlugin();

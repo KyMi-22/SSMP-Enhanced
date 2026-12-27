@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using SSMP.Networking.Packet;
 using SSMP.Networking.Packet.Data;
+using SSMP.Networking.Packet.Update;
 using Silksong.CoopAssist;
 
 static class TeamTravelTests
@@ -25,30 +27,24 @@ static class TeamTravelTests
     {for(;t!=null;t=t.BaseType){var m=t.GetMethod(name,BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly);if(m!=null)return m;}throw new Exception(name);}
     static void Envelope(string direction)
     {
-        var native=typeof(IPacket).Assembly;
-        var packet=native.GetType("SSMP.Networking.Packet.Packet",true);
-        var addon=native.GetType("SSMP.Networking.Packet.AddonPacketData",true);
-        var info=native.GetType("SSMP.Networking.Packet.AddonPacketInfo",true);
-        var shell=native.GetType("SSMP.Networking.Packet.Update."+direction,true);
-        var writer=(IPacket)Activator.CreateInstance(packet);
-        var group=new PacketDataCollection<TeamTravelMessage>();
-        group.DataInstances.Add(Request(0));group.DataInstances.Add(Request(2));
-        var add=Activator.CreateInstance(addon,new object[]{(byte)3});
-        ((IDictionary)addon.GetProperty("PacketData").GetValue(add)).Add((byte)AssistPacket.TeamTravel,group);
-        var dictionary=typeof(System.Collections.Generic.Dictionary<,>).MakeGenericType(typeof(byte),addon);
-        var input=(IDictionary)Activator.CreateInstance(dictionary);input.Add((byte)0,add);
-        var instance=Activator.CreateInstance(shell);
-        Method(shell,"WriteAddonDataDict").Invoke(instance,new object[]{writer,input});
-        var bytes=(byte[])packet.GetMethod("ToArray").Invoke(writer,null);
-        var reader=Activator.CreateInstance(packet,new object[]{bytes});
-        Func<byte,IPacketData> factory=id=>direction=="ServerUpdatePacket"?AppearanceWire.ServerData((AssistPacket)id):AppearanceWire.ClientData((AssistPacket)id);
-        ((IDictionary)Method(shell,"get_AddonPacketInfoDict").Invoke(null,null))[(byte)0]=Activator.CreateInstance(info,new object[]{factory,(byte)3});
-        var output=(IDictionary)Activator.CreateInstance(dictionary);
-        Method(shell,"ReadAddonDataDict").Invoke(instance,new object[]{reader,output});
-        var result=(IDictionary)addon.GetProperty("PacketData").GetValue(output[(byte)0]);
-        var messages=((RawPacketDataCollection)result[(byte)AssistPacket.TeamTravel]).DataInstances.Cast<TeamTravelMessage>().ToArray();
-        Check(messages.Length==2,"concurrent travel messages survive "+direction);
-        for(int i=0;i<2;i++)Check(messages[i].Token==((TeamTravelMessage)group.DataInstances[i]).Token && messages[i].Peer==((TeamTravelMessage)group.DataInstances[i]).Peer,"exact nonce/target preserved");
+        var isServerSide=direction=="ServerUpdatePacket";
+        Check((int)ServerUpdatePacketId.CoopAssistTeamTravel==22+(int)AssistPacket.TeamTravel &&
+              (int)ClientUpdatePacketId.CoopAssistTeamTravel==26+(int)AssistPacket.TeamTravel,
+            "both update packets append the same AssistPacket kinds");
+        var group=new[]{Request(0),Request(2)};
+        var messages=new List<TeamTravelMessage>();
+        foreach(var original in group)
+        {
+            var body=AssistWire.Encode(original);
+            var frames=AssistWire.Frame(body);
+            var receiver=new AssistReceiver();
+            byte[] assembled=null;
+            foreach(var frame in frames) assembled=receiver.Accept(0,AssistPacket.TeamTravel,frame);
+            Check(assembled!=null,"concurrent travel message survives "+direction);
+            messages.Add((TeamTravelMessage)AssistWire.Decode(AssistPacket.TeamTravel,assembled));
+        }
+        for(int i=0;i<2;i++)
+            Check(messages[i].Token==group[i].Token && messages[i].Peer==group[i].Peer,"exact nonce/target preserved");
     }
     static int Main()
     {
@@ -108,6 +104,6 @@ static class TeamTravelTests
             var read=new TeamTravelMessage();read.ReadData((IPacket)Activator.CreateInstance(native,new object[]{bytes}));
             Check(read.Valid && read.Kind==msg.Kind && read.Reason==msg.Reason && read.Token==msg.Token && read.Peer==msg.Peer && read.Scene==msg.Scene && read.Gate==msg.Gate && read.X==msg.X && read.Y==msg.Y,"real packet codec round trip");
         }
-        Console.WriteLine("Passed "+checks+" travel routing/ownership/replay/disconnect/codec checks. Native addon envelopes, no sockets or Unity runtime.");
+        Console.WriteLine("Passed "+checks+" travel routing/ownership/replay/disconnect/codec checks. Coop Assist wire frames, no sockets or Unity runtime.");
     }
 }

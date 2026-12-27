@@ -2,7 +2,12 @@ using SSMP.Networking.Packet;
 
 namespace Silksong.CoopAssist
 {
-    public enum AssistPacket { HostAnchor, Appearance, TeamTravel, HostSnapshot, NameStyle, SharedMaps, Rosaries, Equipment }
+    // The numeric order is shared with SSMP's appended CoopAssist* update slots.
+    public enum AssistPacket : byte
+    {
+        HostAnchor = 0, Appearance = 1, TeamTravel = 2, HostSnapshot = 3,
+        NameStyle = 4, SharedMaps = 5, Rosaries = 6, Equipment = 7
+    }
     public sealed class HostAnchor : IPacketData
     {
         public string Session = "", Scene = "", Gate = "";

@@ -18,7 +18,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
 & dotnet (Join-Path $outDir 'ArrivalTests.dll')
 if ($LASTEXITCODE -ne 0) { throw 'Policy tests failed' }
 $ssmp = Join-Path $taskRoot 'BepInEx\plugins\SSMP\SSMP.dll'
-if (-not (Test-Path -LiteralPath $ssmp)) { $ssmp = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.4.142\SSMP\SSMP.dll' }
+if (-not (Test-Path -LiteralPath $ssmp)) { $ssmp = Join-Path $taskRoot 'upstream-release\silksong-coop-mod-0.5.38.1\SSMP\SSMP.dll' }
 $codec = @('/nostdlib+', '/target:exe', '/langversion:latest', "/out:`"$outDir\CodecTests.dll`"", "/reference:`"$ssmp`"")
 $codec += Get-ChildItem $references -Filter '*.dll' | ForEach-Object { "/reference:`"$($_.FullName)`"" }
 $codec += @('src\HostAnchor.cs','tests\CodecTests.cs') | ForEach-Object { '"' + (Join-Path $taskRoot $_) + '"' }

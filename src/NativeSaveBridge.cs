@@ -3,7 +3,6 @@ using System.Reflection;
 using HarmonyLib;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using SSMP.Api.Client;
 
 namespace Silksong.CoopAssist
 {
@@ -11,8 +10,8 @@ namespace Silksong.CoopAssist
     // Pure policies do not know about Unity, reflection, disk paths or transport.
     internal sealed class NativeSaveBridge
     {
-        static readonly Type Save=typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Save.CoopSave",true);
-        static readonly MethodInfo Merge=AccessTools.Method(typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Save.CoopHostSync",true),"Merge");
+        static readonly Type Save=typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Save.CoopSave",true);
+        static readonly MethodInfo Merge=AccessTools.Method(typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Save.CoopHostSync",true),"Merge");
         static readonly MethodInfo Rules=AccessTools.Method(Save,"GetHostSyncData");
         static readonly MethodInfo ResetSession=AccessTools.Method(Save,"ResetSession");
         static readonly FieldInfo SessionSlot=AccessTools.Field(Save,"_sessionSlot");
@@ -20,6 +19,13 @@ namespace Silksong.CoopAssist
         static readonly Func<int,string> SlotKey=(Func<int,string>)AccessTools.Method(Save,"GetSlotKey").CreateDelegate(typeof(Func<int,string>));
         static readonly Func<string> Snapshot=(Func<string>)AccessTools.Method(Save,"TakeHostSave").CreateDelegate(typeof(Func<string>));
         internal static readonly Func<bool> IsWriting=(Func<bool>)AccessTools.Method(Save,"IsGameSaving").CreateDelegate(typeof(Func<bool>));
+        static readonly int RevisionBreak=ReadRevisionBreak();
+        static int ReadRevisionBreak()
+        {
+            var field=typeof(SaveDataUtility).GetField("MANUAL_REVISION_BREAK",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static);
+            if(field==null)return 0;
+            return field.IsLiteral?Convert.ToInt32(field.GetRawConstantValue()):Convert.ToInt32(field.GetValue(null));
+        }
         readonly object owner;
         internal NativeSaveBridge(object owner){this.owner=owner;}
         internal static string Capture()=>Snapshot();
@@ -35,7 +41,9 @@ namespace Silksong.CoopAssist
         {
             var theirs=JObject.Parse(host);var mine=JObject.Parse(Capture());
             // Invokes the same patched policy as automatic joining; no separate sync rules.
-            var args=new object[]{theirs,mine,Rules.Invoke(owner,null),null,"1.0.30000",(int?)28104};
+            // The game's revision break is read at run time. A fixed 1.0.30000 / 28104
+            // pair refuses or misclassifies 1.1 DLC saves in the native compatibility merge.
+            var args=new object[]{theirs,mine,Rules.Invoke(owner,null),null,ProgressSyncCatalog.SupportedGameVersion,(int?)RevisionBreak};
             JObject result;
             HostSyncRepairs.IncludeResources = true;
             try { result = Merge.Invoke(null,args) as JObject; }

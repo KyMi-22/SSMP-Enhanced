@@ -31,7 +31,7 @@ namespace Silksong.CoopAssist
             AssistPacket.Equipment=>new PacketDataCollection<EquipmentMessage>(),
             _=>throw new ArgumentOutOfRangeException(nameof(id))
         };
-        public static bool CanSend(bool connected, object addonId) => connected && addonId is byte;
+        public static bool CanSend(bool connected, object addonIdUnused = null) => connected;
     }
     internal sealed class PeerAppearanceRelay<TValue, TPacket>
     {

@@ -1,6 +1,6 @@
-﻿param([string]$GameRoot='D:\Game\Hollow Knight Silksong',[string]$StageRoot)
+param([string]$GameRoot='D:\Game\Hollow Knight Silksong',[string]$StageRoot)
 $ErrorActionPreference='Stop'
-if(-not $StageRoot){$StageRoot=Join-Path (Split-Path -Parent $PSScriptRoot) 'dist/Silksong-Coop-Enhanced-0.2.8-beta'}
+if(-not $StageRoot){$StageRoot=Join-Path (Split-Path -Parent $PSScriptRoot) 'dist/Silksong-Coop-Enhanced-0.4.0-standard'}
 Add-Type -Path (Join-Path $GameRoot 'BepInEx/core/Mono.Cecil.dll')
 $spec=@{
  'Customizer.dll'=@{'Customizer.Customizer'=@('GetTexturePacks')}

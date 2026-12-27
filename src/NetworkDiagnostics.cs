@@ -3,7 +3,6 @@ using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
-using SSMP.Api.Client;
 using BepInEx.Logging;
 
 namespace Silksong.CoopAssist
@@ -15,7 +14,7 @@ namespace Silksong.CoopAssist
         static readonly DispatchDelayMeter hostDispatch=new DispatchDelayMeter();
         sealed class Destination {internal ushort Id;}
         static readonly ConditionalWeakTable<object,Destination> destinations=new ConditionalWeakTable<object,Destination>();
-        static readonly Assembly ssmp=typeof(ClientAddon).Assembly;
+        static readonly Assembly ssmp=typeof(SSMP.SSMPPlugin).Assembly;
         static Type T(string name)=>ssmp.GetType(name,true);
         static Func<object,bool> position;
         static Func<object,ushort> id,clientSequence,hostSequence;

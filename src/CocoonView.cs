@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SSMP.Api.Client;
+using SSMP.Game.Client;
 using System.Linq;
 using UnityEngine;
 
@@ -20,7 +20,7 @@ namespace Silksong.CoopAssist
         bool vignetteAcquired;
 
         bool CanUseCocoonView => api?.NetClient.IsConnected == true && Waiting && ScreenBack && !Loading;
-        IClientPlayer CocoonTarget => ownCocoonView || (!spectate.Value && !cocoonPeer.HasValue)
+        ClientPlayerData CocoonTarget => ownCocoonView || (!spectate.Value && !cocoonPeer.HasValue)
             ? null : FindCocoonTarget();
 
         void TickCocoonView()
@@ -164,12 +164,12 @@ namespace Silksong.CoopAssist
             cocoonMap.SendEvent("OPEN QUICK MAP");
         }
 
-        bool CanWatchCocoonPeer(IClientPlayer peer) =>
+        bool CanWatchCocoonPeer(ClientPlayerData peer) =>
             Checked(peer.Id) && !MemberDown(peer.Id) && peer.IsInLocalScene;
 
-        IClientPlayer FindCocoonTarget()
+        ClientPlayerData FindCocoonTarget()
         {
-            IClientPlayer first = null;
+            ClientPlayerData first = null;
             foreach (var peer in api.ClientManager.Players)
             {
                 if (!CanWatchCocoonPeer(peer)) continue;

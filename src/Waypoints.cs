@@ -4,7 +4,6 @@ using System.Linq;
 using BepInEx.Configuration;
 using HarmonyLib;
 using Newtonsoft.Json;
-using SSMP.Api.Client;
 using UnityEngine;
 
 namespace Silksong.CoopAssist
@@ -29,7 +28,7 @@ namespace Silksong.CoopAssist
             {
                 Logger.LogWarning("[Waypoint] Invalid saved settings: " + error.Message);
             }
-            var save = typeof(ClientAddon).Assembly.GetType("SSMP.Game.Client.Save.CoopSave", true);
+            var save = typeof(SSMP.SSMPPlugin).Assembly.GetType("SSMP.Game.Client.Save.CoopSave", true);
             new Harmony("silksong.coopassist.waypoints").Patch(AccessTools.Method(save, "OnClearSaveFile"),
                 postfix: new HarmonyMethod(typeof(CoopAssistPlugin), nameof(AfterWaypointSaveCleared)));
         }

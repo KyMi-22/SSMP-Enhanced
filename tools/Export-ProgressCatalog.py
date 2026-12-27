@@ -23,7 +23,8 @@ parser.add_argument('--scene-limit', type=int)
 args = parser.parse_args()
 sys.path.insert(0, str(Path('build/asset-tools').resolve()))
 import UnityPy
-UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'
+game_info = json.loads(Path('build/progress-game-info.json').read_text(encoding='utf-8-sig'))
+UnityPy.config.FALLBACK_UNITY_VERSION = game_info['UnityVersion']
 warnings.simplefilter('ignore')
 root = Path(args.game_root) / 'Hollow Knight Silksong_Data'
 bundles = root / 'StreamingAssets/aa/StandaloneWindows64'
@@ -77,6 +78,9 @@ def counter(ref):
         'EnemyJournalRecord': 'EnemyJournalKillData', 'QuestTargetJournalGroup': 'EnemyJournalKillData',
         'JournalQuestTarget': 'EnemyJournalKillData',
         'ToolItem': 'Tools', 'ToolCrest': 'ToolEquips',
+        # Added by the 1.1 Bay DLC: depositing a reelbug updates the shared collection
+        # board, and its ordinary collected count lives in Collectables.
+        'ReelbugListQuestTarget': ('ReelbugsDeposited', 'Collectables'),
         'QuestTargetPlayerDataInt': None, 'QuestTargetPlayerDataBools': None,
         'QuestTargetSteelQuestSpot': None, 'QuestTargetCurrency': None,
     }
@@ -85,7 +89,9 @@ def counter(ref):
         category = bases[category]
     if category not in storage:
         raise ValueError(f'Unreviewed quest counter kind: {kind} ({data["m_Name"]})')
-    if storage[category]: found.add(storage[category])
+    stored = storage[category]
+    if isinstance(stored, str): found.add(stored)
+    elif stored: found.update(stored)
     if kind == 'QuestTargetCurrency':
         if data['currencyType'] == 0: found.add('geo')
         elif data['currencyType'] == 1: found.add('ShellShards')
@@ -220,8 +226,8 @@ for number, file in enumerate(scene_files, 1):
 
 output = {
     'Complete': args.scene_limit is None,
-    'GameVersion': '1.0.30000', 'UnityVersion': '6000.0.50f1-uum-100966-branch1',
-    'AssemblySha256': hashlib.sha256((root/'Managed/Assembly-CSharp.dll').read_bytes()).hexdigest().upper(),
+    'GameVersion': game_info['GameVersion'], 'UnityVersion': game_info['UnityVersion'],
+    'AssemblySha256': game_info['AssemblySha256'].upper(),
     'UnityPy': UnityPy.__version__, 'SceneCount': len(scenes), 'PersistentCount': persistent_count,
     'PlayerDataFields': sorted(required - {'geo','permadeathMode'}),
     'PersonalPlayerDataFields': sorted(personal_fields),

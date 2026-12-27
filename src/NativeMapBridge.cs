@@ -13,7 +13,9 @@ namespace Silksong.CoopAssist
             p=>p.HasPeakMap,p=>p.HasCitadelUnderstoreMap,p=>p.HasCoralMap,p=>p.HasSwampMap,
             p=>p.HasCloverMap,p=>p.HasAbyssMap,p=>p.HasHangMap,p=>p.HasSongGateMap,p=>p.HasHallsMap,
             p=>p.HasWardMap,p=>p.HasCogMap,p=>p.HasLibraryMap,p=>p.HasCradleMap,p=>p.HasArboriumMap,
-            p=>p.HasAqueductMap,p=>p.HasWeavehomeMap,p=>p.hasQuill
+            p=>p.HasAqueductMap,p=>p.HasWeavehomeMap,
+            p=>p.HasBayTownMap,p=>p.HasBaySeaMap,p=>p.HasBayFortMap,p=>p.HasBlueIslandMap,
+            p=>p.HasBayGalleonMap,p=>p.HasBayKelpForestMap,p=>p.hasQuill
         };
         static readonly Action<PlayerData>[] Grant={
             p=>p.HasMossGrottoMap=true,p=>p.HasWildsMap=true,p=>p.HasBoneforestMap=true,p=>p.HasDocksMap=true,
@@ -22,18 +24,20 @@ namespace Silksong.CoopAssist
             p=>p.HasPeakMap=true,p=>p.HasCitadelUnderstoreMap=true,p=>p.HasCoralMap=true,p=>p.HasSwampMap=true,
             p=>p.HasCloverMap=true,p=>p.HasAbyssMap=true,p=>p.HasHangMap=true,p=>p.HasSongGateMap=true,p=>p.HasHallsMap=true,
             p=>p.HasWardMap=true,p=>p.HasCogMap=true,p=>p.HasLibraryMap=true,p=>p.HasCradleMap=true,p=>p.HasArboriumMap=true,
-            p=>p.HasAqueductMap=true,p=>p.HasWeavehomeMap=true,p=>p.hasQuill=true
+            p=>p.HasAqueductMap=true,p=>p.HasWeavehomeMap=true,
+            p=>p.HasBayTownMap=true,p=>p.HasBaySeaMap=true,p=>p.HasBayFortMap=true,p=>p.HasBlueIslandMap=true,
+            p=>p.HasBayGalleonMap=true,p=>p.HasBayKelpForestMap=true,p=>p.hasQuill=true
         };
         internal static SharedMapProgress Capture(PlayerData player)
         {
             var state=new SharedMapProgress();MergeInto(player,state);return state;
         }
-        internal static uint Flags(PlayerData player)
+        internal static ulong Flags(PlayerData player)
         {
-            uint flags=0;for(int i=0;i<Owned.Length;i++)if(Owned[i](player))flags|=1u<<i;
+            ulong flags=0;for(int i=0;i<Owned.Length;i++)if(Owned[i](player))flags|=1UL<<i;
             return flags;
         }
-        internal static uint MergeInto(PlayerData player,SharedMapProgress state)
+        internal static ulong MergeInto(PlayerData player,SharedMapProgress state)
         {
             var flags=Flags(player);
             state.Flags|=flags;state.Quill=Math.Max(state.Quill,player.QuillState);
@@ -51,7 +55,7 @@ namespace Silksong.CoopAssist
         internal static bool Apply(PlayerData player,SharedMapProgress state)
         {
             bool changed=false;
-            for(int i=0;i<Owned.Length;i++)if((state.Flags&(1u<<i))!=0 && !Owned[i](player)){Grant[i](player);changed=true;}
+            for(int i=0;i<Owned.Length;i++)if((state.Flags&(1UL<<i))!=0 && !Owned[i](player)){Grant[i](player);changed=true;}
             if(player.QuillState<state.Quill){player.QuillState=state.Quill;changed=true;}
             changed|=ApplyRooms(player.scenesVisited,state.Rooms[0]);
             changed|=ApplyRooms(player.scenesMapped,state.Rooms[1]);

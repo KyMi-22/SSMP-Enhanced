@@ -17,7 +17,7 @@ namespace Silksong.CoopAssist
         public const int MaxRooms=32;
         public SharedMapKind Kind;
         public string Token="",Epoch="";
-        public uint Flags;
+        public ulong Flags;
         public int Quill;
         public SharedMapRoom[] Rooms=Array.Empty<SharedMapRoom>();
         public bool IsReliable=>true;
@@ -40,7 +40,7 @@ namespace Silksong.CoopAssist
         public void ReadData(IPacket packet)
         {
             Kind=(SharedMapKind)packet.ReadByte();Token=packet.ReadString();Epoch=packet.ReadString();
-            Flags=packet.ReadUInt();Quill=packet.ReadInt();int count=packet.ReadByte();
+            Flags=packet.ReadULong();Quill=packet.ReadInt();int count=packet.ReadByte();
             if(count>MaxRooms)throw new ArgumentException("Shared map batch exceeds limit");
             Rooms=new SharedMapRoom[count];
             for(int i=0;i<count;i++)Rooms[i]=new SharedMapRoom{Kind=packet.ReadByte(),Name=packet.ReadString()};

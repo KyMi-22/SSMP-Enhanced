@@ -80,10 +80,10 @@ namespace Silksong.CoopAssist
         int borrowCursor;
         const int BorrowDialogId = 20327511;
 
-        List<SSMP.Api.Client.IClientPlayer> BorrowChoices()
+        List<SSMP.Game.Client.ClientPlayerData> BorrowChoices()
         {
-            if (api == null) return new List<SSMP.Api.Client.IClientPlayer>();
-            var rows = new List<SSMP.Api.Client.IClientPlayer>();
+            if (api == null) return new List<SSMP.Game.Client.ClientPlayerData>();
+            var rows = new List<SSMP.Game.Client.ClientPlayerData>();
             foreach (var peer in api.ClientManager.Players)
                 if (IsRosaryPeer(peer)) rows.Add(peer);
             rows.Sort((a, b) => a.Id.CompareTo(b.Id));

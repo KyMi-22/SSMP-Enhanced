@@ -5,7 +5,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Logging;
 using HarmonyLib;
-using SSMP.Api.Client;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,7 +46,7 @@ namespace Silksong.CoopAssist
         internal static void Install(ManualLogSource log)
         {
             logger=log;
-            var asm=typeof(ClientAddon).Assembly;
+            var asm=typeof(SSMP.SSMPPlugin).Assembly;
             var type=asm.GetType("SSMP.Ui.PingInterface",true);
             var client=asm.GetType("SSMP.Networking.Client.NetClient",true);
             var component=asm.GetType("SSMP.Ui.Component.Component",true);
